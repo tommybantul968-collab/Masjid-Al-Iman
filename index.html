@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="green">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masjid Al Iman - Jadwal Sholat & Audio Otomatis (DIY)</title>
+  
+  <!-- PWA Manifest & Meta Tags -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#065f46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2319/2319870.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= TEMA & VARIABEL WARNA ================= */
+    :root, [data-theme="green"] {
+      --bg-main: #f0fdf4;
+      --bg-card: #ffffff;
+      --bg-banner: linear-gradient(135deg, #064e3b 0%, #047857 60%, #10b981 100%);
+      --text-primary: #064e3b;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --border: #d1fae5;
+      --shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.1);
+      --active-prayer: #ecfdf5;
+      --active-border: #10b981;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-banner: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --active-prayer: #eff6ff;
+      --active-border: #3b82f6;
+      --danger: #dc2626;
+      --warning: #d97706;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-banner: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --border: #1f2937;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      --active-prayer: #064e3b;
+      --active-border: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    [data-theme="neon"] {
+      --bg-main: #05050a;
+      --bg-card: #0d0d1a;
+      --bg-banner: linear-gradient(135deg, #120428 0%, #091e3a 50%, #00332c 100%);
+      --text-primary: #00ffcc;
+      --text-secondary: #e0e7ff;
+      --text-muted: #94a3b8;
+      --accent: #00ffcc;
+      --accent-hover: #00d4aa;
+      --border: #1e1b4b;
+      --shadow: 0 0 20px rgba(0, 255, 204, 0.15);
+      --active-prayer: rgba(0, 255, 204, 0.12);
+      --active-border: #00ffcc;
+      --danger: #ff0055;
+      --warning: #ffaa00;
+    }
+
+    /* ================= RESET & BASE ================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding-bottom: 3rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* ================= TOP BAR & THEME SWITCHER ================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1.25rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    [data-theme="neon"] .brand-icon {
+      color: #05050a;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .theme-btn {
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    [data-theme="neon"] .theme-btn.active {
+      color: #05050a;
+    }
+
+    #btnInstallPWA {
+      display: none;
+      background: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+
+    /* ================= BANNER DASHBOARD REALTIME ================= */
+    .hero-banner {
+      background: var(--bg-banner);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    [data-theme="neon"] .hero-banner {
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+    }
+
+    .date-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge-info {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .realtime-clock {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin: 0.4rem 0;
+    }
+
+    [data-theme="neon"] .realtime-clock {
+      color: #00ffcc;
+      text-shadow: 0 0 15px rgba(0, 255, 204, 0.6);
+    }
+
+    .location-tag {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .next-prayer-box {
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 1.4rem;
+      text-align: center;
+    }
+
+    .next-prayer-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+
+    .next-prayer-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 0.25rem 0;
+      color: #fde047;
+    }
+
+    .next-prayer-countdown {
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= GRID LAYOUT ================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ================= JADWAL SHOLAT ================= */
+    .region-selector {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    select, input[type="text"], input[type="time"], textarea {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .prayer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+
+    .prayer-item.active {
+      background: var(--active-prayer);
+      border: 2px solid var(--active-border);
+      transform: scale(1.01);
+    }
+
+    .prayer-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .prayer-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .jumat-badge {
+      background: #059669;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .prayer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .prayer-time {
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .btn-sm:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    [data-theme="neon"] .btn-sm {
+      color: #05050a;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff !important;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #fff !important;
+    }
+
+    .add-prayer-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .add-prayer-form input[type="text"] {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    /* ================= AUDIO & SIRINE AUTOMATION (SAKLAR ON/OFF) ================= */
+    .audio-section {
+      background: var(--bg-main);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      transition: all 0.25s ease;
+    }
+
+    .audio-section.feature-enabled {
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+    }
+
+    .audio-section.feature-disabled {
+      opacity: 0.85;
+    }
+
+    .audio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .audio-title {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    /* Saklar Utama ON/OFF */
+    .master-power-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.85rem;
+    }
+
+    .power-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .switch-pill {
+      position: relative;
+      display: inline-block;
+      width: 68px;
+      height: 32px;
+      cursor: pointer;
+    }
+
+    .switch-pill input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background-color: #9ca3af;
+      border-radius: 34px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      height: 24px;
+      width: 24px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.3s;
+      z-index: 2;
+    }
+
+    .switch-pill input:checked + .slider-pill {
+      background-color: #10b981;
+    }
+
+    .switch-pill input:checked + .slider-pill::before {
+      transform: translateX(36px);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .status-pill.playing {
+      background: #10b981;
+      color: #fff;
+      animation: pulse 1.5s infinite;
+    }
+
+    .status-pill.off {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .file-input-wrap {
+      margin: 0.6rem 0;
+      font-size: 0.85rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .schedule-info-note {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    .audio-log {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      padding: 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    /* ================= POSTER QUOTES GENERATOR ================= */
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .poster-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group textarea {
+      width: 100%;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .canvas-preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-main);
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    #posterCanvas {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .download-btns {
+      display: flex;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .download-btns button {
+      flex: 1;
+      padding: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 900px) {
+      .hero-banner, .main-grid, .poster-grid {
+        grid-template-columns: 1fr;
+      }
+      .realtime-clock {
+        font-size: 2.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP NAVBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🕌</div>
+        <div>
+          <h1>Masjid Al Iman</h1>
+          <span>Sistem Informasi Sholat, Tartil Otomatis & Dakwah DIY</span>
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <button id="btnInstallPWA" onclick="installPWA()">📲 Install Aplikasi</button>
+        <button class="theme-btn active" data-set-theme="green" onclick="setTheme('green')">🌿 Hijau</button>
+        <button class="theme-btn" data-set-theme="light" onclick="setTheme('light')">☀️ Terang</button>
+        <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
+        <button class="theme-btn" data-set-theme="neon" onclick="setTheme('neon')">⚡ Neon</button>
+      </div>
+    </header>
+
+    <!-- BANNER REALTIME MASEHI & HIJRIYAH -->
+    <section class="hero-banner">
+      <div>
+        <div class="date-badges">
+          <span class="badge-info" id="masehiDate">Memuat Tanggal Masehi...</span>
+          <span class="badge-info" id="hijriDate">Memuat KHGT Muhammadiyah...</span>
+        </div>
+        <div class="realtime-clock" id="realtimeClock">00:00:00</div>
+        <div class="location-tag">
+          📍 <span id="locationLabel">Kabupaten Bantul, D.I. Yogyakarta</span> • <span>Metode: KHGT & Hisab Hakiki Muhammadiyah</span>
+        </div>
+      </div>
+
+      <div class="next-prayer-box">
+        <div class="next-prayer-label">Menuju Waktu Sholat Berikutnya</div>
+        <div class="next-prayer-name" id="nextPrayerName">-</div>
+        <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
+        <div style="font-size: 0.8rem; opacity: 0.85; margin-top: 0.4rem;" id="tartilStatusBanner">
+          Aktifkan saklar fitur audio untuk otomatisasi
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID: JADWAL SHOLAT & AUDIO OTOMATIS -->
+    <div class="main-grid">
+      
+      <!-- KOLOM 1: JADWAL SHOLAT DIY -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🕰️ Jadwal Sholat Wilayah DIY</div>
+          <button class="btn-sm" onclick="fetchDIYSchedule()">🔄 Sinkronisasi DIY</button>
+        </div>
+
+        <div class="region-selector">
+          <select id="diyRegion" onchange="changeRegion()" style="flex: 1;">
+            <option value="Bantul">Kabupaten Bantul (DIY)</option>
+            <option value="Kota Yogyakarta">Kota Yogyakarta (DIY)</option>
+            <option value="Sleman">Kabupaten Sleman (DIY)</option>
+            <option value="Kulon Progo">Kabupaten Kulon Progo (DIY)</option>
+            <option value="Gunungkidul">Kabupaten Gunungkidul (DIY)</option>
+          </select>
+        </div>
+
+        <div class="prayer-list" id="prayerList">
+          <!-- Daftar jadwal dirender oleh JS -->
+        </div>
+
+        <!-- Tambah Jadwal Manual -->
+        <form class="add-prayer-form" onsubmit="addCustomPrayer(event)">
+          <input type="text" id="customName" placeholder="Nama (mis: Dhuha / Tarawih)" required>
+          <input type="time" id="customTime" required>
+          <button type="submit" class="btn-sm">+ Tambah</button>
+        </form>
+      </section>
+
+      <!-- KOLOM 2: KONTROL AUDIO MP3 & SIRINE MAGHRIB (WAJIB DI-ON-KAN DULU) -->
+      <section class="card">
+        <div class="card-header">
+          <div class="card-title">🔊 Otomatisasi Audio & Sirine</div>
+          <span class="status-pill" id="masterAudioStatus">Siaga</span>
+        </div>
+
+        <!-- 1. FITUR AUDIO MP3 / TARTIL -->
+        <div class="audio-section feature-disabled" id="mp3SectionBox">
+          <div class="audio-header">
+            <span class="audio-title">1. Audio MP3 / Tartil Pra-Adzan</span>
+            <span class="status-pill off" id="mp3Status">Fitur OFF</span>
+          </div>
+
+          <!-- Saklar Utama ON/OFF MP3 -->
+          <div class="master-power-bar">
+            <span class="power-label" id="mp3PowerText">🔴 Fitur MP3 Nonaktif (OFF)</span>
+            <label class="switch-pill">
+              <input type="checkbox" id="powerMp3Switch" onchange="toggleFeaturePower('mp3')">
+              <span class="slider-pill"><span>ON</span><span>OFF</span></span>
+            </label>
+          </div>
+
+          <div class="file-input-wrap">
+            <input type="file" id="mp3Upload" accept="audio/*" onchange="handleFileUpload(event, 'mp3')">
+            <div id="mp3FileName" style="margin-top: 4px; color: var(--text-muted); font-size: 0.8rem;">Tidak ada file tersimpan</div>
+          </div>
+
+          <div class="schedule-info-note">
+            ⏱️ <strong>Jadwal Otomatis (Saat ON):</strong> Hidup otomatis <strong>30 menit sebelum adzan</strong>, dan berhenti otomatis tepat saat masuk waktu sholat.
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn-sm" id="btnPlayMp3" onclick="playManual('mp3')" disabled>▶️ Putar Manual</button>
+            <button class="btn-sm btn-warning" id="btnTestMp3" onclick="testAudio20s('mp3')" disabled>⏱️ Tes 20 Detik</button>
+            <button class="btn-sm btn-danger" onclick="stopAllAudio()">⏹️ Hentikan</button>
+          </div>
+        </div>
+
+        <!-- 2. FITUR SIRINE MAGHRIB -->
+        <div class="audio-section feature-disabled" id="sirenSectionBox">
+          <div class="audio-header">
+            <span class="audio-title">2. Audio Sirine Maghrib</span>
+            <span class="status-pill off" id="sirenStatus">Fitur OFF</span>
+          </div>
+
+          <!-- Saklar Utama ON/OFF Sirine Maghrib -->
+          <div class="master-power-bar">
+            <span class="power-label" id="sirenPowerText">🔴 Fitur Sirine Nonaktif (OFF)</span>
+            <label class="switch-pill">
+              <input type="checkbox" id="powerSirenSwitch" onchange="toggleFeaturePower('siren')">
+              <span class="slider-pill"><span>ON</span><span>OFF</span></span>
+            </label>
+          </div>
+
+          <div class="file-input-wrap">
+            <input type="file" id="sirenUpload" accept="audio/*" onchange="handleFileUpload(event, 'siren')">
+            <div id="sirenFileName" style="margin-top: 4px; color: var(--text-muted); font-size: 0.8rem;">Tidak ada file tersimpan</div>
+          </div>
+
+          <div class="schedule-info-note">
+            🚨 <strong>Jadwal Otomatis (Saat ON):</strong> Menyala otomatis tepat saat <strong>waktu Maghrib tiba selama 30 detik</strong> (otomatis menyambung setelah MP3 pra-Maghrib mati).
+          </div>
+
+          <div class="audio-controls">
+            <button class="btn-sm" id="btnPlaySiren" onclick="playManual('siren')" disabled>▶️ Putar Manual</button>
+            <button class="btn-sm btn-warning" id="btnTestSiren" onclick="testAudio20s('siren')" disabled>⏱️ Tes 20 Detik</button>
+            <button class="btn-sm btn-danger" onclick="stopAllAudio()">⏹️ Hentikan</button>
+          </div>
+        </div>
+
+        <div class="audio-log" id="audioLog">
+          ℹ️ <strong>Petunjuk:</strong> Geser saklar ke <strong>ON</strong> terlebih dahulu pada fitur MP3 atau Sirine Maghrib agar sistem otomatis dan tombol pemutar aktif.
+        </div>
+      </section>
+
+      <!-- KOLOM 3 (FULL WIDTH): GENERATOR POSTER QUOTES HARIAN -->
+      <section class="card full-width">
+        <div class="card-header">
+          <div class="card-title">🎨 Generator Poster Quotes Harian Masjid Al Iman</div>
+        </div>
+
+        <div class="poster-grid">
+          <div class="poster-controls">
+            <div class="form-group">
+              <label>Pilih Preset Quotes Islami:</label>
+              <select id="quotePreset" onchange="applyQuotePreset()" style="width: 100%;">
+                <option value="0">"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya." (HR. Ahmad)</option>
+                <option value="1">"Jagalah sholatmu, karena saat kamu kehilangannya, kamu akan kehilangan segalanya." (Umar bin Khattab)</option>
+                <option value="2">"Barangsiapa memakmurkan masjid Allah, maka Allah akan memakmurkan hidupnya di dunia dan akhirat."</option>
+                <option value="3">"Maka nikmat Tuhanmu yang manakah yang kamu dustakan?" (QS. Ar-Rahman: 13)</option>
+                <option value="4">"Jangan pernah lelah berdoa, karena Allah tidak pernah lelah mendengar rintihan hamba-Nya."</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Teks Kutipan / Quotes:</label>
+              <textarea id="quoteText" oninput="renderPoster()">"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."</textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Sumber / Perawi / Ayat:</label>
+              <input type="text" id="quoteSource" value="HR. Ahmad, Thabrani, Daruqutni" oninput="renderPoster()" style="width: 100%;">
+            </div>
+
+            <div class="form-group">
+              <label>Desain Latar Poster:</label>
+              <select id="posterStyle" onchange="renderPoster()" style="width: 100%;">
+                <option value="emerald">Zamrud Islami (Hijau & Emas)</option>
+                <option value="midnight">Malam Tenang (Biru Tua & Perak)</option>
+                <option value="sand">Klasik Timur Tengah (Krem & Coklat Tua)</option>
+                <option value="royal">Masjid Nabawi (Hitam Elegan & Emas)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-preview-wrap">
+            <canvas id="posterCanvas" width="1080" height="1080"></canvas>
+            <div class="download-btns">
+              <button class="btn-sm" onclick="downloadPoster('png')">⬇️ Download PNG</button>
+              <button class="btn-sm" style="background: #0284c7;" onclick="downloadPoster('jpeg')">⬇️ Download JPG</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- MODAL EDIT JADWAL -->
+  <div id="editModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:999;">
+    <div class="card" style="width: 90%; max-width: 400px;">
+      <h3 style="margin-bottom: 1rem;">✏️ Edit Jadwal Sholat</h3>
+      <input type="hidden" id="editIndex">
+      <div class="form-group" style="margin-bottom: 0.8rem;">
+        <label>Nama Waktu Sholat:</label>
+        <input type="text" id="editName" style="width:100%;">
+      </div>
+      <div class="form-group" style="margin-bottom: 1.2rem;">
+        <label>Jam (HH:MM):</label>
+        <input type="time" id="editTime" style="width:100%;">
+      </div>
+      <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+        <button class="btn-sm btn-danger" onclick="closeEditModal()">Batal</button>
+        <button class="btn-sm" onclick="saveEditPrayer()">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELEMEN AUDIO TERSEMBUNYI -->
+  <audio id="audioPlayerMp3"></audio>
+  <audio id="audioPlayerSiren"></audio>
+
+  <script>
+    /* ==========================================================================
+       1. REGISTRASI SERVICE WORKER & PWA INSTALLER (KONEKSI KE sw.js & manifest.json)
+       ========================================================================== */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('✅ Service Worker Masjid Al Iman terdaftar:', reg.scope))
+          .catch(err => console.warn('⚠️ Gagal mendaftarkan Service Worker:', err));
+      });
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btnInstallPWA').style.display = 'inline-block';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        document.getElementById('btnInstallPWA').style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+
+    /* ==========================================================================
+       2. TEMA TAMPILAN
+       ========================================================================== */
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('alImanTheme', themeName);
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.setTheme === themeName);
+      });
+    }
+
+    const savedTheme = localStorage.getItem('alImanTheme') || 'green';
+    setTheme(savedTheme);
+
+    /* ==========================================================================
+       3. KALENDER MASEHI & HIJRIYAH GLOBAL TUNGGAL (KHGT) MUHAMMADIYAH
+       ========================================================================== */
+    function getKHGTDate(date) {
+      const formatter = new Intl.DateTimeFormat('id-TN-u-ca-islamic-umalqura', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      return formatter.format(date) + ' (KHGT)';
+    }
+
+    function updateClockAndDates() {
+      const now = new Date();
+      
+      const masehiOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('masehiDate').textContent = '📅 ' + now.toLocaleDateString('id-ID', masehiOptions);
+      document.getElementById('hijriDate').textContent = '🌙 ' + getKHGTDate(now);
+
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('realtimeClock').textContent = `${hh}:${mm}:${ss} WIB`;
+
+      checkPrayerAndAudioAutomation(now);
+    }
+
+    /* ==========================================================================
+       4. JADWAL SHOLAT DIY (HISAB MUHAMMADIYAH) + OTOMATIS SHOLAT JUMAT
+       ========================================================================== */
+    const defaultDIYPresets = {
+      "Bantul": [
+        { id: 'subuh', name: 'Subuh', time: '03:54', isCore: true },
+        { id: 'dzuhur', name: 'Dzuhur', time: '11:28', isCore: true },
+        { id: 'ashar', name: 'Ashar', time: '14:51', isCore: true },
+        { id: 'maghrib', name: 'Maghrib', time: '17:39', isCore: true },
+        { id: 'isya', name: 'Isya', time: '18:53', isCore: true }
+      ],
+      "Kota Yogyakarta": [
+        { id: 'subuh', name: 'Subuh', time: '03:54', isCore: true },
+        { id: 'dzuhur', name: 'Dzuhur', time: '11:28', isCore: true },
+        { id: 'ashar', name: 'Ashar', time: '14:51', isCore: true },
+        { id: 'maghrib', name: 'Maghrib', time: '17:39', isCore: true },
+        { id: 'isya', name: 'Isya', time: '18:53', isCore: true }
+      ],
+      "Sleman": [
+        { id: 'subuh', name: 'Subuh', time: '03:54', isCore: true },
+        { id: 'dzuhur', name: 'Dzuhur', time: '11:28', isCore: true },
+        { id: 'ashar', name: 'Ashar', time: '14:51', isCore: true },
+        { id: 'maghrib', name: 'Maghrib', time: '17:39', isCore: true },
+        { id: 'isya', name: 'Isya', time: '18:53', isCore: true }
+      ],
+      "Kulon Progo": [
+        { id: 'subuh', name: 'Subuh', time: '03:55', isCore: true },
+        { id: 'dzuhur', name: 'Dzuhur', time: '11:29', isCore: true },
+        { id: 'ashar', name: 'Ashar', time: '14:52', isCore: true },
+        { id: 'maghrib', name: 'Maghrib', time: '17:40', isCore: true },
+        { id: 'isya', name: 'Isya', time: '18:54', isCore: true }
+      ],
+      "Gunungkidul": [
+        { id: 'subuh', name: 'Subuh', time: '03:53', isCore: true },
+        { id: 'dzuhur', name: 'Dzuhur', time: '11:27', isCore: true },
+        { id: 'ashar', name: 'Ashar', time: '14:50', isCore: true },
+        { id: 'maghrib', name: 'Maghrib', time: '17:38', isCore: true },
+        { id: 'isya', name: 'Isya', time: '18:52', isCore: true }
+      ]
+    };
+
+    let currentRegion = localStorage.getItem('alImanRegion') || 'Bantul';
+    document.getElementById('diyRegion').value = currentRegion;
+    document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
+
+    let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules')) || defaultDIYPresets[currentRegion];
+
+    function saveSchedules() {
+      localStorage.setItem('alImanSchedules', JSON.stringify(prayerSchedules));
+      renderPrayerList();
+    }
+
+    function changeRegion() {
+      currentRegion = document.getElementById('diyRegion').value;
+      localStorage.setItem('alImanRegion', currentRegion);
+      document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
+      fetchDIYSchedule();
+    }
+
+    async function fetchDIYSchedule() {
+      const cityMap = {
+        "Bantul": "Bantul",
+        "Kota Yogyakarta": "Yogyakarta",
+        "Sleman": "Sleman",
+        "Kulon Progo": "Wates",
+        "Gunungkidul": "Wonosari"
+      };
+      const city = cityMap[currentRegion] || "Yogyakarta";
+      const today = new Date();
+      const dateStr = `${today.getDate()}-${today.getMonth() + 1}-${today.getFullYear()}`;
+
+      try {
+        const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${city}&country=Indonesia&method=20&tune=0,0,0,0,0,0,0,0,0`);
+        const json = await res.json();
+        if (json.code === 200) {
+          const t = json.data.timings;
+          const customOnes = prayerSchedules.filter(p => !p.isCore);
+          prayerSchedules = [
+            { id: 'subuh', name: 'Subuh', time: t.Fajr.slice(0, 5), isCore: true },
+            { id: 'dzuhur', name: 'Dzuhur', time: t.Dhuhr.slice(0, 5), isCore: true },
+            { id: 'ashar', name: 'Ashar', time: t.Asr.slice(0, 5), isCore: true },
+            { id: 'maghrib', name: 'Maghrib', time: t.Maghrib.slice(0, 5), isCore: true },
+            { id: 'isya', name: 'Isya', time: t.Isha.slice(0, 5), isCore: true },
+            ...customOnes
+          ];
+          saveSchedules();
+          logAudio(`✅ Jadwal wilayah ${currentRegion} berhasil disinkronkan.`);
+        }
+      } catch (e) {
+        const customOnes = prayerSchedules.filter(p => !p.isCore);
+        prayerSchedules = [...defaultDIYPresets[currentRegion], ...customOnes];
+        saveSchedules();
+        logAudio(`ℹ️ Mode Offline: Menggunakan data hisab lokal wilayah ${currentRegion}.`);
+      }
+    }
+
+    function getDisplayPrayerName(prayer, dateObj = new Date()) {
+      const isFriday = dateObj.getDay() === 5;
+      if (isFriday && (prayer.id === 'dzuhur' || prayer.name.toLowerCase() === 'dzuhur')) {
+        return 'Sholat Jumat';
+      }
+      return prayer.name;
+    }
+
+    function renderPrayerList(nextId = null) {
+      const listEl = document.getElementById('prayerList');
+      const now = new Date();
+      const isFriday = now.getDay() === 5;
+
+      prayerSchedules.sort((a, b) => a.time.localeCompare(b.time));
+
+      listEl.innerHTML = prayerSchedules.map((p, index) => {
+        const displayName = getDisplayPrayerName(p, now);
+        const isJumat = isFriday && (p.id === 'dzuhur' || p.name.toLowerCase() === 'dzuhur');
+        const isActive = p.id === nextId || displayName === nextId;
+
+        return `
+          <div class="prayer-item ${isActive ? 'active' : ''}">
+            <div class="prayer-name-wrap">
+              <span class="prayer-name">${displayName}</span>
+              ${isJumat ? '<span class="jumat-badge">Hari Jumat</span>' : ''}
+            </div>
+            <div class="prayer-actions">
+              <span class="prayer-time">${p.time}</span>
+              <button class="btn-sm" onclick="openEditModal(${index})" title="Edit Jadwal">✏️</button>
+              ${!p.isCore ? `<button class="btn-sm btn-danger" onclick="deletePrayer(${index})" title="Hapus">🗑️</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCustomPrayer(e) {
+      e.preventDefault();
+      const name = document.getElementById('customName').value.trim();
+      const time = document.getElementById('customTime').value;
+      if (!name || !time) return;
+
+      prayerSchedules.push({
+        id: 'custom_' + Date.now(),
+        name: name,
+        time: time,
+        isCore: false
+      });
+      document.getElementById('customName').value = '';
+      document.getElementById('customTime').value = '';
+      saveSchedules();
+    }
+
+    function openEditModal(index) {
+      const p = prayerSchedules[index];
+      document.getElementById('editIndex').value = index;
+      document.getElementById('editName').value = p.name;
+      document.getElementById('editTime').value = p.time;
+      document.getElementById('editModal').style.display = 'flex';
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').style.display = 'none';
+    }
+
+    function saveEditPrayer() {
+      const idx = document.getElementById('editIndex').value;
+      const newName = document.getElementById('editName').value.trim();
+      const newTime = document.getElementById('editTime').value;
+      if (newName && newTime) {
+        prayerSchedules[idx].name = newName;
+        prayerSchedules[idx].time = newTime;
+        saveSchedules();
+      }
+      closeEditModal();
+    }
+
+    function deletePrayer(index) {
+      prayerSchedules.splice(index, 1);
+      saveSchedules();
+    }
+
+    /* ==========================================================================
+       5. PENYIMPANAN INDEXEDDB & LOGIKA SAKLAR ON/OFF AUDIO MP3 & SIRINE MAGHRIB
+       ========================================================================== */
+    const DB_NAME = 'MasjidAlImanAudioDB';
+    const STORE_NAME = 'audioFiles';
+    let db;
+
+    function initIndexedDB() {
+      const request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = (e) => {
+        db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      request.onsuccess = (e) => {
+        db = e.target.result;
+        loadStoredAudio('mp3');
+        loadStoredAudio('siren');
+      };
+    }
+
+    function handleFileUpload(event, type) {
+      const file = event.target.files[0];
+      if (!file || !db) return;
+
+      const transaction = db.transaction([STORE_NAME], 'readwrite');
+      const store = transaction.objectStore(STORE_NAME);
+      store.put({ blob: file, name: file.name }, type);
+
+      transaction.oncomplete = () => {
+        loadStoredAudio(type);
+        logAudio(`💾 File ${type.toUpperCase()} "${file.name}" tersimpan permanen di perangkat.`);
+      };
+    }
+
+    function loadStoredAudio(type) {
+      if (!db) return;
+      const transaction = db.transaction([STORE_NAME], 'readonly');
+      const store = transaction.objectStore(STORE_NAME);
+      const req = store.get(type);
+
+      req.onsuccess = () => {
+        const data = req.result;
+        if (data && data.blob) {
+          const url = URL.createObjectURL(data.blob);
+          if (type === 'mp3') {
+            document.getElementById('audioPlayerMp3').src = url;
+            document.getElementById('mp3FileName').textContent = '🎵 ' + data.name;
+          } else {
+            document.getElementById('audioPlayerSiren').src = url;
+            document.getElementById('sirenFileName').textContent = '🚨 ' + data.name;
+          }
+          syncPowerUIState();
+        }
+      };
+    }
+
+    // Variabel Kontrol Pemutaran
+    const playerMp3 = document.getElementById('audioPlayerMp3');
+    const playerSiren = document.getElementById('audioPlayerSiren');
+    let activeTimer = null;
+    let isManualOrTestPlaying = false;
+    let lastTriggeredKey = '';
+
+    // Fungsi Mengatur Saklar Utama ON/OFF Masing-masing Fitur
+    function toggleFeaturePower(type) {
+      const isMp3On = document.getElementById('powerMp3Switch').checked;
+      const isSirenOn = document.getElementById('powerSirenSwitch').checked;
+
+      localStorage.setItem('powerMp3Switch', isMp3On);
+      localStorage.setItem('powerSirenSwitch', isSirenOn);
+
+      // Jika dimatikan (OFF) saat audio sedang berbunyi, hentikan langsung audio tersebut
+      if (type === 'mp3' && !isMp3On) {
+        playerMp3.pause();
+        playerMp3.currentTime = 0;
+        isManualOrTestPlaying = false;
+        logAudio('🔴 Fitur Audio MP3 dimatikan (OFF).');
+      } else if (type === 'mp3' && isMp3On) {
+        // Membuka izin autoplay browser saat user menekan saklar ON
+        unlockAudioContext(playerMp3);
+        logAudio('🟢 Fitur Audio MP3 diaktifkan (ON). Siap memutar otomatis 30 menit sebelum adzan.');
+      }
+
+      if (type === 'siren' && !isSirenOn) {
+        playerSiren.pause();
+        playerSiren.currentTime = 0;
+        isManualOrTestPlaying = false;
+        logAudio('🔴 Fitur Sirine Maghrib dimatikan (OFF).');
+      } else if (type === 'siren' && isSirenOn) {
+        unlockAudioContext(playerSiren);
+        logAudio('🟢 Fitur Sirine Maghrib diaktifkan (ON). Siap berbunyi otomatis saat Maghrib selama 30 detik.');
+      }
+
+      syncPowerUIState();
+    }
+
+    // Trik membuka izin Audio Browser saat user mengklik saklar ON
+    function unlockAudioContext(audioEl) {
+      if (!audioEl.src) return;
+      const prevVol = audioEl.volume;
+      audioEl.volume = 0;
+      audioEl.play().then(() => {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+        audioEl.volume = prevVol;
+      }).catch(() => {
+        audioEl.volume = prevVol;
+      });
+    }
+
+    function syncPowerUIState() {
+      const isMp3On = document.getElementById('powerMp3Switch').checked;
+      const isSirenOn = document.getElementById('powerSirenSwitch').checked;
+
+      // Update UI Bagian MP3
+      const mp3Box = document.getElementById('mp3SectionBox');
+      const mp3PowerText = document.getElementById('mp3PowerText');
+      const mp3Status = document.getElementById('mp3Status');
+      mp3Box.classList.toggle('feature-enabled', isMp3On);
+      mp3Box.classList.toggle('feature-disabled', !isMp3On);
+      document.getElementById('btnPlayMp3').disabled = !isMp3On;
+      document.getElementById('btnTestMp3').disabled = !isMp3On;
+
+      if (isMp3On) {
+        mp3PowerText.textContent = '🟢 Fitur MP3 Aktif (ON)';
+        mp3Status.classList.remove('off');
+        if (!mp3Status.classList.contains('playing')) {
+          mp3Status.textContent = playerMp3.src ? 'Siaga (ON)' : 'ON - Belum Ada File';
+        }
+      } else {
+        mp3PowerText.textContent = '🔴 Fitur MP3 Nonaktif (OFF)';
+        mp3Status.className = 'status-pill off';
+        mp3Status.textContent = 'Fitur OFF';
+      }
+
+      // Update UI Bagian Sirine Maghrib
+      const sirenBox = document.getElementById('sirenSectionBox');
+      const sirenPowerText = document.getElementById('sirenPowerText');
+      const sirenStatus = document.getElementById('sirenStatus');
+      sirenBox.classList.toggle('feature-enabled', isSirenOn);
+      sirenBox.classList.toggle('feature-disabled', !isSirenOn);
+      document.getElementById('btnPlaySiren').disabled = !isSirenOn;
+      document.getElementById('btnTestSiren').disabled = !isSirenOn;
+
+      if (isSirenOn) {
+        sirenPowerText.textContent = '🟢 Fitur Sirine Aktif (ON)';
+        sirenStatus.classList.remove('off');
+        if (!sirenStatus.classList.contains('playing')) {
+          sirenStatus.textContent = playerSiren.src ? 'Siaga (ON)' : 'ON - Belum Ada File';
+        }
+      } else {
+        sirenPowerText.textContent = '🔴 Fitur Sirine Nonaktif (OFF)';
+        sirenStatus.className = 'status-pill off';
+        sirenStatus.textContent = 'Fitur OFF';
+      }
+
+      // Update Banner Info
+      const bannerInfo = document.getElementById('tartilStatusBanner');
+      if (isMp3On && isSirenOn) {
+        bannerInfo.textContent = '🟢 MP3 (30 mnt pra-adzan) & Sirine Maghrib (30 dtk) AKTIF';
+      } else if (isMp3On) {
+        bannerInfo.textContent = '🟢 MP3 Otomatis (30 mnt pra-adzan) AKTIF';
+      } else if (isSirenOn) {
+        bannerInfo.textContent = '🟢 Sirine Maghrib Otomatis (30 dtk) AKTIF';
+      } else {
+        bannerInfo.textContent = '🔴 Semua otomatisasi audio sedang OFF';
+      }
+    }
+
+    // Muat status saklar tersimpan (default OFF saat pertama kali dibuka sesuai permintaan)
+    document.getElementById('powerMp3Switch').checked = localStorage.getItem('powerMp3Switch') === 'true';
+    document.getElementById('powerSirenSwitch').checked = localStorage.getItem('powerSirenSwitch') === 'true';
+
+    function logAudio(msg) {
+      document.getElementById('audioLog').innerHTML = `<strong>[${new Date().toLocaleTimeString('id-ID')}]</strong> ${msg}`;
+    }
+
+    function updateAudioBadges(mp3State, sirenState, masterState) {
+      const mEl = document.getElementById('mp3Status');
+      const sEl = document.getElementById('sirenStatus');
+      const mastEl = document.getElementById('masterAudioStatus');
+
+      if (mp3State) {
+        mEl.textContent = mp3State;
+        mEl.classList.toggle('playing', mp3State.includes('Memutar') || mp3State.includes('Tes'));
+      }
+      if (sirenState) {
+        sEl.textContent = sirenState;
+        sEl.classList.toggle('playing', sirenState.includes('Memutar') || sirenState.includes('Tes'));
+      }
+      if (masterState) {
+        mastEl.textContent = masterState;
+        mastEl.classList.toggle('playing', masterState !== 'Siaga');
+      }
+    }
+
+    function stopAllAudio() {
+      clearTimeout(activeTimer);
+      playerMp3.pause();
+      playerMp3.currentTime = 0;
+      playerSiren.pause();
+      playerSiren.currentTime = 0;
+      isManualOrTestPlaying = false;
+
+      document.getElementById('mp3Status').classList.remove('playing');
+      document.getElementById('sirenStatus').classList.remove('playing');
+      updateAudioBadges(null, null, 'Siaga');
+      syncPowerUIState();
+      logAudio('⏹️ Pemutaran audio dihentikan.');
+    }
+
+    function playManual(type) {
+      if (type === 'mp3') {
+        if (!document.getElementById('powerMp3Switch').checked) {
+          return alert('Hidupkan (ON) terlebih dahulu saklar Fitur Audio MP3!');
+        }
+        if (!playerMp3.src) return alert('Silakan upload file MP3 terlebih dahulu!');
+        
+        stopAllAudio();
+        isManualOrTestPlaying = true;
+        playerMp3.loop = true;
+        playerMp3.play().then(() => {
+          updateAudioBadges('Memutar Manual', null, 'MP3 Aktif');
+          logAudio('▶️ Memutar Audio MP3 secara manual.');
+        }).catch(() => alert('Klik layar terlebih dahulu untuk mengizinkan audio!'));
+      } else {
+        if (!document.getElementById('powerSirenSwitch').checked) {
+          return alert('Hidupkan (ON) terlebih dahulu saklar Fitur Sirine Maghrib!');
+        }
+        if (!playerSiren.src) return alert('Silakan upload file Sirine Maghrib terlebih dahulu!');
+        
+        stopAllAudio();
+        isManualOrTestPlaying = true;
+        playerSiren.loop = true;
+        playerSiren.play().then(() => {
+          updateAudioBadges(null, 'Memutar Manual', 'Sirine Aktif');
+          logAudio('▶️ Memutar Sirine Maghrib secara manual.');
+        }).catch(() => alert('Klik layar terlebih dahulu untuk mengizinkan audio!'));
+      }
+    }
+
+    // Fitur Tes Audio Durasi 20 Detik (Hanya berjalan jika fitur sudah ON)
+    function testAudio20s(type) {
+      if (type === 'mp3' && !document.getElementById('powerMp3Switch').checked) {
+        return alert('Hidupkan (ON) terlebih dahulu saklar Fitur Audio MP3!');
+      }
+      if (type === 'siren' && !document.getElementById('powerSirenSwitch').checked) {
+        return alert('Hidupkan (ON) terlebih dahulu saklar Fitur Sirine Maghrib!');
+      }
+
+      stopAllAudio();
+      isManualOrTestPlaying = true;
+      const targetPlayer = type === 'mp3' ? playerMp3 : playerSiren;
+      const label = type === 'mp3' ? 'Audio MP3' : 'Sirine Maghrib';
+
+      if (!targetPlayer.src) return alert(`Silakan upload file ${label} terlebih dahulu!`);
+
+      targetPlayer.loop = true;
+      targetPlayer.play().then(() => {
+        if (type === 'mp3') updateAudioBadges('Tes 20 Detik...', null, 'Tes Audio');
+        else updateAudioBadges(null, 'Tes 20 Detik...', 'Tes Sirine');
+        logAudio(`⏱️ Menguji ${label} selama 20 detik...`);
+
+        activeTimer = setTimeout(() => {
+          stopAllAudio();
+          logAudio(`✅ Tes ${label} 20 detik selesai.`);
+        }, 20000);
+      }).catch(() => alert('Klik layar terlebih dahulu untuk mengizinkan audio!'));
+    }
+
+    // Logika Otomatisasi Waktu Sholat (Cek Status Saklar ON/OFF Masing-masing Fitur)
+    function checkPrayerAndAudioAutomation(now) {
+      if (prayerSchedules.length === 0) return;
+
+      const currentSecondsOfDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      let nextPrayer = null;
+      let minDiff = Infinity;
+
+      prayerSchedules.forEach(p => {
+        const [ph, pm] = p.time.split(':').map(Number);
+        const pSec = ph * 3600 + pm * 60;
+        let diff = pSec - currentSecondsOfDay;
+        if (diff < 0) diff += 86400;
+
+        if (diff < minDiff) {
+          minDiff = diff;
+          nextPrayer = { ...p, diffSeconds: diff, displayName: getDisplayPrayerName(p, now) };
+        }
+      });
+
+      // Update Banner Countdown
+      if (nextPrayer) {
+        document.getElementById('nextPrayerName').textContent = `${nextPrayer.displayName} (${nextPrayer.time})`;
+        const ch = String(Math.floor(nextPrayer.diffSeconds / 3600)).padStart(2, '0');
+        const cm = String(Math.floor((nextPrayer.diffSeconds % 3600) / 60)).padStart(2, '0');
+        const cs = String(nextPrayer.diffSeconds % 60).padStart(2, '0');
+        document.getElementById('nextPrayerCountdown').textContent = `-${ch}:${cm}:${cs}`;
+        renderPrayerList(nextPrayer.id);
+      }
+
+      if (isManualOrTestPlaying || !nextPrayer) return;
+
+      const isMp3On = document.getElementById('powerMp3Switch').checked;
+      const isSirenOn = document.getElementById('powerSirenSwitch').checked;
+      const isMaghrib = nextPrayer.id === 'maghrib' || nextPrayer.name.toLowerCase() === 'maghrib';
+      const todayKey = now.toDateString() + '_' + nextPrayer.id;
+
+      // 1. TEPAT SAAT WAKTU SHOLAT TIBA (diffSeconds === 0)
+      if (nextPrayer.diffSeconds === 0 && lastTriggeredKey !== todayKey + '_adzan') {
+        lastTriggeredKey = todayKey + '_adzan';
+        
+        // Matikan MP3 otomatis saat masuk waktu sholat
+        if (!playerMp3.paused) {
+          playerMp3.pause();
+          playerMp3.currentTime = 0;
+          document.getElementById('mp3Status').classList.remove('playing');
+          syncPowerUIState();
+        }
+
+        // Jika waktu Maghrib & Fitur Sirine Maghrib dalam keadaan ON -> Putar Sirine 30 detik
+        if (isMaghrib && isSirenOn && playerSiren.src) {
+          updateAudioBadges(null, 'Memutar Sirine 30dtk', 'Sirine Maghrib');
+          logAudio('🚨 Waktu Maghrib tiba! Sirine Maghrib berbunyi otomatis selama 30 detik.');
+          
+          playerSiren.loop = true;
+          playerSiren.play().catch(e => console.warn(e));
+
+          clearTimeout(activeTimer);
+          activeTimer = setTimeout(() => {
+            playerSiren.pause();
+            playerSiren.currentTime = 0;
+            document.getElementById('sirenStatus').classList.remove('playing');
+            updateAudioBadges(null, null, 'Siaga');
+            syncPowerUIState();
+            logAudio('✅ Sirine Maghrib 30 detik selesai.');
+          }, 30000);
+        } else {
+          updateAudioBadges(null, null, 'Siaga');
+          logAudio(`🕌 Masuk waktu ${nextPrayer.displayName}.`);
+        }
+        return;
+      }
+
+      // 2. RENTANG 30 MENIT SEBELUM ADZAN (1 <= diffSeconds <= 1800) - Hanya jika Saklar MP3 = ON
+      if (isMp3On && playerMp3.src && nextPrayer.diffSeconds > 0 && nextPrayer.diffSeconds <= 1800) {
+        if (playerMp3.paused && lastTriggeredKey !== todayKey + '_adzan') {
+          playerMp3.loop = true;
+          playerMp3.play().then(() => {
+            updateAudioBadges(`Memutar (${nextPrayer.displayName})`, null, 'Tartil Otomatis');
+            logAudio(`🎵 Memutar MP3 otomatis (30 menit sebelum ${nextPrayer.displayName}). Akan mati otomatis saat masuk jam sholat.`);
+          }).catch(() => {
+            document.getElementById('tartilStatusBanner').textContent = '⚠️ Klik layar agar audio otomatis bisa berbunyi!';
+          });
+        }
+      }
+    }
+
+    /* ==========================================================================
+       6. GENERATOR POSTER QUOTES HARIAN (CANVAS JPG/PNG + IG MASJID AL IMAN)
+       ========================================================================== */
+    const presets = [
+      { text: '"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."', source: 'HR. Ahmad, Thabrani, Daruqutni' },
+      { text: '"Jagalah sholatmu, karena saat kamu kehilangannya, kamu akan kehilangan segalanya."', source: 'Umar bin Khattab radhiyallahu \'anhu' },
+      { text: '"Barangsiapa memakmurkan masjid Allah, maka Allah akan memakmurkan hidupnya di dunia dan akhirat."', source: 'Nasihat Dakwah Masjid Al Iman' },
+      { text: '"Maka nikmat Tuhanmu yang manakah yang kamu dustakan?"', source: 'QS. Ar-Rahman: 13' },
+      { text: '"Jangan pernah lelah berdoa, karena Allah tidak pernah lelah mendengar rintihan hamba-Nya."', source: 'Renungan Harian Islami' }
+    ];
+
+    function applyQuotePreset() {
+      const idx = document.getElementById('quotePreset').value;
+      document.getElementById('quoteText').value = presets[idx].text;
+      document.getElementById('quoteSource').value = presets[idx].source;
+      renderPoster();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      const lines = [];
+
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          lines.push(line.trim());
+          line = words[n] + ' ';
+        } else {
+          line = testLine;
+        }
+      }
+      lines.push(line.trim());
+
+      const totalHeight = lines.length * lineHeight;
+      let startY = y - totalHeight / 2;
+
+      lines.forEach((l, i) => {
+        ctx.fillText(l, x, startY + i * lineHeight);
+      });
+      return startY + totalHeight;
+    }
+
+    function renderPoster() {
+      const canvas = document.getElementById('posterCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const text = document.getElementById('quoteText').value || 'Kutipan Islami Harian';
+      const source = document.getElementById('quoteSource').value || '';
+      const style = document.getElementById('posterStyle').value;
+
+      const palettes = {
+        emerald: { bg1: '#022c22', bg2: '#065f46', accent: '#fbbf24', text: '#ffffff', sub: '#a7f3d0' },
+        midnight: { bg1: '#0f172a', bg2: '#1e3a8a', accent: '#38bdf8', text: '#f8fafc', sub: '#bae6fd' },
+        sand: { bg1: '#fef3c7', bg2: '#fde68a', accent: '#92400e', text: '#451a03', sub: '#78350f' },
+        royal: { bg1: '#09090b', bg2: '#18181b', accent: '#eab308', text: '#fafafa', sub: '#d4d4d8' }
+      };
+      const pal = palettes[style] || palettes.emerald;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, pal.bg1);
+      grad.addColorStop(1, pal.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = pal.accent;
+      ctx.globalAlpha = 0.14;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 420, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(W / 2, H / 2, 380, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(64, 64, W - 128, H - 128);
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🕌 MASJID AL IMAN', W / 2, 145);
+
+      ctx.fillStyle = pal.sub;
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('QUOTES DAKWAH HARIAN • D.I. YOGYAKARTA', W / 2, 185);
+
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(W / 2 - 80, 215, 160, 4);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = 'bold 46px "Amiri", Georgia, serif';
+      const bottomQuoteY = wrapText(ctx, text, W / 2, H / 2 - 10, W - 220, 66);
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'italic bold 30px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`— ${source} —`, W / 2, Math.min(bottomQuoteY + 55, H - 240));
+
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.fillRect(66, H - 185, W - 132, 119);
+
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'bold 24px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Ikuti Media Sosial Resmi Kami:', W / 2, H - 140);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = 'bold 27px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('📷 @ikrar_masjid_al_iman   |   📷 @masjid.al_iman_', W / 2, H - 95);
+    }
+
+    function downloadPoster(format) {
+      const canvas = document.getElementById('posterCanvas');
+      const mimeType = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+      const ext = format === 'jpeg' ? 'jpg' : 'png';
+      const link = document.createElement('a');
+      link.download = `Poster-Dakwah-Masjid-Al-Iman-${Date.now()}.${ext}`;
+      link.href = canvas.toDataURL(mimeType, 0.95);
+      link.click();
+    }
+
+    /* ==========================================================================
+       7. INISIALISASI SAAT HALAMAN DIBUKA
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initIndexedDB();
+      syncPowerUIState();
+      renderPrayerList();
+      fetchDIYSchedule();
+      renderPoster();
+      updateClockAndDates();
+      setInterval(updateClockAndDates, 1000);
+    });
+  </script>
+</body>
+</html>
