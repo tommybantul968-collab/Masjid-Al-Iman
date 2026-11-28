@@ -333,7 +333,7 @@
     .btn-warning { background: var(--warning); color: #fff !important; }
     .btn-secondary { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border); }
 
-    /* ================= JADWAL SHOLAT (READ-ONLY DASHBOARD) ================= */
+    /* ================= JADWAL SHOLAT ================= */
     .region-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .prayer-list { display: flex; flex-direction: column; gap: 0.65rem; }
     .prayer-item {
@@ -347,7 +347,7 @@
     .jumat-badge { background: #047857; color: #fff; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 6px; font-weight: 800; }
     .prayer-time { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 
-    /* ================= JADWAL IMAM & KHOTIB (READ-ONLY DASHBOARD) ================= */
+    /* ================= JADWAL IMAM & KHOTIB ================= */
     .tab-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; background: var(--bg-main); padding: 0.35rem; border-radius: 12px; border: 1px solid var(--border); }
     .tab-btn {
       flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
@@ -506,8 +506,7 @@
         <div class="realtime-clock" id="realtimeClock">00:00:00</div>
         <div class="location-tag">
           <i data-lucide="map-pin" class="icon-sm"></i>
-          <span id="locationLabel">Kabupaten Bantul, D.I. Yogyakarta</span> • 
-          <span>KHGT Muhammadiyah</span>
+          <span id="locationLabel">Kabupaten Bantul, D.I. Yogyakarta</span>
         </div>
         <div class="maghrib-note" id="hijriMaghribStatus">
           <i data-lucide="info" class="icon-sm"></i> Pergantian tanggal Hijriyah otomatis berlangsung saat waktu Maghrib.
@@ -515,19 +514,19 @@
       </div>
 
       <div class="next-prayer-box">
-        <div class="next-prayer-label">Menuju Waktu Sholat Berikutnya</div>
+        <div class="next-prayer-label">Jadwal Sholat Berikutnya</div>
         <div class="next-prayer-name" id="nextPrayerName">-</div>
         <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
         <div style="font-size: 0.8rem; opacity: 0.95; margin-top: 0.45rem; font-weight: 600;" id="tartilStatusBanner">
-          Jangan lupa sholat tepat waktu dan mendengarkan / baca Al-Qur'an. Semoga Allah menerima amal ibadah kita semua. Aamiin.
+          Jangan lupa sholat tepat waktu, mendengarkan / baca Al-Qur'an. Semoga Allah menerima amal ibadah kita semua. Aamiin.
         </div>
       </div>
     </section>
 
-    <!-- MAIN GRID (READ-ONLY DASHBOARD) -->
+    <!-- MAIN GRID -->
     <div class="main-grid">
       
-      <!-- KOLOM 1: JADWAL SHOLAT DIY (READ-ONLY) -->
+      <!-- KOLOM 1: JADWAL SHOLAT DIY -->
       <section class="card">
         <div class="card-header">
           <div class="card-title">
@@ -540,34 +539,34 @@
 
         <div class="region-selector">
           <select id="diyRegion" onchange="changeRegion()" style="flex: 1;">
-            <option value="Bantul">Kabupaten Bantul (DIY)</option>
-            <option value="Kota Yogyakarta">Kota Yogyakarta (DIY)</option>
-            <option value="Sleman">Kabupaten Sleman (DIY)</option>
-            <option value="Kulon Progo">Kabupaten Kulon Progo (DIY)</option>
-            <option value="Gunungkidul">Kabupaten Gunungkidul (DIY)</option>
+            <option value="Bantul">Kabupaten Bantul</option>
+            <option value="Kota Yogyakarta">Kota Yogyakarta</option>
+            <option value="Sleman">Kabupaten Sleman</option>
+            <option value="Kulon Progo">Kabupaten Kulon Progo</option>
+            <option value="Gunungkidul">Kabupaten Gunungkidul</option>
           </select>
         </div>
 
         <div class="prayer-list" id="prayerList"></div>
       </section>
 
-      <!-- KOLOM 2: KONTROL AUDIO MP3 & SIRINE (READ-ONLY VIEW) -->
+      <!-- KOLOM 2: KONTROL AUDIO MP3 & SIRINE -->
       <section class="card">
         <div class="card-header">
           <div class="card-title">
-            <i data-lucide="volume-2" class="icon-inline"></i> Otomatisasi Audio & Sirine
+            <i data-lucide="volume-2" class="icon-inline"></i> Audio & Sirine Otomatis Masjid
           </div>
-          <span class="status-pill" id="masterAudioStatus">Siaga</span>
+          <span class="status-pill" id="masterAudioStatus">Aktif</span>
         </div>
 
         <!-- 1. AUDIO MP3 -->
         <div class="audio-section feature-disabled" id="mp3SectionBox">
           <div class="audio-header">
-            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> 1. Audio MP3 / Tartil Pra-Adzan</span>
+            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> 1. Audio MP3</span>
             <span class="status-pill off" id="mp3Status">Fitur OFF</span>
           </div>
           <div class="master-power-bar">
-            <span class="power-label" id="mp3PowerText">Fitur MP3 Nonaktif (OFF)</span>
+            <span class="power-label" id="mp3PowerText">Fitur Nonaktif (OFF)</span>
             <label class="switch-pill">
               <input type="checkbox" id="powerMp3Switch" onchange="toggleFeaturePower('mp3')">
               <span class="slider-pill"><span>ON</span><span>OFF</span></span>
@@ -589,7 +588,7 @@
             <span class="status-pill off" id="sirenStatus">Fitur OFF</span>
           </div>
           <div class="master-power-bar">
-            <span class="power-label" id="sirenPowerText">Fitur Sirine Nonaktif (OFF)</span>
+            <span class="power-label" id="sirenPowerText">Fitur Nonaktif (OFF)</span>
             <label class="switch-pill">
               <input type="checkbox" id="powerSirenSwitch" onchange="toggleFeaturePower('siren')">
               <span class="slider-pill"><span>ON</span><span>OFF</span></span>
@@ -607,7 +606,7 @@
         <div class="audio-log" id="audioLog">Geser saklar ke ON untuk mengaktifkan otomatisasi.</div>
       </section>
 
-      <!-- KOLOM 3 (FULL WIDTH): JADWAL PETUGAS IMAM & KHOTIB (READ-ONLY) -->
+      <!-- KOLOM 3 (FULL WIDTH): JADWAL PETUGAS -->
       <section class="card full-width">
         <div class="card-header">
           <div class="card-title">
@@ -627,7 +626,7 @@
         <div class="petugas-grid" id="petugasListContainer"></div>
       </section>
 
-      <!-- KOLOM 4 (FULL WIDTH): POSTER QUOTES (AUTO 6 JAM + EDITOR TEMA & GAMBAR) -->
+      <!-- KOLOM 4 (FULL WIDTH): POSTER QUOTES -->
       <section class="card full-width">
         <div class="card-header">
           <div class="card-title">
@@ -644,7 +643,7 @@
             <canvas id="posterCanvas" width="1080" height="1080"></canvas>
             <div style="display: flex; gap: 0.75rem; width: 100%; max-width: 440px;">
               <button class="btn-sm" style="flex: 1; padding: 0.7rem;" onclick="downloadPoster('png')">
-                <i data-lucide="download" class="icon-sm"></i> Unduh Poster PNG
+                <i data-lucide="download" class="icon-sm"></i> Unduh PNG
               </button>
               <button class="btn-sm btn-secondary" style="flex: 1; padding: 0.7rem;" onclick="downloadPoster('jpeg')">
                 <i data-lucide="image" class="icon-sm"></i> Unduh JPG
@@ -683,7 +682,7 @@
               <label style="display:block; font-weight:800; font-size:0.85rem;">Upload Gambar Latar Belakang (JPG/PNG):</label>
               <input type="file" id="posterBgImageInput" accept="image/*" onchange="handlePosterBgUpload(event)">
               <div style="display:flex; gap:0.5rem; align-items:center;">
-                <label style="font-size:0.8rem; font-weight:700;">Gelapkan Gambar (Overlay):</label>
+                <label style="font-size:0.8rem; font-weight:700;">Gelapkan Gambar:</label>
                 <input type="range" id="posterOverlayOpacity" min="0.2" max="0.85" step="0.05" value="0.55" oninput="updatePosterSettings()" style="flex:1;">
               </div>
               <button type="button" class="btn-sm btn-danger" onclick="clearPosterBgImage()">
@@ -734,7 +733,7 @@
       </div>
 
       <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Jenis Huruf (Font):</label>
+        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Jenis Font:</label>
         <select id="fontSelector" onchange="setFontFamily(this.value)" style="width: 100%;">
           <option value="jakarta">Plus Jakarta Sans</option>
           <option value="poppins">Poppins</option>
@@ -745,7 +744,7 @@
       </div>
 
       <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Ukuran Huruf (Font Size):</label>
+        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Font Size:</label>
         <select id="fontSizeSelector" onchange="setFontSize(this.value)" style="width: 100%;">
           <option value="14px">Kecil (14px - Layar HP Compact)</option>
           <option value="16px" selected>Standar (16px - Default)</option>
@@ -770,7 +769,7 @@
         <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Koreksi Tanggal Hijriyah KHGT (Hari):</label>
         <select id="hijriOffsetSelect" onchange="setHijriOffset(this.value)" style="width: 100%;">
           <option value="-1">-1 Hari</option>
-          <option value="0" selected>0 (Patokan Hisab: 28 Nov 2026 Maghrib = 19 Jumadil Akhir 1448 H)</option>
+          <option value="0" selected>0 (Patokan KHGT)</option>
           <option value="1">+1 Hari</option>
         </select>
       </div>
@@ -781,7 +780,7 @@
     </div>
   </div>
 
-  <!-- MODAL KELOLA / EDIT DATA TERPISAH -->
+  <!-- MODAL KELOLA / EDIT DATA -->
   <div id="managerModal" class="modal-backdrop" onclick="if(event.target===this) closeManagerModal()">
     <div class="modal-box" style="max-width: 600px;">
       <div class="modal-header">
@@ -798,7 +797,7 @@
 
   <script>
     /* ==========================================================================
-       1. PWA & SERVICE WORKER (STANDALONE WEB APP BUKAN PINTASAN)
+       1. PWA & SERVICE WORKER
        ========================================================================== */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -836,7 +835,7 @@
     }
 
     /* ==========================================================================
-       2. SETTINGS (THEME, FONT FAMILY, FONT SIZE, NOTIFIKASI, FULLSCREEN)
+       2. SETTINGS (THEME, FONT, NOTIFIKASI, FULLSCREEN)
        ========================================================================== */
     function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; }
     function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
@@ -913,8 +912,6 @@
 
     /* ==========================================================================
        3. KALENDER HIJRIYAH KHGT HISAB
-       PATOKAN: Sabtu, 28 Nov 2026 sebelum Maghrib = 18 Jumadil Akhir 1448 H
-                Sabtu, 28 Nov 2026 setelah Maghrib = 19 Jumadil Akhir 1448 H
        ========================================================================== */
     const HIJRI_MONTHS = [
       "Muharram", "Safar", "Rabiul Awwal", "Rabiul Akhir",
@@ -939,19 +936,13 @@
       return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
     }
 
-    /**
-     * Kalibrasi Absolut Hisab KHGT:
-     * Karena Sabtu 28 Nov 2026 (siang) = 18 Jumadil Akhir 1448 H,
-     * dan Sabtu 28 Nov 2026 (malam setelah Maghrib) = 19 Jumadil Akhir 1448 H,
-     * maka 1 Jumadil Akhir 1448 H (siang) jatuh pada 11 November 2026 M.
-     */
     function gregorianToHijriKHGT(gYear, gMonth, gDay) {
-      const refJDN = getGregorianJDN(2026, 11, 11); // 1 Jumadil Akhir 1448 H (siang)
+      const refJDN = getGregorianJDN(2026, 11, 11);
       const targetJDN = getGregorianJDN(gYear, gMonth, gDay);
       const diffDays = targetJDN - refJDN;
 
       const SYNODIC_MONTH = 29.530588853;
-      const refTotalMonths = (1447 * 12) + 5; // Index 5 = Jumadil Akhir
+      const refTotalMonths = (1447 * 12) + 5;
 
       let estMonthsOffset = Math.floor(diffDays / SYNODIC_MONTH);
       let monthStartJDN = refJDN + Math.round(estMonthsOffset * SYNODIC_MONTH);
@@ -1027,7 +1018,7 @@
     }
 
     /* ==========================================================================
-       4. JADWAL SHOLAT DIY (READ-ONLY DASHBOARD + EDIT/TAMBAH DI MODAL)
+       4. JADWAL SHOLAT DIY (PENYIMPANAN TERPISAH PER WILAYAH)
        ========================================================================== */
     const defaultDIYPresets = {
       "Bantul": [
@@ -1071,9 +1062,13 @@
     document.getElementById('diyRegion').value = currentRegion;
     document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
     
-    let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules')) || defaultDIYPresets[currentRegion];
+    // Muat jadwal spesifik berdasarkan wilayah yang aktif
+    let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || 
+                          JSON.parse(localStorage.getItem('alImanSchedules')) || 
+                          defaultDIYPresets[currentRegion];
 
     function saveSchedules() {
+      localStorage.setItem('alImanSchedules_' + currentRegion, JSON.stringify(prayerSchedules));
       localStorage.setItem('alImanSchedules', JSON.stringify(prayerSchedules));
       renderPrayerList();
       updateClockAndDates();
@@ -1083,12 +1078,17 @@
       currentRegion = document.getElementById('diyRegion').value;
       localStorage.setItem('alImanRegion', currentRegion);
       document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
-      fetchDIYSchedule(true);
+      
+      // Ambil jadwal tersimpan untuk wilayah ini (aman dari reset/timpa otomatis)
+      prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || 
+                        defaultDIYPresets[currentRegion];
+      renderPrayerList();
+      updateClockAndDates();
     }
 
     async function fetchDIYSchedule(forceSync = false) {
-      // Jika sudah ada jadwal tersimpan dan bukan klik sinkronisasi manual, pertahankan jadwal editan user
-      if (!forceSync && localStorage.getItem('alImanSchedules')) {
+      if (!forceSync && localStorage.getItem('alImanSchedules_' + currentRegion)) {
+        prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion));
         renderPrayerList();
         return;
       }
@@ -1111,12 +1111,13 @@
             ...customOnes
           ];
           saveSchedules();
-          if (forceSync) alert(`Jadwal sholat wilayah ${currentRegion} berhasil disinkronkan!`);
+          if (forceSync) alert(`Jadwal sholat wilayah ${currentRegion} berhasil disinkronkan dari API!`);
         }
       } catch (e) {
         const customOnes = prayerSchedules.filter(p => !p.isCore);
         prayerSchedules = [...defaultDIYPresets[currentRegion], ...customOnes];
         saveSchedules();
+        if (forceSync) alert(`Gagal mengambil data online. Menggunakan preset ${currentRegion}.`);
       }
     }
 
@@ -1150,7 +1151,7 @@
     }
 
     /* ==========================================================================
-       5. JADWAL PETUGAS (READ-ONLY DASHBOARD)
+       5. JADWAL PETUGAS
        ========================================================================== */
     let activePetugasCategory = 'jumat';
     let petugasSchedules = JSON.parse(localStorage.getItem('alImanPetugas')) || [
@@ -1339,7 +1340,7 @@
     }
 
     /* ==========================================================================
-       7. POSTER QUOTES (ROTASI 6 JAM + EDITOR TEMA GRADASI & GAMBAR)
+       7. POSTER QUOTES
        ========================================================================== */
     const dailyQuotesCollection = [
       { text: '"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."', source: 'HR. Ahmad & Thabrani' },
@@ -1493,7 +1494,7 @@
     }
 
     /* ==========================================================================
-       8. PANEL PENGELOLAAN MODAL TERPISAH (EDIT & TAMBAH JADWAL SHOLAT)
+       8. PANEL PENGELOLAAN MODAL
        ========================================================================== */
     function openManagerModal(type) {
       const modal = document.getElementById('managerModal');
@@ -1502,7 +1503,7 @@
       modal.style.display = 'flex';
 
       if (type === 'prayer') {
-        title.innerHTML = `<i data-lucide="clock" class="icon-inline"></i> Kelola, Edit & Tambah Jadwal Sholat`;
+        title.innerHTML = `<i data-lucide="clock" class="icon-inline"></i> Kelola, Edit & Tambah Jadwal Sholat (${currentRegion})`;
         body.innerHTML = `
           <div style="margin-bottom: 1.25rem;">
             <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.6rem; color:var(--accent);">1. Edit Jadwal Sholat Saat Ini:</h4>
@@ -1544,7 +1545,7 @@
             <div><label style="font-weight:800; font-size:0.85rem;">Tanggal / Malam Ke-:</label><input type="text" id="mPtgDate" placeholder="Jumat, 4 Des 2026" style="width:100%;" required></div>
             <div><label style="font-weight:800; font-size:0.85rem;">Nama Khotib / Penceramah:</label><input type="text" id="mPtgKhotib" placeholder="Ustadz..." style="width:100%;" required></div>
             <div><label style="font-weight:800; font-size:0.85rem;">Nama Imam:</label><input type="text" id="mPtgImam" placeholder="Ustadz..." style="width:100%;" required></div>
-            <div><label style="font-weight:800; font-size:0.85rem;">Keterangan / Bilal:</label><input type="text" id="mPtgExtra" placeholder="Opsional" style="width:100%;"></div>
+            <div><label style="font-weight:800; font-size:0.85rem;">Keterangan / Muadzin:</label><input type="text" id="mPtgExtra" placeholder="Opsional" style="width:100%;"></div>
             <button type="submit" class="btn-sm" style="padding:0.7rem;">Simpan Petugas</button>
           </form>
           <div style="margin-top:1.2rem; border-top:1px solid var(--border); padding-top:1rem;">
@@ -1587,7 +1588,7 @@
         prayerSchedules[idx].time = timeInput.value;
         saveSchedules();
         renderModalAllPrayersEditor();
-        alert(`Jadwal ${prayerSchedules[idx].name} diperbarui menjadi ${prayerSchedules[idx].time} WIB!`);
+        alert(`Jadwal ${prayerSchedules[idx].name} wilayah ${currentRegion} diperbarui menjadi ${prayerSchedules[idx].time} WIB!`);
       }
     }
 
@@ -1653,7 +1654,14 @@
       renderPrayerList();
       renderPetugasList();
       updatePosterSettings();
-      fetchDIYSchedule(false);
+      
+      // Jika belum ada data tersimpan untuk wilayah ini, lakukan fetch awal
+      if (!localStorage.getItem('alImanSchedules_' + currentRegion)) {
+        fetchDIYSchedule(false);
+      } else {
+        renderPrayerList();
+      }
+
       updateClockAndDates();
       lucide.createIcons();
 
