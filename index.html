@@ -185,7 +185,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       background: var(--bg-card);
       padding: 0.75rem 1.1rem;
       border-radius: 16px;
@@ -238,43 +238,93 @@
     .mgmt-tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
     [data-theme="neon"] .mgmt-tab-btn:hover { color: #060711; }
 
-    /* ================= HERO BANNER ================= */
+    /* ================= HERO BANNER (SEDERHANA & BERSIH) ================= */
     .hero-banner {
       background: var(--bg-banner);
       color: #ffffff;
-      border-radius: 20px;
-      padding: clamp(1.15rem, 3vw, 1.85rem);
-      margin-bottom: 1.35rem;
+      border-radius: 18px;
+      padding: clamp(1rem, 2.5vw, 1.45rem);
+      margin-bottom: 1.25rem;
       box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
+      gap: 1rem 1.5rem;
     }
 
-    .date-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
-    .badge-info {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
     }
-    .badge-hijri { background: rgba(253, 224, 71, 0.22); color: #fef08a; }
+
+    .date-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pill-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-hijri {
+      background: rgba(253, 224, 71, 0.2);
+      color: #fef08a;
+    }
 
     .realtime-clock {
-      font-size: clamp(2rem, 5.5vw, 3.25rem);
-      font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
-      font-variant-numeric: tabular-nums; margin: 0.25rem 0;
+      font-size: clamp(1.9rem, 4.8vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      font-variant-numeric: tabular-nums;
     }
-    .hero-sub { font-size: 0.82rem; opacity: 0.9; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
+
+    .hero-location {
+      font-size: 0.82rem;
+      opacity: 0.88;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
 
     .next-prayer-box {
-      background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px; padding: 1.15rem; text-align: center;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 0.85rem 1.2rem;
+      min-width: 220px;
+      text-align: right;
     }
-    .next-prayer-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; font-weight: 700; }
-    .next-prayer-name { font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 800; margin: 0.2rem 0; color: #fde047; }
-    .next-prayer-countdown { font-size: clamp(1.2rem, 2.5vw, 1.45rem); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .next-prayer-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.82;
+      font-weight: 700;
+    }
+    .next-prayer-name {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 800;
+      color: #fde047;
+      margin-top: 0.1rem;
+    }
+    .next-prayer-countdown {
+      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
 
     /* ================= GRID & CARD ================= */
     .main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
@@ -440,13 +490,14 @@
     }
 
     @media (max-width: 900px) {
-      .hero-banner, .main-grid, .poster-layout { grid-template-columns: 1fr; }
+      .main-grid, .poster-layout { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       .controls-right { width: 100%; }
       .controls-right .icon-btn { flex: 1 1 auto; }
       .mgmt-tab-btn { font-size: 0.74rem; }
+      .next-prayer-box { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; }
     }
   </style>
 </head>
@@ -468,7 +519,7 @@
         <div class="brand-icon"><i data-lucide="landmark"></i></div>
         <div>
           <h1>Masjid Al Iman</h1>
-          <span>Jadwal Sholat, KHGT & Informasi Masjid</span>
+          <span>Jadwal Sholat & Informasi Masjid</span>
         </div>
       </div>
 
@@ -485,33 +536,29 @@
       </div>
     </header>
 
-    <!-- HERO BANNER -->
+    <!-- HERO BANNER SEDERHANA -->
     <section class="hero-banner">
-      <div>
-        <div class="date-badges">
-          <span class="badge-info" id="masehiDate">
+      <div class="hero-left">
+        <div class="date-line">
+          <span class="pill-meta" id="masehiDate">
             <i data-lucide="calendar" class="icon-sm"></i> Memuat Tanggal...
           </span>
-          <span class="badge-info badge-hijri" id="hijriDate">
+          <span class="pill-meta pill-hijri" id="hijriDate">
             <i data-lucide="moon" class="icon-sm"></i> Memuat Hijriyah...
           </span>
         </div>
         <div class="realtime-clock" id="realtimeClock">00:00:00</div>
-        <div class="hero-sub" id="locationLabel">
+        <div class="hero-location" id="locationLabel">
           <i data-lucide="map-pin" class="icon-sm"></i> Kabupaten Bantul, D.I. Yogyakarta
-        </div>
-        <div class="hero-sub" id="hijriMaghribStatus" style="font-size: 0.75rem; opacity: 0.82;">
-          <i data-lucide="info" class="icon-sm"></i> Pergantian tanggal Hijriyah otomatis saat Maghrib.
         </div>
       </div>
 
       <div class="next-prayer-box">
-        <div class="next-prayer-label">Sholat Berikutnya</div>
-        <div class="next-prayer-name" id="nextPrayerName">-</div>
-        <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
-        <div style="font-size: 0.76rem; opacity: 0.9; margin-top: 0.4rem;" id="tartilStatusBanner">
-          Semoga Allah menerima amal ibadah kita semua. Aamiin.
+        <div>
+          <div class="next-prayer-label">Sholat Berikutnya</div>
+          <div class="next-prayer-name" id="nextPrayerName">-</div>
         </div>
+        <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
       </div>
     </section>
 
@@ -968,10 +1015,6 @@
       const khgt = getKHGTDateFormatted(now);
       document.getElementById('hijriDate').innerHTML = `<i data-lucide="moon" class="icon-sm"></i> ${khgt.text} (KHGT)`;
 
-      const maghribObj = prayerSchedules.find(p => p.id === 'maghrib' || p.name.toLowerCase() === 'maghrib');
-      const maghribTimeStr = maghribObj ? maghribObj.time : '17:39';
-      document.getElementById('hijriMaghribStatus').innerHTML = `<i data-lucide="info" class="icon-sm"></i> Berganti otomatis saat Maghrib (${maghribTimeStr} WIB)`;
-
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
@@ -1139,7 +1182,7 @@
       lucide.createIcons();
     }
 
-    /* ================= 6. AUDIO & DSP BERSIH (TANPA PECAH / NOISE) ================= */
+    /* ================= 6. AUDIO & DSP ANTI-PECAH / ANTI-DENGING ================= */
     const DB_NAME = 'MasjidAlImanAudioDB';
     const STORE_NAME = 'audioFiles';
     let db;
@@ -1166,12 +1209,12 @@
     const defaultMp3Dsp = { volume: 100, vocal: 0, bass: 0, echo: 0, treble: 0, clarity: 0 };
     let mp3DspSettings = JSON.parse(localStorage.getItem('alImanMp3Dsp')) || { ...defaultMp3Dsp };
 
-    function makeSoftClipCurve(amount = 20) {
+    function makeSoftClipCurve() {
       const samples = 44100;
       const curve = new Float32Array(samples);
       for (let i = 0; i < samples; i++) {
         const x = (i * 2) / samples - 1;
-        curve[i] = Math.tanh(x * (1 + amount / 40));
+        curve[i] = Math.tanh(x * 1.15);
       }
       return curve;
     }
@@ -1188,39 +1231,38 @@
       audioCtx = new AudioContextClass();
       mp3SourceNode = audioCtx.createMediaElementSource(playerMp3);
 
-      // EQ & Kejernihan (dibatasi aman agar tidak over-boost)
       bassFilter = audioCtx.createBiquadFilter();
       bassFilter.type = 'lowshelf';
-      bassFilter.frequency.value = 120;
+      bassFilter.frequency.value = 110;
 
       vocalFilter = audioCtx.createBiquadFilter();
       vocalFilter.type = 'peaking';
-      vocalFilter.frequency.value = 1800;
-      vocalFilter.Q.value = 1.2;
+      vocalFilter.frequency.value = 1600;
+      vocalFilter.Q.value = 1.0;
 
       clarityHighPass = audioCtx.createBiquadFilter();
       clarityHighPass.type = 'highpass';
-      clarityHighPass.frequency.value = 70;
+      clarityHighPass.frequency.value = 65;
 
       clarityPresence = audioCtx.createBiquadFilter();
       clarityPresence.type = 'peaking';
-      clarityPresence.frequency.value = 3200;
-      clarityPresence.Q.value = 1.1;
+      clarityPresence.frequency.value = 2800;
+      clarityPresence.Q.value = 0.9;
 
       trebleFilter = audioCtx.createBiquadFilter();
       trebleFilter.type = 'highshelf';
-      trebleFilter.frequency.value = 6500;
+      trebleFilter.frequency.value = 5500;
 
-      // Echo berbasis DelayNode bersih (tanpa white noise)
+      // Echo lembut (waktu tunda lebih panjang + redaman frekuensi tinggi agar tidak berdenging)
       delayNode = audioCtx.createDelay(1.0);
-      delayNode.delayTime.value = 0.24;
+      delayNode.delayTime.value = 0.34;
 
       feedbackGainNode = audioCtx.createGain();
-      feedbackGainNode.gain.value = 0.28;
+      feedbackGainNode.gain.value = 0.16;
 
       echoLowpassNode = audioCtx.createBiquadFilter();
       echoLowpassNode.type = 'lowpass';
-      echoLowpassNode.frequency.value = 3800;
+      echoLowpassNode.frequency.value = 3000;
 
       dryGainNode = audioCtx.createGain();
       dryGainNode.gain.value = 1.0;
@@ -1228,34 +1270,30 @@
       wetGainNode = audioCtx.createGain();
       wetGainNode.gain.value = 0.0;
 
-      // Volume 0 - 300 -> Gain 0.0 - 3.0
       masterGainNode = audioCtx.createGain();
       masterGainNode.gain.value = 1.0;
 
-      // Compressor + Soft Limiter agar suara tidak pecah saat di-boost
+      // Compressor halus sebelum soft limiter
       compressorNode = audioCtx.createDynamicsCompressor();
-      compressorNode.threshold.value = -12;
-      compressorNode.knee.value = 24;
-      compressorNode.ratio.value = 6;
-      compressorNode.attack.value = 0.003;
-      compressorNode.release.value = 0.2;
+      compressorNode.threshold.value = -16;
+      compressorNode.knee.value = 28;
+      compressorNode.ratio.value = 8;
+      compressorNode.attack.value = 0.004;
+      compressorNode.release.value = 0.25;
 
       softLimiterNode = audioCtx.createWaveShaper();
-      softLimiterNode.curve = makeSoftClipCurve(18);
+      softLimiterNode.curve = makeSoftClipCurve();
       softLimiterNode.oversample = '4x';
 
-      // Rangkaian jalur sinyal
       mp3SourceNode.connect(bassFilter);
       bassFilter.connect(vocalFilter);
       vocalFilter.connect(clarityHighPass);
       clarityHighPass.connect(clarityPresence);
       clarityPresence.connect(trebleFilter);
 
-      // Jalur Dry
       trebleFilter.connect(dryGainNode);
       dryGainNode.connect(masterGainNode);
 
-      // Jalur Echo (Delay feedback loop)
       trebleFilter.connect(delayNode);
       delayNode.connect(echoLowpassNode);
       echoLowpassNode.connect(feedbackGainNode);
@@ -1263,7 +1301,6 @@
       echoLowpassNode.connect(wetGainNode);
       wetGainNode.connect(masterGainNode);
 
-      // Master -> Compressor -> Soft Limiter -> Output
       masterGainNode.connect(compressorNode);
       compressorNode.connect(softLimiterNode);
       softLimiterNode.connect(audioCtx.destination);
@@ -1298,20 +1335,23 @@
 
       if (audioCtx && masterGainNode) {
         const now = audioCtx.currentTime;
-        // Kurangi sedikit dry gain saat echo besar agar total sinyal tetap seimbang
         const echoRatio = Math.min(1, Math.max(0, echo / 100));
-        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.2, now, 0.02);
-        wetGainNode.gain.setTargetAtTime(echoRatio * 0.55, now, 0.02);
-        feedbackGainNode.gain.setTargetAtTime(0.18 + echoRatio * 0.22, now, 0.02);
 
-        bassFilter.gain.setTargetAtTime(bass, now, 0.02);
-        vocalFilter.gain.setTargetAtTime(vocal, now, 0.02);
-        trebleFilter.gain.setTargetAtTime(treble, now, 0.02);
+        // Batasi wet gain & feedback agar tidak memicu denging/resonansi
+        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.15, now, 0.03);
+        wetGainNode.gain.setTargetAtTime(echoRatio * 0.35, now, 0.03);
+        feedbackGainNode.gain.setTargetAtTime(0.10 + echoRatio * 0.16, now, 0.03);
 
-        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 160, now, 0.02);
-        clarityPresence.gain.setTargetAtTime((clarity / 100) * 6, now, 0.02);
+        // Skala EQ sedikit lebih halus agar tidak pecah saat di-boost
+        bassFilter.gain.setTargetAtTime(bass * 0.85, now, 0.03);
+        vocalFilter.gain.setTargetAtTime(vocal * 0.85, now, 0.03);
+        trebleFilter.gain.setTargetAtTime(treble * 0.75, now, 0.03);
 
-        masterGainNode.gain.setTargetAtTime(vol / 100, now, 0.02);
+        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 140, now, 0.03);
+        clarityPresence.gain.setTargetAtTime((clarity / 100) * 4, now, 0.03);
+
+        // Skala gain volume 0-300 ke 0.0-2.2 agar tetap kencang namun tidak over-saturate
+        masterGainNode.gain.setTargetAtTime((vol / 100) * 0.75, now, 0.03);
       } else {
         playerMp3.volume = Math.min(1, vol / 100);
       }
@@ -1582,7 +1622,7 @@
       ctx.fillStyle = pal.accent;
       ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('MASJID AL IMAN', W / 2, 145);
+      ctx.fillText('MASJID AL IMAN SEROPAN 3', W / 2, 145);
 
       const khgtStr = getKHGTDateFormatted(new Date()).text;
       ctx.fillStyle = pal.sub;
