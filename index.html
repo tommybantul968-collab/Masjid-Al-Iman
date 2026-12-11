@@ -24,93 +24,98 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* ================= TEMA & KONTRAS WARNA TINGGI ================= */
+    /* ================= TEMA WARNA BERSIH & NYAMAN ================= */
     :root, [data-theme="green"] {
-      --bg-main: #ecfdf5;
+      --bg-main: #f4fbf8;
       --bg-card: #ffffff;
-      --bg-banner: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #047857 100%);
-      --text-primary: #022c22;
-      --text-secondary: #1f2937;
-      --text-muted: #4b5563;
+      --bg-soft: #eef7f3;
+      --bg-banner: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      --text-primary: #0f2922;
+      --text-secondary: #2d433c;
+      --text-muted: #5c726b;
       --accent: #047857;
       --accent-hover: #065f46;
-      --border: #a7f3d0;
-      --shadow: 0 10px 25px -5px rgba(2, 44, 34, 0.15);
-      --active-prayer: #d1fae5;
-      --active-border: #059669;
-      --danger: #b91c1c;
-      --warning: #b45309;
+      --border: #d5e8df;
+      --shadow: 0 4px 16px rgba(6, 78, 59, 0.06);
+      --active-prayer: #e6f6ef;
+      --active-border: #10b981;
+      --danger: #dc2626;
+      --warning: #d97706;
     }
 
     [data-theme="light"] {
-      --bg-main: #f1f5f9;
+      --bg-main: #f8fafc;
       --bg-card: #ffffff;
-      --bg-banner: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --bg-soft: #f1f5f9;
+      --bg-banner: linear-gradient(135deg, #1e293b 0%, #334155 100%);
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
-      --accent: #1d4ed8;
-      --accent-hover: #1e40af;
-      --border: #cbd5e1;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.12);
-      --active-prayer: #dbeafe;
-      --active-border: #2563eb;
-      --danger: #b91c1c;
-      --warning: #b45309;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --active-prayer: #eff6ff;
+      --active-border: #3b82f6;
+      --danger: #dc2626;
+      --warning: #d97706;
     }
 
     [data-theme="dark"] {
-      --bg-main: #030712;
-      --bg-card: #0f172a;
-      --bg-banner: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-soft: #1a2234;
+      --bg-banner: linear-gradient(135deg, #111827 0%, #1f2937 100%);
       --text-primary: #f8fafc;
-      --text-secondary: #e2e8f0;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #34d399;
       --accent-hover: #10b981;
-      --border: #334155;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
-      --active-prayer: #064e3b;
+      --border: #243044;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --active-prayer: #0f2e24;
       --active-border: #34d399;
       --danger: #f87171;
       --warning: #fbbf24;
     }
 
     [data-theme="neon"] {
-      --bg-main: #020205;
-      --bg-card: #0a0a16;
-      --bg-banner: linear-gradient(135deg, #120428 0%, #091e3a 50%, #00332c 100%);
+      --bg-main: #060711;
+      --bg-card: #0e1022;
+      --bg-soft: #151830;
+      --bg-banner: linear-gradient(135deg, #160b2e 0%, #0b2545 100%);
       --text-primary: #00ffcc;
-      --text-secondary: #ffffff;
-      --text-muted: #a5b4fc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
       --accent: #00ffcc;
       --accent-hover: #00d4aa;
-      --border: #312e81;
-      --shadow: 0 0 25px rgba(0, 255, 204, 0.25);
-      --active-prayer: rgba(0, 255, 204, 0.18);
+      --border: #24294d;
+      --shadow: 0 0 18px rgba(0, 255, 204, 0.12);
+      --active-prayer: rgba(0, 255, 204, 0.12);
       --active-border: #00ffcc;
-      --danger: #ff0055;
-      --warning: #ffaa00;
+      --danger: #ff3366;
+      --warning: #ffbb33;
     }
 
     [data-theme="gold"] {
-      --bg-main: #fffbeb;
+      --bg-main: #fcfaf4;
       --bg-card: #ffffff;
-      --bg-banner: linear-gradient(135deg, #451a03 0%, #78350f 60%, #92400e 100%);
-      --text-primary: #451a03;
-      --text-secondary: #292524;
-      --text-muted: #78350f;
+      --bg-soft: #f6f0e2;
+      --bg-banner: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+      --text-primary: #3b1d0a;
+      --text-secondary: #57341a;
+      --text-muted: #856245;
       --accent: #b45309;
       --accent-hover: #92400e;
-      --border: #fcd34d;
-      --shadow: 0 10px 25px -5px rgba(120, 53, 15, 0.18);
-      --active-prayer: #fef3c7;
+      --border: #eadbc0;
+      --shadow: 0 4px 16px rgba(120, 53, 15, 0.06);
+      --active-prayer: #fef5e2;
       --active-border: #d97706;
-      --danger: #b91c1c;
-      --warning: #92400e;
+      --danger: #dc2626;
+      --warning: #b45309;
     }
 
-    /* ================= PENGATURAN FONT & UKURAN ================= */
+    /* ================= FONT & BASE ================= */
     :root {
       --app-font: 'Plus Jakarta Sans', sans-serif;
       --base-font-size: 16px;
@@ -121,65 +126,57 @@
     [data-font="merriweather"] { --app-font: 'Merriweather', serif; }
     [data-font="amiri"] { --app-font: 'Amiri', serif; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { font-size: var(--base-font-size); scroll-behavior: smooth; }
     body {
       font-family: var(--app-font);
       background-color: var(--bg-main);
       color: var(--text-primary);
-      line-height: 1.6;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      line-height: 1.55;
+      transition: background-color 0.25s ease, color 0.25s ease;
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
-      padding-bottom: 5.5rem;
+      padding-bottom: 5.8rem;
     }
 
     .container {
       width: 100%;
-      max-width: 1440px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: clamp(0.75rem, 2vw, 1.5rem);
     }
 
     .icon-inline { width: 18px; height: 18px; vertical-align: middle; flex-shrink: 0; }
-    .icon-sm { width: 15px; height: 15px; vertical-align: middle; }
+    .icon-sm { width: 15px; height: 15px; vertical-align: middle; flex-shrink: 0; }
 
-    /* ================= WHATSAPP-STYLE NOTIFICATION TOAST ================= */
+    /* ================= TOAST NOTIFIKASI ================= */
     #waToastNotification {
       position: fixed;
       top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      background: #075e54;
+      background: #065f46;
       color: #ffffff;
-      padding: 0.85rem 1.25rem;
+      padding: 0.8rem 1.15rem;
       border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       z-index: 99999;
-      transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      max-width: 90%;
-      width: 420px;
-      border-left: 5px solid #25d366;
+      transition: top 0.35s ease;
+      max-width: 92%;
+      width: 400px;
     }
-    #waToastNotification.show { top: 20px; }
+    #waToastNotification.show { top: 16px; }
     .wa-toast-icon {
-      background: #25d366;
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-weight: bold;
+      background: rgba(255,255,255,0.2);
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .wa-toast-text h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.1rem; color: #f0fdf4; }
-    .wa-toast-text p { font-size: 0.8rem; opacity: 0.95; }
+    .wa-toast-text h4 { font-size: 0.88rem; font-weight: 700; }
+    .wa-toast-text p { font-size: 0.78rem; opacity: 0.92; }
 
     /* ================= TOP BAR ================= */
     .topbar {
@@ -190,276 +187,272 @@
       gap: 0.75rem;
       margin-bottom: 1.25rem;
       background: var(--bg-card);
-      padding: 0.85rem 1.25rem;
-      border-radius: 18px;
+      padding: 0.75rem 1.1rem;
+      border-radius: 16px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
     }
 
-    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.7rem; }
     .brand-icon {
-      width: 44px; height: 44px; background: var(--accent); color: #fff;
-      border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 40px; height: 40px; background: var(--accent); color: #fff;
+      border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    [data-theme="neon"] .brand-icon { color: #020205; box-shadow: 0 0 12px var(--accent); }
-    .brand h1 { font-size: clamp(1.1rem, 2.5vw, 1.35rem); font-weight: 800; letter-spacing: -0.02em; }
-    .brand span { font-size: 0.78rem; color: var(--text-muted); display: block; font-weight: 600; }
+    [data-theme="neon"] .brand-icon { color: #060711; }
+    .brand h1 { font-size: clamp(1.05rem, 2.2vw, 1.28rem); font-weight: 800; }
+    .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; font-weight: 500; }
 
-    .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .icon-btn {
-      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.85rem;
-      border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main);
-      color: var(--text-primary); font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.48rem 0.78rem; min-height: 38px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-primary); font-family: inherit; font-size: 0.8rem; font-weight: 700;
       cursor: pointer; transition: all 0.2s;
     }
-    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .icon-btn:hover { border-color: var(--accent); }
     .icon-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="neon"] .icon-btn.primary { color: #020205; }
-    #btnInstallPWA { display: none; background: #d97706; color: #fff; border: none; animation: pulse 2s infinite; }
+    [data-theme="neon"] .icon-btn.primary { color: #060711; }
+    #btnInstallPWA { display: none; background: #d97706; color: #fff; border: none; }
 
-    /* ================= BOTTOM FLOATING MANAGEMENT BAR ================= */
+    /* ================= BOTTOM BAR ================= */
     .bottom-mgmt-bar {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
-      padding: 0.6rem 1rem;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
       z-index: 1000;
-      box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
       backdrop-filter: blur(10px);
     }
     .mgmt-tab-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-main);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.5rem; min-height: 40px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-primary); font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
     }
-    .mgmt-tab-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    [data-theme="neon"] .mgmt-tab-btn:hover { color: #020205; }
+    .mgmt-tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="neon"] .mgmt-tab-btn:hover { color: #060711; }
 
     /* ================= HERO BANNER ================= */
     .hero-banner {
       background: var(--bg-banner);
       color: #ffffff;
-      border-radius: 24px;
-      padding: clamp(1.25rem, 3vw, 2rem);
-      margin-bottom: 1.5rem;
+      border-radius: 20px;
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+      margin-bottom: 1.35rem;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 1.5rem;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
       align-items: center;
     }
-    [data-theme="neon"] .hero-banner { border: 1px solid var(--accent); box-shadow: 0 0 25px rgba(0, 255, 204, 0.2); }
 
-    .date-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.85rem; }
+    .date-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.65rem; }
     .badge-info {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
-      padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.88rem; font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.3); color: #ffffff;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
     }
-    .badge-hijri { background: rgba(253, 224, 71, 0.25); border-color: rgba(253, 224, 71, 0.6); color: #fef08a; }
+    .badge-hijri { background: rgba(253, 224, 71, 0.22); color: #fef08a; }
 
     .realtime-clock {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
-      font-variant-numeric: tabular-nums; margin: 0.4rem 0; color: #ffffff;
+      font-size: clamp(2rem, 5.5vw, 3.25rem);
+      font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+      font-variant-numeric: tabular-nums; margin: 0.25rem 0;
     }
-    [data-theme="neon"] .realtime-clock { color: #00ffcc; text-shadow: 0 0 15px rgba(0, 255, 204, 0.6); }
-
-    .location-tag { font-size: 0.9rem; opacity: 0.95; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.4rem; font-weight: 600; }
-    .maghrib-note { font-size: 0.78rem; opacity: 0.9; margin-top: 0.35rem; display: flex; align-items: center; gap: 0.35rem; font-weight: 500; }
+    .hero-sub { font-size: 0.82rem; opacity: 0.9; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
 
     .next-prayer-box {
-      background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 18px; padding: 1.35rem; text-align: center;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px; padding: 1.15rem; text-align: center;
     }
-    .next-prayer-label { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.9; font-weight: 700; }
-    .next-prayer-name { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 800; margin: 0.25rem 0; color: #fde047; }
-    .next-prayer-countdown { font-size: clamp(1.3rem, 2.5vw, 1.6rem); font-weight: 700; font-variant-numeric: tabular-nums; color: #ffffff; }
+    .next-prayer-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85; font-weight: 700; }
+    .next-prayer-name { font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 800; margin: 0.2rem 0; color: #fde047; }
+    .next-prayer-countdown { font-size: clamp(1.2rem, 2.5vw, 1.45rem); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-    /* ================= GRID LAYOUT ================= */
-    .main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    /* ================= GRID & CARD ================= */
+    .main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 20px; padding: clamp(1.1rem, 2.5vw, 1.5rem); box-shadow: var(--shadow);
+      border-radius: 18px; padding: clamp(1rem, 2.5vw, 1.4rem); box-shadow: var(--shadow);
+      min-width: 0;
     }
     .card-header {
       display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--border);
       flex-wrap: wrap; gap: 0.5rem;
     }
-    .card-title { font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; color: var(--text-primary); }
+    .card-title { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
     .full-width { grid-column: 1 / -1; }
 
-    /* ================= FORM & INPUTS ================= */
+    /* ================= FORM & BUTTONS ================= */
     select, input[type="text"], input[type="time"], input[type="date"], input[type="number"], textarea {
-      background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border);
-      padding: 0.6rem 0.85rem; border-radius: 10px; font-family: inherit; font-size: 0.9rem; outline: none; font-weight: 600;
+      background: var(--bg-soft); color: var(--text-primary); border: 1px solid var(--border);
+      padding: 0.6rem 0.8rem; min-height: 40px;
+      border-radius: 10px; font-family: inherit; font-size: 0.88rem; outline: none; font-weight: 600;
     }
     select:focus, input:focus, textarea:focus { border-color: var(--accent); }
 
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 7px;
+      border-radius: 999px; background: var(--border); outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--accent); border: 2px solid #fff; cursor: pointer;
+    }
+
     .btn-sm {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-      padding: 0.45rem 0.8rem; border-radius: 9px; border: none; font-family: inherit;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; transition: all 0.2s;
+      padding: 0.48rem 0.8rem; min-height: 36px;
+      border-radius: 9px; border: none; font-family: inherit;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; background: var(--accent); color: #fff; transition: all 0.15s;
     }
-    .btn-sm:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+    .btn-sm:hover:not(:disabled) { opacity: 0.92; }
     .btn-sm:disabled { opacity: 0.4; cursor: not-allowed; }
-    [data-theme="neon"] .btn-sm { color: #020205; }
+    [data-theme="neon"] .btn-sm { color: #060711; }
     .btn-danger { background: var(--danger); color: #fff !important; }
     .btn-warning { background: var(--warning); color: #fff !important; }
-    .btn-secondary { background: var(--bg-main); color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-secondary { background: var(--bg-soft); color: var(--text-primary); border: 1px solid var(--border); }
 
     /* ================= JADWAL SHOLAT ================= */
-    .region-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .prayer-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .region-selector { margin-bottom: 0.85rem; }
+    .prayer-list { display: flex; flex-direction: column; gap: 0.55rem; }
     .prayer-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 0.85rem 1.1rem; border-radius: 14px; background: var(--bg-main);
-      border: 1px solid var(--border); transition: all 0.2s; gap: 0.5rem;
+      padding: 0.75rem 1rem; border-radius: 12px; background: var(--bg-soft);
+      border: 1px solid transparent; transition: all 0.2s;
     }
-    .prayer-item.active { background: var(--active-prayer); border: 2px solid var(--active-border); transform: scale(1.01); }
-    .prayer-name-wrap { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .prayer-name { font-weight: 800; font-size: 1.05rem; color: var(--text-primary); }
-    .jumat-badge { background: #047857; color: #fff; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 6px; font-weight: 800; }
-    .prayer-time { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .prayer-item.active { background: var(--active-prayer); border-color: var(--active-border); }
+    .prayer-name-wrap { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .prayer-name { font-weight: 700; font-size: 0.98rem; }
+    .jumat-badge { background: var(--accent); color: #fff; font-size: 0.68rem; padding: 0.12rem 0.45rem; border-radius: 6px; font-weight: 700; }
+    [data-theme="neon"] .jumat-badge { color: #060711; }
+    .prayer-time { font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-    /* ================= JADWAL IMAM & KHOTIB ================= */
-    .tab-bar { display: flex; gap: 0.5rem; margin-bottom: 1rem; background: var(--bg-main); padding: 0.35rem; border-radius: 12px; border: 1px solid var(--border); }
-    .tab-btn {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      padding: 0.6rem 0.8rem; border: none; border-radius: 9px; background: transparent;
-      color: var(--text-secondary); font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
-    }
-    .tab-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
-    [data-theme="neon"] .tab-btn.active { color: #020205; }
-
-    .petugas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; }
-    .petugas-card {
-      background: var(--bg-main); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem; transition: transform 0.2s;
-    }
-    .petugas-card:hover { border-color: var(--accent); }
-    .petugas-date-badge {
-      display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; font-weight: 800;
-      padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--active-prayer); color: var(--accent); border: 1px solid var(--active-border);
-    }
-    .petugas-info-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; margin-top: 0.35rem; color: var(--text-secondary); }
-    .petugas-info-row strong { color: var(--text-primary); font-weight: 800; }
-
-    /* ================= AUDIO & SIRINE AUTOMATION ================= */
+    /* ================= AUDIO ================= */
     .audio-section {
-      background: var(--bg-main); border: 2px solid var(--border); border-radius: 16px;
-      padding: 1.1rem; margin-bottom: 1rem; transition: all 0.25s ease;
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.95rem; margin-bottom: 0.8rem;
     }
-    .audio-section.feature-enabled { border-color: var(--accent); box-shadow: 0 4px 14px rgba(4, 120, 87, 0.15); }
-    .audio-section.feature-disabled { opacity: 0.85; }
-    .audio-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 0.5rem; flex-wrap: wrap; }
-    .audio-title { font-weight: 800; font-size: 0.98rem; display: flex; align-items: center; gap: 0.45rem; color: var(--text-primary); }
+    .audio-section.feature-enabled { border-color: var(--active-border); }
+    .audio-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; gap: 0.5rem; }
+    .audio-title { font-weight: 800; font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem; }
 
     .master-power-bar {
       display: flex; justify-content: space-between; align-items: center; background: var(--bg-card);
-      padding: 0.65rem 0.9rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 0.85rem; gap: 0.5rem;
+      padding: 0.5rem 0.75rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 0.65rem;
     }
-    .power-label { font-size: 0.85rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; color: var(--text-primary); }
-    .switch-pill { position: relative; display: inline-block; width: 68px; height: 32px; cursor: pointer; flex-shrink: 0; }
+    .power-label { font-size: 0.8rem; font-weight: 700; }
+    .switch-pill { position: relative; display: inline-block; width: 60px; height: 28px; cursor: pointer; flex-shrink: 0; }
     .switch-pill input { opacity: 0; width: 0; height: 0; }
     .slider-pill {
-      position: absolute; inset: 0; background-color: #64748b; border-radius: 34px; transition: 0.3s;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 0.68rem; font-weight: 800; color: #fff;
+      position: absolute; inset: 0; background-color: #94a3b8; border-radius: 34px; transition: 0.25s;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 7px; font-size: 0.62rem; font-weight: 800; color: #fff;
     }
     .slider-pill::before {
-      content: ""; position: absolute; height: 24px; width: 24px; left: 4px; bottom: 4px;
-      background-color: white; border-radius: 50%; transition: 0.3s; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      content: ""; position: absolute; height: 20px; width: 20px; left: 4px; bottom: 4px;
+      background-color: #fff; border-radius: 50%; transition: 0.25s; z-index: 2;
     }
     .switch-pill input:checked + .slider-pill { background-color: #059669; }
-    .switch-pill input:checked + .slider-pill::before { transform: translateX(36px); }
+    .switch-pill input:checked + .slider-pill::before { transform: translateX(32px); }
 
-    .status-pill { font-size: 0.75rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 800; background: var(--border); color: var(--text-secondary); }
-    .status-pill.playing { background: #059669; color: #fff; animation: pulse 1.5s infinite; }
-    .status-pill.off { background: #fee2e2; color: #b91c1c; }
+    .status-pill { font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 700; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); }
+    .status-pill.off { color: var(--danger); }
 
-    .file-input-wrap { margin: 0.6rem 0; font-size: 0.85rem; color: var(--text-secondary); }
-    .audio-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
-    .schedule-info-note { font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-card); padding: 0.55rem 0.75rem; border-radius: 8px; border-left: 3px solid var(--accent); margin-top: 0.5rem; font-weight: 600; }
-    .audio-log { font-size: 0.8rem; color: var(--text-muted); background: var(--bg-card); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--border); margin-top: 0.5rem; font-weight: 600; }
+    .file-input-wrap { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.45rem; word-break: break-word; }
+    .audio-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+    .audio-controls .btn-sm { flex: 1 1 auto; }
+    .schedule-info-note { font-size: 0.76rem; color: var(--text-secondary); background: var(--bg-card); padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); }
+    .audio-log { font-size: 0.78rem; color: var(--text-muted); padding: 0.25rem 0.2rem; }
 
-    /* ================= POSTER QUOTES & EDITOR TEMA/BG ================= */
-    .poster-layout {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      align-items: start;
+    /* ================= EQ / DSP IN SETTINGS ================= */
+    .dsp-box {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem;
     }
+    .dsp-slider-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .dsp-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; }
+    .dsp-val-badge {
+      background: var(--bg-card); color: var(--accent); border: 1px solid var(--border);
+      padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.74rem; font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= PETUGAS ================= */
+    .tab-bar { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; background: var(--bg-soft); padding: 0.3rem; border-radius: 11px; border: 1px solid var(--border); }
+    .tab-btn {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.52rem 0.65rem; min-height: 38px; border: none; border-radius: 8px; background: transparent;
+      color: var(--text-secondary); font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    [data-theme="neon"] .tab-btn.active { color: #060711; }
+
+    .petugas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.8rem; }
+    .petugas-card {
+      background: var(--bg-soft); border: 1px solid var(--border); border-radius: 13px; padding: 0.9rem;
+    }
+    .petugas-date-badge {
+      display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; font-weight: 700;
+      padding: 0.22rem 0.6rem; border-radius: 999px; background: var(--bg-card); color: var(--accent); border: 1px solid var(--border);
+    }
+    .petugas-info-row { display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; margin-top: 0.4rem; color: var(--text-secondary); }
+    .petugas-info-row strong { color: var(--text-primary); }
+
+    /* ================= POSTER ================= */
+    .poster-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
     .poster-display-wrap {
-      display: flex; flex-direction: column; align-items: center; gap: 1rem; background: var(--bg-main); padding: 1.2rem; border-radius: 18px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+      background: var(--bg-soft); padding: 1rem; border-radius: 14px; border: 1px solid var(--border);
     }
-    #posterCanvas { width: 100%; max-width: 440px; height: auto; border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); }
+    #posterCanvas { width: 100%; max-width: 390px; height: auto; border-radius: 12px; }
     .poster-editor-box {
-      background: var(--bg-main); padding: 1.2rem; border-radius: 18px; border: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 1rem;
+      background: var(--bg-soft); padding: 1rem; border-radius: 14px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.85rem;
     }
-    .poster-info-badge { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 0.4rem; }
 
-    /* ================= MODAL UMUM & SETTINGS ================= */
+    /* ================= MODAL ================= */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px);
-      align-items: center; justify-content: center; z-index: 9999; padding: 1rem;
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px);
+      align-items: center; justify-content: center; z-index: 9999; padding: 0.75rem;
     }
     .modal-box {
       background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border);
-      border-radius: 20px; padding: 1.5rem; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border-radius: 18px; padding: 1.2rem; width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-    .theme-grid-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--border); }
+    .theme-grid-picker { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 0.45rem; }
     .theme-option-btn {
-      padding: 0.6rem; border-radius: 10px; border: 2px solid var(--border); background: var(--bg-main);
-      color: var(--text-primary); font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.52rem 0.4rem; min-height: 38px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-primary); font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .theme-option-btn.active { border-color: var(--accent); background: var(--active-prayer); }
+    .theme-option-btn.active { border-color: var(--accent); background: var(--active-prayer); color: var(--accent); }
 
     .edit-prayer-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--bg-main);
-      padding: 0.6rem 0.8rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.45rem; background: var(--bg-soft); padding: 0.6rem 0.7rem; border-radius: 10px; border: 1px solid var(--border);
     }
 
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    @media (max-width: 900px) {
+      .hero-banner, .main-grid, .poster-layout { grid-template-columns: 1fr; }
+    }
 
-    @media (max-width: 960px) { .hero-banner, .main-grid, .poster-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .controls-right { width: 100%; }
+      .controls-right .icon-btn { flex: 1 1 auto; }
+      .mgmt-tab-btn { font-size: 0.74rem; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- WHATSAPP-STYLE NOTIFICATION TOAST BAR -->
+  <!-- TOAST NOTIFIKASI -->
   <div id="waToastNotification">
     <div class="wa-toast-icon">🕌</div>
     <div class="wa-toast-text">
@@ -469,21 +462,21 @@
   </div>
 
   <div class="container">
-    <!-- TOP NAVBAR -->
+    <!-- TOP BAR -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon"><i data-lucide="landmark"></i></div>
         <div>
           <h1>Masjid Al Iman</h1>
-          <span>Jadwal dan Informasi Masjid</span>
+          <span>Jadwal Sholat, KHGT & Informasi Masjid</span>
         </div>
       </div>
 
       <div class="controls-right">
         <button id="btnInstallPWA" class="icon-btn" onclick="installPWA()">
-          <i data-lucide="download-cloud" class="icon-sm"></i> Install Aplikasi (PWA)
+          <i data-lucide="download-cloud" class="icon-sm"></i> Install PWA
         </button>
-        <button class="icon-btn" onclick="toggleFullscreen()" title="Layar Penuh">
+        <button class="icon-btn" onclick="toggleFullscreen()">
           <i data-lucide="maximize" class="icon-sm"></i> <span id="fsBtnLabel">Layar Penuh</span>
         </button>
         <button class="icon-btn primary" onclick="openSettingsModal()">
@@ -497,48 +490,45 @@
       <div>
         <div class="date-badges">
           <span class="badge-info" id="masehiDate">
-            <i data-lucide="calendar" class="icon-sm"></i> Memuat Tanggal Masehi...
+            <i data-lucide="calendar" class="icon-sm"></i> Memuat Tanggal...
           </span>
           <span class="badge-info badge-hijri" id="hijriDate">
-            <i data-lucide="moon" class="icon-sm"></i> Memuat Kalender Hijriyah...
+            <i data-lucide="moon" class="icon-sm"></i> Memuat Hijriyah...
           </span>
         </div>
         <div class="realtime-clock" id="realtimeClock">00:00:00</div>
-        <div class="location-tag">
-          <i data-lucide="map-pin" class="icon-sm"></i>
-          <span id="locationLabel">Kabupaten Bantul, D.I. Yogyakarta</span>
+        <div class="hero-sub" id="locationLabel">
+          <i data-lucide="map-pin" class="icon-sm"></i> Kabupaten Bantul, D.I. Yogyakarta
         </div>
-        <div class="maghrib-note" id="hijriMaghribStatus">
-          <i data-lucide="info" class="icon-sm"></i> Pergantian tanggal Hijriyah otomatis berlangsung saat waktu Maghrib.
+        <div class="hero-sub" id="hijriMaghribStatus" style="font-size: 0.75rem; opacity: 0.82;">
+          <i data-lucide="info" class="icon-sm"></i> Pergantian tanggal Hijriyah otomatis saat Maghrib.
         </div>
       </div>
 
       <div class="next-prayer-box">
-        <div class="next-prayer-label">Jadwal Sholat Berikutnya</div>
+        <div class="next-prayer-label">Sholat Berikutnya</div>
         <div class="next-prayer-name" id="nextPrayerName">-</div>
         <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
-        <div style="font-size: 0.8rem; opacity: 0.95; margin-top: 0.45rem; font-weight: 600;" id="tartilStatusBanner">
-          Jangan lupa sholat tepat waktu, mendengarkan / baca Al-Qur'an. Semoga Allah menerima amal ibadah kita semua. Aamiin.
+        <div style="font-size: 0.76rem; opacity: 0.9; margin-top: 0.4rem;" id="tartilStatusBanner">
+          Semoga Allah menerima amal ibadah kita semua. Aamiin.
         </div>
       </div>
     </section>
 
     <!-- MAIN GRID -->
     <div class="main-grid">
-      
-      <!-- KOLOM 1: JADWAL SHOLAT DIY -->
+
+      <!-- JADWAL SHOLAT DIY -->
       <section class="card">
         <div class="card-header">
-          <div class="card-title">
-            <i data-lucide="clock" class="icon-inline"></i> Jadwal Sholat Wilayah DIY
-          </div>
+          <div class="card-title"><i data-lucide="clock" class="icon-inline"></i> Jadwal Sholat DIY</div>
           <button class="btn-sm" onclick="fetchDIYSchedule(true)">
-            <i data-lucide="refresh-cw" class="icon-sm"></i> Sinkron DIY
+            <i data-lucide="refresh-cw" class="icon-sm"></i> Sinkron
           </button>
         </div>
 
         <div class="region-selector">
-          <select id="diyRegion" onchange="changeRegion()" style="flex: 1;">
+          <select id="diyRegion" onchange="changeRegion()" style="width: 100%;">
             <option value="Bantul">Kabupaten Bantul</option>
             <option value="Kota Yogyakarta">Kota Yogyakarta</option>
             <option value="Sleman">Kabupaten Sleman</option>
@@ -550,148 +540,126 @@
         <div class="prayer-list" id="prayerList"></div>
       </section>
 
-      <!-- KOLOM 2: KONTROL AUDIO MP3 & SIRINE -->
+      <!-- AUDIO & SIRINE -->
       <section class="card">
         <div class="card-header">
-          <div class="card-title">
-            <i data-lucide="volume-2" class="icon-inline"></i> Audio & Sirine Otomatis Masjid
-          </div>
-          <span class="status-pill" id="masterAudioStatus">Aktif</span>
+          <div class="card-title"><i data-lucide="volume-2" class="icon-inline"></i> Audio & Sirine Otomatis</div>
+          <span class="status-pill" id="masterAudioStatus">Siaga</span>
         </div>
 
-        <!-- 1. AUDIO MP3 -->
-        <div class="audio-section feature-disabled" id="mp3SectionBox">
+        <!-- 1. MP3 -->
+        <div class="audio-section" id="mp3SectionBox">
           <div class="audio-header">
-            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> 1. Audio MP3</span>
-            <span class="status-pill off" id="mp3Status">Fitur OFF</span>
+            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> Audio MP3</span>
+            <span class="status-pill off" id="mp3Status">OFF</span>
           </div>
           <div class="master-power-bar">
-            <span class="power-label" id="mp3PowerText">Fitur Nonaktif (OFF)</span>
+            <span class="power-label" id="mp3PowerText">Nonaktif (OFF)</span>
             <label class="switch-pill">
               <input type="checkbox" id="powerMp3Switch" onchange="toggleFeaturePower('mp3')">
               <span class="slider-pill"><span>ON</span><span>OFF</span></span>
             </label>
           </div>
-          <div class="file-input-wrap" id="mp3FileName">Tidak ada file tersimpan</div>
-          <div class="schedule-info-note">Aktif otomatis 30 menit sebelum adzan jika saklar ON.</div>
+          <div class="file-input-wrap" id="mp3FileName">Belum ada file tersimpan</div>
+          <div class="schedule-info-note" id="mp3DspSummary">Otomatis 30 menit sebelum adzan • Vol: 100</div>
           <div class="audio-controls">
             <button class="btn-sm" id="btnPlayMp3" onclick="playManual('mp3')" disabled><i data-lucide="play" class="icon-sm"></i> Putar</button>
-            <button class="btn-sm btn-warning" id="btnTestMp3" onclick="testAudio20s('mp3')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20dtk</button>
+            <button class="btn-sm btn-warning" id="btnTestMp3" onclick="testAudio20s('mp3')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20d</button>
             <button class="btn-sm btn-danger" onclick="stopAllAudio()"><i data-lucide="square" class="icon-sm"></i> Stop</button>
           </div>
         </div>
 
-        <!-- 2. SIRINE MAGHRIB -->
-        <div class="audio-section feature-disabled" id="sirenSectionBox">
+        <!-- 2. SIRINE -->
+        <div class="audio-section" id="sirenSectionBox">
           <div class="audio-header">
-            <span class="audio-title"><i data-lucide="bell-ring" class="icon-sm"></i> 2. Audio Sirine Maghrib</span>
-            <span class="status-pill off" id="sirenStatus">Fitur OFF</span>
+            <span class="audio-title"><i data-lucide="bell-ring" class="icon-sm"></i> Sirine Maghrib</span>
+            <span class="status-pill off" id="sirenStatus">OFF</span>
           </div>
           <div class="master-power-bar">
-            <span class="power-label" id="sirenPowerText">Fitur Nonaktif (OFF)</span>
+            <span class="power-label" id="sirenPowerText">Nonaktif (OFF)</span>
             <label class="switch-pill">
               <input type="checkbox" id="powerSirenSwitch" onchange="toggleFeaturePower('siren')">
               <span class="slider-pill"><span>ON</span><span>OFF</span></span>
             </label>
           </div>
-          <div class="file-input-wrap" id="sirenFileName">Tidak ada file tersimpan</div>
-          <div class="schedule-info-note">Berbunyi otomatis 30 detik saat tepat waktu Maghrib.</div>
+          <div class="file-input-wrap" id="sirenFileName">Belum ada file tersimpan</div>
+          <div class="schedule-info-note">Otomatis 30 detik saat waktu Maghrib</div>
           <div class="audio-controls">
             <button class="btn-sm" id="btnPlaySiren" onclick="playManual('siren')" disabled><i data-lucide="play" class="icon-sm"></i> Putar</button>
-            <button class="btn-sm btn-warning" id="btnTestSiren" onclick="testAudio20s('siren')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20dtk</button>
+            <button class="btn-sm btn-warning" id="btnTestSiren" onclick="testAudio20s('siren')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20d</button>
             <button class="btn-sm btn-danger" onclick="stopAllAudio()"><i data-lucide="square" class="icon-sm"></i> Stop</button>
           </div>
         </div>
 
-        <div class="audio-log" id="audioLog">Geser saklar ke ON untuk mengaktifkan otomatisasi.</div>
+        <div class="audio-log" id="audioLog">Atur suara MP3 di menu Pengaturan.</div>
       </section>
 
-      <!-- KOLOM 3 (FULL WIDTH): JADWAL PETUGAS -->
+      <!-- JADWAL PETUGAS -->
       <section class="card full-width">
         <div class="card-header">
-          <div class="card-title">
-            <i data-lucide="users" class="icon-inline"></i> Jadwal Petugas Imam & Khotib Masjid Al Iman
-          </div>
+          <div class="card-title"><i data-lucide="users" class="icon-inline"></i> Jadwal Imam & Khotib</div>
         </div>
 
         <div class="tab-bar">
-          <button class="tab-btn active" id="tabJumat" onclick="switchPetugasTab('jumat')">
-            <i data-lucide="calendar-check" class="icon-sm"></i> Sholat Jumat
-          </button>
-          <button class="tab-btn" id="tabTarawihSubuh" onclick="switchPetugasTab('tarawih_subuh')">
-            <i data-lucide="moon-star" class="icon-sm"></i> Tarawih & Subuh
-          </button>
+          <button class="tab-btn active" id="tabJumat" onclick="switchPetugasTab('jumat')">Sholat Jumat</button>
+          <button class="tab-btn" id="tabTarawihSubuh" onclick="switchPetugasTab('tarawih_subuh')">Tarawih & Subuh</button>
         </div>
 
         <div class="petugas-grid" id="petugasListContainer"></div>
       </section>
 
-      <!-- KOLOM 4 (FULL WIDTH): POSTER QUOTES -->
+      <!-- POSTER QUOTES -->
       <section class="card full-width">
         <div class="card-header">
-          <div class="card-title">
-            <i data-lucide="image" class="icon-inline"></i> Poster Quotes Dakwah Harian (Rotasi Otomatis 6 Jam)
-          </div>
-          <div class="poster-info-badge">
-            <i data-lucide="sparkles" class="icon-sm"></i> Kustomisasi Tema & Latar Belakang
-          </div>
+          <div class="card-title"><i data-lucide="image" class="icon-inline"></i> Poster Quotes Dakwah</div>
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Rotasi otomatis tiap 6 jam</span>
         </div>
 
         <div class="poster-layout">
-          <!-- Preview Canvas -->
           <div class="poster-display-wrap">
             <canvas id="posterCanvas" width="1080" height="1080"></canvas>
-            <div style="display: flex; gap: 0.75rem; width: 100%; max-width: 440px;">
-              <button class="btn-sm" style="flex: 1; padding: 0.7rem;" onclick="downloadPoster('png')">
+            <div style="display: flex; gap: 0.6rem; width: 100%; max-width: 390px;">
+              <button class="btn-sm" style="flex: 1;" onclick="downloadPoster('png')">
                 <i data-lucide="download" class="icon-sm"></i> Unduh PNG
               </button>
-              <button class="btn-sm btn-secondary" style="flex: 1; padding: 0.7rem;" onclick="downloadPoster('jpeg')">
+              <button class="btn-sm btn-secondary" style="flex: 1;" onclick="downloadPoster('jpeg')">
                 <i data-lucide="image" class="icon-sm"></i> Unduh JPG
               </button>
             </div>
           </div>
 
-          <!-- Editor Tema & Latar Belakang Poster -->
           <div class="poster-editor-box">
-            <h4 style="font-size: 1rem; font-weight: 800; display:flex; align-items:center; gap:0.4rem;">
-              <i data-lucide="palette" class="icon-sm"></i> Edit Tema & Latar Belakang Poster
-            </h4>
+            <h4 style="font-size: 0.92rem; font-weight: 800;">Tampilan Poster</h4>
 
             <div>
-              <label style="display:block; font-weight:800; font-size:0.85rem; margin-bottom:0.35rem;">Mode Latar Belakang Poster:</label>
+              <label style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:0.3rem;">Mode Latar Belakang</label>
               <select id="posterBgMode" onchange="updatePosterSettings()" style="width:100%;">
-                <option value="auto">Otomatis Berganti Setiap 6 Jam (Default)</option>
-                <option value="gradient">Pilih Tema Gradasi Warna Manual</option>
-                <option value="image">Gunakan Gambar Latar Belakang (Upload)</option>
+                <option value="auto">Otomatis Tiap 6 Jam</option>
+                <option value="gradient">Gradasi Warna Manual</option>
+                <option value="image">Gambar Latar Belakang</option>
               </select>
             </div>
 
             <div id="posterGradientGroup">
-              <label style="display:block; font-weight:800; font-size:0.85rem; margin-bottom:0.35rem;">Pilihan Tema Gradasi Warna:</label>
+              <label style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:0.3rem;">Tema Warna</label>
               <select id="posterGradientTheme" onchange="updatePosterSettings()" style="width:100%;">
-                <option value="emerald">Hijau Zamrud Masjid (Emerald Gold)</option>
-                <option value="midnight">Biru Langit Malam (Midnight Blue)</option>
-                <option value="sand">Krem Pasir Madinah (Warm Sand)</option>
-                <option value="royal">Hitam Elegan Emas (Royal Dark Gold)</option>
-                <option value="sunset">Senja Masjid Agung (Sunset Maroon)</option>
-                <option value="teal">Tosca Modern (Deep Teal)</option>
+                <option value="emerald">Hijau Zamrud</option>
+                <option value="midnight">Biru Malam</option>
+                <option value="sand">Krem Hangat</option>
+                <option value="royal">Hitam Emas</option>
+                <option value="sunset">Senja</option>
+                <option value="teal">Tosca</option>
               </select>
             </div>
 
-            <div id="posterImageGroup" style="display:none; flex-direction:column; gap:0.6rem;">
-              <label style="display:block; font-weight:800; font-size:0.85rem;">Upload Gambar Latar Belakang (JPG/PNG):</label>
+            <div id="posterImageGroup" style="display:none; flex-direction:column; gap:0.55rem;">
+              <label style="display:block; font-weight:700; font-size:0.82rem;">Upload Gambar</label>
               <input type="file" id="posterBgImageInput" accept="image/*" onchange="handlePosterBgUpload(event)">
               <div style="display:flex; gap:0.5rem; align-items:center;">
-                <label style="font-size:0.8rem; font-weight:700;">Gelapkan Gambar:</label>
+                <label style="font-size:0.78rem; font-weight:700;">Kegelapan:</label>
                 <input type="range" id="posterOverlayOpacity" min="0.2" max="0.85" step="0.05" value="0.55" oninput="updatePosterSettings()" style="flex:1;">
               </div>
-              <button type="button" class="btn-sm btn-danger" onclick="clearPosterBgImage()">
-                <i data-lucide="trash-2" class="icon-sm"></i> Hapus Gambar Latar
-              </button>
-            </div>
-
-            <div class="schedule-info-note">
-              Teks kutipan hadits/ayat tetap berputar otomatis setiap 6 jam sekali dan menampilkan tanggal Hijriyah KHGT terkini.
+              <button type="button" class="btn-sm btn-danger" onclick="clearPosterBgImage()">Hapus Gambar</button>
             </div>
           </div>
         </div>
@@ -700,40 +668,69 @@
     </div>
   </div>
 
-  <!-- BOTTOM FLOATING MANAGEMENT BAR -->
+  <!-- BOTTOM BAR -->
   <div class="bottom-mgmt-bar">
-    <button class="mgmt-tab-btn" onclick="openManagerModal('prayer')">
-      <i data-lucide="clock" class="icon-sm"></i> Kelola Jadwal Sholat
-    </button>
-    <button class="mgmt-tab-btn" onclick="openManagerModal('audio')">
-      <i data-lucide="volume-2" class="icon-sm"></i> Upload Audio MP3
-    </button>
-    <button class="mgmt-tab-btn" onclick="openManagerModal('petugas')">
-      <i data-lucide="users" class="icon-sm"></i> Kelola Petugas
-    </button>
+    <button class="mgmt-tab-btn" onclick="openManagerModal('prayer')"><i data-lucide="clock" class="icon-sm"></i> Jadwal</button>
+    <button class="mgmt-tab-btn" onclick="openManagerModal('audio')"><i data-lucide="upload" class="icon-sm"></i> MP3</button>
+    <button class="mgmt-tab-btn" onclick="openManagerModal('petugas')"><i data-lucide="users" class="icon-sm"></i> Petugas</button>
   </div>
 
-  <!-- MODAL PENGATURAN (SETTINGS) -->
+  <!-- MODAL PENGATURAN -->
   <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this) closeSettingsModal()">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="settings" class="icon-inline"></i> Pengaturan Sistem & Tampilan</h3>
+        <h3 style="display:flex; align-items:center; gap:0.45rem; font-size:1rem;"><i data-lucide="settings" class="icon-inline"></i> Pengaturan</h3>
         <button class="btn-sm btn-secondary" onclick="closeSettingsModal()"><i data-lucide="x" class="icon-sm"></i></button>
       </div>
 
-      <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Warna Tema Kontras Tinggi:</label>
-        <div class="theme-grid-picker">
-          <button class="theme-option-btn" data-set-theme="green" onclick="setTheme('green')">🌿 Hijau</button>
-          <button class="theme-option-btn" data-set-theme="light" onclick="setTheme('light')">☀️ Terang</button>
-          <button class="theme-option-btn" data-set-theme="dark" onclick="setTheme('dark')">🌙 Gelap</button>
-          <button class="theme-option-btn" data-set-theme="neon" onclick="setTheme('neon')">⚡ Neon</button>
-          <button class="theme-option-btn" data-set-theme="gold" onclick="setTheme('gold')">🕌 Emas</button>
+      <!-- PENGATURAN SUARA MP3 -->
+      <div style="margin-bottom: 1.1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+          <label style="font-weight:800; font-size:0.88rem;">Suara MP3</label>
+          <button type="button" class="btn-sm btn-secondary" onclick="resetMp3AudioSettings()">Reset</button>
+        </div>
+
+        <div class="dsp-box">
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Volume (0 – 300)</span><span class="dsp-val-badge" id="mp3VolVal">100</span></div>
+            <input type="range" id="mp3VolSlider" min="0" max="300" step="1" value="100" oninput="updateMp3AudioSettings()">
+          </div>
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Vokal</span><span class="dsp-val-badge" id="mp3VocalVal">0 dB</span></div>
+            <input type="range" id="mp3VocalSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+          </div>
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Bass</span><span class="dsp-val-badge" id="mp3BassVal">0 dB</span></div>
+            <input type="range" id="mp3BassSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+          </div>
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Echo</span><span class="dsp-val-badge" id="mp3EchoVal">0%</span></div>
+            <input type="range" id="mp3EchoSlider" min="0" max="100" step="1" value="0" oninput="updateMp3AudioSettings()">
+          </div>
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Treble</span><span class="dsp-val-badge" id="mp3TrebleVal">0 dB</span></div>
+            <input type="range" id="mp3TrebleSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+          </div>
+          <div class="dsp-slider-item">
+            <div class="dsp-slider-header"><span>Kejernihan Suara</span><span class="dsp-val-badge" id="mp3ClarityVal">0%</span></div>
+            <input type="range" id="mp3ClaritySlider" min="0" max="100" step="1" value="0" oninput="updateMp3AudioSettings()">
+          </div>
         </div>
       </div>
 
-      <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Jenis Font:</label>
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Tema</label>
+        <div class="theme-grid-picker">
+          <button class="theme-option-btn" data-set-theme="green" onclick="setTheme('green')">Hijau</button>
+          <button class="theme-option-btn" data-set-theme="light" onclick="setTheme('light')">Terang</button>
+          <button class="theme-option-btn" data-set-theme="dark" onclick="setTheme('dark')">Gelap</button>
+          <button class="theme-option-btn" data-set-theme="neon" onclick="setTheme('neon')">Neon</button>
+          <button class="theme-option-btn" data-set-theme="gold" onclick="setTheme('gold')">Emas</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Jenis Huruf</label>
         <select id="fontSelector" onchange="setFontFamily(this.value)" style="width: 100%;">
           <option value="jakarta">Plus Jakarta Sans</option>
           <option value="poppins">Poppins</option>
@@ -743,30 +740,29 @@
         </select>
       </div>
 
-      <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Font Size:</label>
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Ukuran Huruf</label>
         <select id="fontSizeSelector" onchange="setFontSize(this.value)" style="width: 100%;">
-          <option value="14px">Kecil (14px - Layar HP Compact)</option>
-          <option value="16px" selected>Standar (16px - Default)</option>
-          <option value="18px">Besar (18px - Nyaman Dibaca)</option>
-          <option value="20px">Ekstra Besar (20px - Monitor / TV Masjid)</option>
+          <option value="14px">Kecil (HP)</option>
+          <option value="16px" selected>Standar</option>
+          <option value="18px">Besar</option>
+          <option value="20px">Ekstra Besar</option>
         </select>
       </div>
 
-      <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Notifikasi Pra-Adzan (30 Menit):</label>
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Notifikasi Pra-Adzan (30 Menit)</label>
         <div class="master-power-bar" style="margin-bottom:0;">
-          <span class="power-label" id="notifPowerLabel">Notifikasi WA Nonaktif (OFF)</span>
+          <span class="power-label" id="notifPowerLabel">Nonaktif (OFF)</span>
           <label class="switch-pill">
             <input type="checkbox" id="powerNotifSwitch" onchange="toggleNotificationPower()">
             <span class="slider-pill"><span>ON</span><span>OFF</span></span>
           </label>
         </div>
-        <small style="color: var(--text-muted); display:block; margin-top:4px; font-weight:600;">Memunculkan bar notifikasi perangkat 30 menit sebelum sholat.</small>
       </div>
 
-      <div class="form-group" style="margin-bottom: 1.1rem;">
-        <label style="display:block; font-weight:800; margin-bottom:0.4rem;">Koreksi Tanggal Hijriyah KHGT (Hari):</label>
+      <div style="margin-bottom: 1rem;">
+        <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Koreksi Hijriyah KHGT</label>
         <select id="hijriOffsetSelect" onchange="setHijriOffset(this.value)" style="width: 100%;">
           <option value="-1">-1 Hari</option>
           <option value="0" selected>0 (Patokan KHGT)</option>
@@ -774,36 +770,31 @@
         </select>
       </div>
 
-      <div style="display:flex; justify-content:flex-end; margin-top: 1.2rem;">
-        <button class="btn-sm" onclick="closeSettingsModal()"><i data-lucide="check" class="icon-sm"></i> Selesai</button>
+      <div style="display:flex; justify-content:flex-end;">
+        <button class="btn-sm" onclick="closeSettingsModal()">Selesai</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL KELOLA / EDIT DATA -->
+  <!-- MODAL KELOLA -->
   <div id="managerModal" class="modal-backdrop" onclick="if(event.target===this) closeManagerModal()">
-    <div class="modal-box" style="max-width: 600px;">
+    <div class="modal-box">
       <div class="modal-header">
-        <h3 id="managerModalTitle" style="display:flex; align-items:center; gap:0.5rem;"><i data-lucide="edit" class="icon-inline"></i> Panel Pengelolaan</h3>
+        <h3 id="managerModalTitle" style="font-size:1rem;">Kelola Data</h3>
         <button class="btn-sm btn-secondary" onclick="closeManagerModal()"><i data-lucide="x" class="icon-sm"></i></button>
       </div>
       <div id="managerModalBody"></div>
     </div>
   </div>
 
-  <!-- ELEMEN AUDIO TERSEMBUNYI -->
-  <audio id="audioPlayerMp3"></audio>
+  <audio id="audioPlayerMp3" crossorigin="anonymous"></audio>
   <audio id="audioPlayerSiren"></audio>
 
   <script>
-    /* ==========================================================================
-       1. PWA & SERVICE WORKER
-       ========================================================================== */
+    /* ================= 1. PWA ================= */
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
-          .then(reg => console.log('PWA Service Worker aktif:', reg.scope))
-          .catch(err => console.warn('SW gagal:', err));
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
       });
     }
 
@@ -823,21 +814,17 @@
 
     async function installPWA() {
       if (!deferredPrompt) {
-        alert('Aplikasi PWA sudah terinstal atau gunakan menu "Install App / Tambahkan ke Layar Utama" pada browser Anda.');
+        alert('Gunakan menu "Tambahkan ke Layar Utama" pada browser Anda.');
         return;
       }
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        document.getElementById('btnInstallPWA').style.display = 'none';
-      }
+      if (outcome === 'accepted') document.getElementById('btnInstallPWA').style.display = 'none';
       deferredPrompt = null;
     }
 
-    /* ==========================================================================
-       2. SETTINGS (THEME, FONT, NOTIFIKASI, FULLSCREEN)
-       ========================================================================== */
-    function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; }
+    /* ================= 2. PENGATURAN UMUM ================= */
+    function openSettingsModal() { document.getElementById('settingsModal').style.display = 'flex'; lucide.createIcons(); }
     function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
 
     function setTheme(themeName) {
@@ -884,21 +871,18 @@
       notifEnabled = document.getElementById('powerNotifSwitch').checked;
       localStorage.setItem('alImanNotif', notifEnabled);
       updateNotifUI();
-      if (notifEnabled && "Notification" in window) {
-        Notification.requestPermission();
-      }
+      if (notifEnabled && "Notification" in window) Notification.requestPermission();
     }
 
     function updateNotifUI() {
-      const lbl = document.getElementById('notifPowerLabel');
-      lbl.textContent = notifEnabled ? 'Notifikasi WA Aktif (ON)' : 'Notifikasi WA Nonaktif (OFF)';
+      document.getElementById('notifPowerLabel').textContent = notifEnabled ? 'Aktif (ON)' : 'Nonaktif (OFF)';
     }
 
     function triggerWANotification(prayerName, timeStr) {
       if (!notifEnabled) return;
       const toast = document.getElementById('waToastNotification');
       document.getElementById('waToastTitle').textContent = `Pengingat Sholat: ${prayerName}`;
-      document.getElementById('waToastDesc').textContent = `Waktu ${prayerName} (${timeStr}) akan tiba 30 menit lagi.`;
+      document.getElementById('waToastDesc').textContent = `Waktu ${prayerName} (${timeStr}) 30 menit lagi.`;
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 6000);
 
@@ -910,9 +894,7 @@
       }
     }
 
-    /* ==========================================================================
-       3. KALENDER HIJRIYAH KHGT HISAB
-       ========================================================================== */
+    /* ================= 3. KALENDER HIJRIYAH KHGT ================= */
     const HIJRI_MONTHS = [
       "Muharram", "Safar", "Rabiul Awwal", "Rabiul Akhir",
       "Jumadil Awal", "Jumadil Akhir", "Rajab", "Sya'ban",
@@ -940,7 +922,6 @@
       const refJDN = getGregorianJDN(2026, 11, 11);
       const targetJDN = getGregorianJDN(gYear, gMonth, gDay);
       const diffDays = targetJDN - refJDN;
-
       const SYNODIC_MONTH = 29.530588853;
       const refTotalMonths = (1447 * 12) + 5;
 
@@ -963,50 +944,33 @@
       const hYear = Math.floor(totalMonths / 12) + 1;
       const hMonthIndex = ((totalMonths % 12) + 12) % 12;
 
-      return {
-        day: hDay,
-        monthIndex: hMonthIndex,
-        monthName: HIJRI_MONTHS[hMonthIndex],
-        year: hYear
-      };
+      return { day: hDay, monthName: HIJRI_MONTHS[hMonthIndex], year: hYear };
     }
 
     function isAfterMaghrib(now) {
       const maghribObj = prayerSchedules.find(p => p.id === 'maghrib' || p.name.toLowerCase() === 'maghrib');
-      const maghribTimeStr = maghribObj ? maghribObj.time : '17:39';
-      const [mh, mm] = maghribTimeStr.split(':').map(Number);
+      const [mh, mm] = (maghribObj ? maghribObj.time : '17:39').split(':').map(Number);
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       return nowSec >= (mh * 3600 + mm * 60);
     }
 
     function getKHGTDateFormatted(now) {
       const passedMaghrib = isAfterMaghrib(now);
-      const effectiveDate = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + (passedMaghrib ? 1 : 0) + hijriDayOffset
-      );
-      const h = gregorianToHijriKHGT(
-        effectiveDate.getFullYear(),
-        effectiveDate.getMonth() + 1,
-        effectiveDate.getDate()
-      );
+      const effectiveDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (passedMaghrib ? 1 : 0) + hijriDayOffset);
+      const h = gregorianToHijriKHGT(effectiveDate.getFullYear(), effectiveDate.getMonth() + 1, effectiveDate.getDate());
       return { text: `${h.day} ${h.monthName} ${h.year} H`, passedMaghrib };
     }
 
     function updateClockAndDates() {
       const now = new Date();
-      const masehiOptions = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-      document.getElementById('masehiDate').innerHTML = `<i data-lucide="calendar" class="icon-sm"></i> ${now.toLocaleDateString('id-ID', masehiOptions)}`;
+      document.getElementById('masehiDate').innerHTML = `<i data-lucide="calendar" class="icon-sm"></i> ${now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
 
       const khgt = getKHGTDateFormatted(now);
       document.getElementById('hijriDate').innerHTML = `<i data-lucide="moon" class="icon-sm"></i> ${khgt.text} (KHGT)`;
 
       const maghribObj = prayerSchedules.find(p => p.id === 'maghrib' || p.name.toLowerCase() === 'maghrib');
       const maghribTimeStr = maghribObj ? maghribObj.time : '17:39';
-      document.getElementById('hijriMaghribStatus').innerHTML = khgt.passedMaghrib
-        ? `<i data-lucide="check-circle-2" class="icon-sm"></i> Waktu Maghrib (${maghribTimeStr} WIB) telah tiba`
-        : `<i data-lucide="info" class="icon-sm"></i> Pergantian tanggal Hijriyah otomatis berlangsung saat Maghrib (${maghribTimeStr} WIB).`;
+      document.getElementById('hijriMaghribStatus').innerHTML = `<i data-lucide="info" class="icon-sm"></i> Berganti otomatis saat Maghrib (${maghribTimeStr} WIB)`;
 
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
@@ -1017,9 +981,7 @@
       checkPrayerAndAudioAutomation(now);
     }
 
-    /* ==========================================================================
-       4. JADWAL SHOLAT DIY (PENYIMPANAN TERPISAH PER WILAYAH)
-       ========================================================================== */
+    /* ================= 4. JADWAL SHOLAT DIY ================= */
     const defaultDIYPresets = {
       "Bantul": [
         { id: 'subuh', name: 'Subuh', time: '03:54', isCore: true },
@@ -1060,11 +1022,10 @@
 
     let currentRegion = localStorage.getItem('alImanRegion') || 'Bantul';
     document.getElementById('diyRegion').value = currentRegion;
-    document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
-    
-    // Muat jadwal spesifik berdasarkan wilayah yang aktif
-    let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || 
-                          JSON.parse(localStorage.getItem('alImanSchedules')) || 
+    document.getElementById('locationLabel').innerHTML = `<i data-lucide="map-pin" class="icon-sm"></i> ${currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion}, D.I. Yogyakarta`;
+
+    let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) ||
+                          JSON.parse(localStorage.getItem('alImanSchedules')) ||
                           defaultDIYPresets[currentRegion];
 
     function saveSchedules() {
@@ -1077,11 +1038,8 @@
     function changeRegion() {
       currentRegion = document.getElementById('diyRegion').value;
       localStorage.setItem('alImanRegion', currentRegion);
-      document.getElementById('locationLabel').textContent = (currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion) + ', D.I. Yogyakarta';
-      
-      // Ambil jadwal tersimpan untuk wilayah ini (aman dari reset/timpa otomatis)
-      prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || 
-                        defaultDIYPresets[currentRegion];
+      document.getElementById('locationLabel').innerHTML = `<i data-lucide="map-pin" class="icon-sm"></i> ${currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion}, D.I. Yogyakarta`;
+      prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || defaultDIYPresets[currentRegion];
       renderPrayerList();
       updateClockAndDates();
     }
@@ -1111,19 +1069,18 @@
             ...customOnes
           ];
           saveSchedules();
-          if (forceSync) alert(`Jadwal sholat wilayah ${currentRegion} berhasil disinkronkan dari API!`);
+          if (forceSync) alert(`Jadwal ${currentRegion} berhasil disinkronkan.`);
         }
       } catch (e) {
         const customOnes = prayerSchedules.filter(p => !p.isCore);
         prayerSchedules = [...defaultDIYPresets[currentRegion], ...customOnes];
         saveSchedules();
-        if (forceSync) alert(`Gagal mengambil data online. Menggunakan preset ${currentRegion}.`);
+        if (forceSync) alert(`Offline: memakai jadwal preset ${currentRegion}.`);
       }
     }
 
     function getDisplayPrayerName(prayer, dateObj = new Date()) {
-      const isFriday = dateObj.getDay() === 5;
-      if (isFriday && (prayer.id === 'dzuhur' || prayer.name.toLowerCase() === 'dzuhur')) return 'Sholat Jumat';
+      if (dateObj.getDay() === 5 && (prayer.id === 'dzuhur' || prayer.name.toLowerCase() === 'dzuhur')) return 'Sholat Jumat';
       return prayer.name;
     }
 
@@ -1141,7 +1098,7 @@
           <div class="prayer-item ${isActive ? 'active' : ''}">
             <div class="prayer-name-wrap">
               <span class="prayer-name">${displayName}</span>
-              ${isJumat ? '<span class="jumat-badge">Hari Jumat</span>' : ''}
+              ${isJumat ? '<span class="jumat-badge">Jumat</span>' : ''}
             </div>
             <div class="prayer-time">${p.time}</div>
           </div>
@@ -1150,13 +1107,11 @@
       lucide.createIcons();
     }
 
-    /* ==========================================================================
-       5. JADWAL PETUGAS
-       ========================================================================== */
+    /* ================= 5. PETUGAS ================= */
     let activePetugasCategory = 'jumat';
     let petugasSchedules = JSON.parse(localStorage.getItem('alImanPetugas')) || [
-      { id: 'ptg_1', category: 'jumat', dateLabel: 'Jumat, 4 Des 2026', khotib: 'Ustadz H. Muhammad Fauzi', imam: 'Ustadz Ahmad Zulfikar', extra: 'Muadzin: Rizky' },
-      { id: 'ptg_2', category: 'tarawih_subuh', dateLabel: 'Malam ke-1 Ramadhan 1448 H', khotib: 'Ustadz Drs. H. Abdul Rahman', imam: 'Ustadz Hafidz', extra: 'Kultum Ramadhan' }
+      { id: 'ptg_1', category: 'jumat', dateLabel: 'Jumat, 11 Des 2026', khotib: 'Ustadz H. Muhammad Fauzi', imam: 'Ustadz Ahmad Zulfikar', extra: 'Muadzin: Rizky' },
+      { id: 'ptg_2', category: 'tarawih_subuh', dateLabel: 'Subuh Ahad', khotib: 'Ustadz Drs. H. Abdul Rahman', imam: 'Ustadz Hafidz', extra: 'Kultum Subuh' }
     ];
 
     function switchPetugasTab(category) {
@@ -1170,28 +1125,179 @@
       const container = document.getElementById('petugasListContainer');
       const filtered = petugasSchedules.filter(item => item.category === activePetugasCategory);
       if (filtered.length === 0) {
-        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:1.5rem; color:var(--text-muted); font-weight:600;">Belum ada jadwal petugas. Gunakan menu kelola di bawah untuk menambah.</div>`;
+        container.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:1.25rem; color:var(--text-muted); font-size:0.88rem;">Belum ada jadwal petugas.</div>`;
         return;
       }
       container.innerHTML = filtered.map(item => `
         <div class="petugas-card">
-          <div>
-            <span class="petugas-date-badge"><i data-lucide="calendar" class="icon-sm"></i> ${item.dateLabel}</span>
-            <div class="petugas-info-row"><i data-lucide="mic" class="icon-sm"></i><span>Khotib: <strong>${item.khotib}</strong></span></div>
-            <div class="petugas-info-row"><i data-lucide="user-check" class="icon-sm"></i><span>Imam: <strong>${item.imam}</strong></span></div>
-            ${item.extra ? `<div class="petugas-info-row" style="font-size: 0.82rem;"><i data-lucide="info" class="icon-sm"></i><span>${item.extra}</span></div>` : ''}
-          </div>
+          <span class="petugas-date-badge"><i data-lucide="calendar" class="icon-sm"></i> ${item.dateLabel}</span>
+          <div class="petugas-info-row"><i data-lucide="mic" class="icon-sm"></i><span>Khotib: <strong>${item.khotib}</strong></span></div>
+          <div class="petugas-info-row"><i data-lucide="user-check" class="icon-sm"></i><span>Imam: <strong>${item.imam}</strong></span></div>
+          ${item.extra ? `<div class="petugas-info-row" style="font-size:0.8rem;"><i data-lucide="info" class="icon-sm"></i><span>${item.extra}</span></div>` : ''}
         </div>
       `).join('');
       lucide.createIcons();
     }
 
-    /* ==========================================================================
-       6. AUDIO & INDEXEDDB MANAGEMENT
-       ========================================================================== */
+    /* ================= 6. AUDIO & DSP (VOL 0-300, VOKAL, BASS, ECHO, TREBLE, JERNIH) ================= */
     const DB_NAME = 'MasjidAlImanAudioDB';
     const STORE_NAME = 'audioFiles';
     let db;
+
+    const playerMp3 = document.getElementById('audioPlayerMp3');
+    const playerSiren = document.getElementById('audioPlayerSiren');
+
+    let audioCtx = null;
+    let mp3SourceNode = null;
+    let bassFilter = null;
+    let vocalFilter = null;
+    let clarityHighPass = null;
+    let clarityPresence = null;
+    let trebleFilter = null;
+    let compressorNode = null;
+    let dryGainNode = null;
+    let wetGainNode = null;
+    let convolverNode = null;
+    let masterGainNode = null;
+
+    const defaultMp3Dsp = { volume: 100, vocal: 0, bass: 0, echo: 0, treble: 0, clarity: 0 };
+    let mp3DspSettings = JSON.parse(localStorage.getItem('alImanMp3Dsp')) || { ...defaultMp3Dsp };
+
+    function createEchoImpulse(ctx, duration = 0.45, decay = 2.6) {
+      const rate = ctx.sampleRate;
+      const length = Math.max(1, Math.floor(rate * duration));
+      const impulse = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+      }
+      return impulse;
+    }
+
+    function initMp3AudioEngine() {
+      if (audioCtx) {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return;
+      }
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+
+      audioCtx = new AudioContextClass();
+      mp3SourceNode = audioCtx.createMediaElementSource(playerMp3);
+
+      bassFilter = audioCtx.createBiquadFilter();
+      bassFilter.type = 'lowshelf';
+      bassFilter.frequency.value = 120;
+
+      vocalFilter = audioCtx.createBiquadFilter();
+      vocalFilter.type = 'peaking';
+      vocalFilter.frequency.value = 1800;
+      vocalFilter.Q.value = 1.4;
+
+      clarityHighPass = audioCtx.createBiquadFilter();
+      clarityHighPass.type = 'highpass';
+      clarityHighPass.frequency.value = 80;
+
+      clarityPresence = audioCtx.createBiquadFilter();
+      clarityPresence.type = 'peaking';
+      clarityPresence.frequency.value = 3400;
+      clarityPresence.Q.value = 1.2;
+
+      trebleFilter = audioCtx.createBiquadFilter();
+      trebleFilter.type = 'highshelf';
+      trebleFilter.frequency.value = 6500;
+
+      compressorNode = audioCtx.createDynamicsCompressor();
+      compressorNode.threshold.value = -14;
+      compressorNode.knee.value = 18;
+      compressorNode.ratio.value = 4;
+      compressorNode.attack.value = 0.005;
+      compressorNode.release.value = 0.15;
+
+      dryGainNode = audioCtx.createGain();
+      wetGainNode = audioCtx.createGain();
+      convolverNode = audioCtx.createConvolver();
+      convolverNode.buffer = createEchoImpulse(audioCtx);
+      masterGainNode = audioCtx.createGain();
+
+      mp3SourceNode.connect(bassFilter);
+      bassFilter.connect(vocalFilter);
+      vocalFilter.connect(clarityHighPass);
+      clarityHighPass.connect(clarityPresence);
+      clarityPresence.connect(trebleFilter);
+      trebleFilter.connect(compressorNode);
+
+      compressorNode.connect(dryGainNode);
+      dryGainNode.connect(masterGainNode);
+
+      compressorNode.connect(convolverNode);
+      convolverNode.connect(wetGainNode);
+      wetGainNode.connect(masterGainNode);
+
+      masterGainNode.connect(audioCtx.destination);
+      applyMp3DspToNodes();
+    }
+
+    function applyMp3DspToNodes() {
+      const vol = Number(mp3DspSettings.volume ?? 100);
+      const vocal = Number(mp3DspSettings.vocal ?? 0);
+      const bass = Number(mp3DspSettings.bass ?? 0);
+      const echo = Number(mp3DspSettings.echo ?? 0);
+      const treble = Number(mp3DspSettings.treble ?? 0);
+      const clarity = Number(mp3DspSettings.clarity ?? 0);
+
+      document.getElementById('mp3VolSlider').value = vol;
+      document.getElementById('mp3VocalSlider').value = vocal;
+      document.getElementById('mp3BassSlider').value = bass;
+      document.getElementById('mp3EchoSlider').value = echo;
+      document.getElementById('mp3TrebleSlider').value = treble;
+      document.getElementById('mp3ClaritySlider').value = clarity;
+
+      document.getElementById('mp3VolVal').textContent = `${vol}`;
+      document.getElementById('mp3VocalVal').textContent = `${vocal > 0 ? '+' : ''}${vocal} dB`;
+      document.getElementById('mp3BassVal').textContent = `${bass > 0 ? '+' : ''}${bass} dB`;
+      document.getElementById('mp3EchoVal').textContent = `${echo}%`;
+      document.getElementById('mp3TrebleVal').textContent = `${treble > 0 ? '+' : ''}${treble} dB`;
+      document.getElementById('mp3ClarityVal').textContent = `${clarity}%`;
+
+      document.getElementById('mp3DspSummary').textContent =
+        `Otomatis 30m sebelum adzan • Vol ${vol} • Vokal ${vocal}dB • Bass ${bass}dB • Echo ${echo}% • Treble ${treble}dB • Jernih ${clarity}%`;
+
+      if (audioCtx && masterGainNode) {
+        const now = audioCtx.currentTime;
+        masterGainNode.gain.setTargetAtTime(vol / 100, now, 0.02);
+        bassFilter.gain.setTargetAtTime(bass, now, 0.02);
+        vocalFilter.gain.setTargetAtTime(vocal, now, 0.02);
+        trebleFilter.gain.setTargetAtTime(treble, now, 0.02);
+        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 190, now, 0.02);
+        clarityPresence.gain.setTargetAtTime((clarity / 100) * 8, now, 0.02);
+        wetGainNode.gain.setTargetAtTime((echo / 100) * 0.85, now, 0.02);
+        dryGainNode.gain.setTargetAtTime(1, now, 0.02);
+      } else {
+        playerMp3.volume = Math.min(1, vol / 100);
+      }
+    }
+
+    function updateMp3AudioSettings() {
+      mp3DspSettings = {
+        volume: parseInt(document.getElementById('mp3VolSlider').value, 10) || 0,
+        vocal: parseInt(document.getElementById('mp3VocalSlider').value, 10) || 0,
+        bass: parseInt(document.getElementById('mp3BassSlider').value, 10) || 0,
+        echo: parseInt(document.getElementById('mp3EchoSlider').value, 10) || 0,
+        treble: parseInt(document.getElementById('mp3TrebleSlider').value, 10) || 0,
+        clarity: parseInt(document.getElementById('mp3ClaritySlider').value, 10) || 0
+      };
+      localStorage.setItem('alImanMp3Dsp', JSON.stringify(mp3DspSettings));
+      applyMp3DspToNodes();
+    }
+
+    function resetMp3AudioSettings() {
+      mp3DspSettings = { ...defaultMp3Dsp };
+      localStorage.setItem('alImanMp3Dsp', JSON.stringify(mp3DspSettings));
+      applyMp3DspToNodes();
+    }
 
     function initIndexedDB() {
       const request = indexedDB.open(DB_NAME, 1);
@@ -1204,7 +1310,7 @@
       if (!file || !db) return;
       const tx = db.transaction([STORE_NAME], 'readwrite');
       tx.objectStore(STORE_NAME).put({ blob: file, name: file.name }, type);
-      tx.oncomplete = () => { loadStoredAudio(type); alert(`File ${type.toUpperCase()} berhasil disimpan!`); };
+      tx.oncomplete = () => { loadStoredAudio(type); alert(`File ${type.toUpperCase()} tersimpan.`); };
     }
 
     function loadStoredAudio(type) {
@@ -1215,19 +1321,17 @@
         if (data && data.blob) {
           const url = URL.createObjectURL(data.blob);
           if (type === 'mp3') {
-            document.getElementById('audioPlayerMp3').src = url;
-            document.getElementById('mp3FileName').textContent = 'File Tersimpan: ' + data.name;
+            playerMp3.src = url;
+            document.getElementById('mp3FileName').textContent = 'File: ' + data.name;
           } else {
-            document.getElementById('audioPlayerSiren').src = url;
-            document.getElementById('sirenFileName').textContent = 'File Tersimpan: ' + data.name;
+            playerSiren.src = url;
+            document.getElementById('sirenFileName').textContent = 'File: ' + data.name;
           }
           syncPowerUIState();
         }
       };
     }
 
-    const playerMp3 = document.getElementById('audioPlayerMp3');
-    const playerSiren = document.getElementById('audioPlayerSiren');
     let activeTimer = null;
     let isManualOrTestPlaying = false;
     let lastTriggeredKey = '';
@@ -1237,6 +1341,7 @@
       const isSirenOn = document.getElementById('powerSirenSwitch').checked;
       localStorage.setItem('powerMp3Switch', isMp3On);
       localStorage.setItem('powerSirenSwitch', isSirenOn);
+      if (isMp3On) initMp3AudioEngine();
       if (type === 'mp3' && !isMp3On) { playerMp3.pause(); playerMp3.currentTime = 0; }
       if (type === 'siren' && !isSirenOn) { playerSiren.pause(); playerSiren.currentTime = 0; }
       syncPowerUIState();
@@ -1246,20 +1351,18 @@
       const isMp3On = document.getElementById('powerMp3Switch').checked;
       const isSirenOn = document.getElementById('powerSirenSwitch').checked;
       document.getElementById('mp3SectionBox').classList.toggle('feature-enabled', isMp3On);
-      document.getElementById('mp3SectionBox').classList.toggle('feature-disabled', !isMp3On);
       document.getElementById('btnPlayMp3').disabled = !isMp3On;
       document.getElementById('btnTestMp3').disabled = !isMp3On;
-      document.getElementById('mp3PowerText').textContent = isMp3On ? 'Fitur MP3 Aktif (ON)' : 'Fitur MP3 Nonaktif (OFF)';
+      document.getElementById('mp3PowerText').textContent = isMp3On ? 'Aktif (ON)' : 'Nonaktif (OFF)';
       document.getElementById('mp3Status').className = isMp3On ? 'status-pill' : 'status-pill off';
-      document.getElementById('mp3Status').textContent = isMp3On ? (playerMp3.src ? 'Siaga' : 'Tanpa File') : 'OFF';
+      document.getElementById('mp3Status').textContent = isMp3On ? (playerMp3.src ? 'Siaga' : 'Kosong') : 'OFF';
 
       document.getElementById('sirenSectionBox').classList.toggle('feature-enabled', isSirenOn);
-      document.getElementById('sirenSectionBox').classList.toggle('feature-disabled', !isSirenOn);
       document.getElementById('btnPlaySiren').disabled = !isSirenOn;
       document.getElementById('btnTestSiren').disabled = !isSirenOn;
-      document.getElementById('sirenPowerText').textContent = isSirenOn ? 'Fitur Sirine Aktif (ON)' : 'Fitur Sirine Nonaktif (OFF)';
+      document.getElementById('sirenPowerText').textContent = isSirenOn ? 'Aktif (ON)' : 'Nonaktif (OFF)';
       document.getElementById('sirenStatus').className = isSirenOn ? 'status-pill' : 'status-pill off';
-      document.getElementById('sirenStatus').textContent = isSirenOn ? (playerSiren.src ? 'Siaga' : 'Tanpa File') : 'OFF';
+      document.getElementById('sirenStatus').textContent = isSirenOn ? (playerSiren.src ? 'Siaga' : 'Kosong') : 'OFF';
     }
 
     document.getElementById('powerMp3Switch').checked = localStorage.getItem('powerMp3Switch') === 'true';
@@ -1275,34 +1378,35 @@
 
     function playManual(type) {
       const player = type === 'mp3' ? playerMp3 : playerSiren;
-      if (!player.src) return alert('Upload file terlebih dahulu!');
+      if (!player.src) return alert('Upload file audio terlebih dahulu.');
+      if (type === 'mp3') initMp3AudioEngine();
       stopAllAudio();
       isManualOrTestPlaying = true;
       player.loop = true;
-      player.play().catch(() => alert('Klik layar untuk mengizinkan audio.'));
-      document.getElementById('masterAudioStatus').textContent = type.toUpperCase() + ' Putar';
+      player.play().catch(() => alert('Sentuh layar untuk mengizinkan audio.'));
+      document.getElementById('masterAudioStatus').textContent = type.toUpperCase() + ' Aktif';
     }
 
     function testAudio20s(type) {
       const player = type === 'mp3' ? playerMp3 : playerSiren;
-      if (!player.src) return alert('Upload file terlebih dahulu!');
+      if (!player.src) return alert('Upload file audio terlebih dahulu.');
+      if (type === 'mp3') initMp3AudioEngine();
       stopAllAudio();
       isManualOrTestPlaying = true;
       player.loop = true;
-      player.play().catch(() => alert('Klik layar untuk mengizinkan audio.'));
+      player.play().catch(() => alert('Sentuh layar untuk mengizinkan audio.'));
       activeTimer = setTimeout(() => stopAllAudio(), 20000);
     }
 
     function checkPrayerAndAudioAutomation(now) {
       if (prayerSchedules.length === 0) return;
-      const currentSecondsOfDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+      const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       let nextPrayer = null;
       let minDiff = Infinity;
 
       prayerSchedules.forEach(p => {
         const [ph, pm] = p.time.split(':').map(Number);
-        const pSec = ph * 3600 + pm * 60;
-        let diff = pSec - currentSecondsOfDay;
+        let diff = (ph * 3600 + pm * 60) - currentSec;
         if (diff < 0) diff += 86400;
         if (diff < minDiff) {
           minDiff = diff;
@@ -1334,14 +1438,13 @@
         }
 
         if (!isManualOrTestPlaying && document.getElementById('powerMp3Switch').checked && playerMp3.src && nextPrayer.diffSeconds > 0 && nextPrayer.diffSeconds <= 1800) {
+          initMp3AudioEngine();
           if (playerMp3.paused) playerMp3.play().catch(() => {});
         }
       }
     }
 
-    /* ==========================================================================
-       7. POSTER QUOTES
-       ========================================================================== */
+    /* ================= 7. POSTER QUOTES ================= */
     const dailyQuotesCollection = [
       { text: '"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."', source: 'HR. Ahmad & Thabrani' },
       { text: '"Jagalah sholatmu, karena saat kamu kehilangannya, kamu akan kehilangan segalanya."', source: 'Umar bin Khattab ra.' },
@@ -1352,12 +1455,12 @@
     ];
 
     const posterPalettes = {
-      emerald: { bg1: '#022c22', bg2: '#065f46', accent: '#fbbf24', text: '#ffffff', sub: '#a7f3d0' },
-      midnight: { bg1: '#0f172a', bg2: '#1e3a8a', accent: '#38bdf8', text: '#f8fafc', sub: '#bae6fd' },
+      emerald: { bg1: '#064e3b', bg2: '#047857', accent: '#fde047', text: '#ffffff', sub: '#d1fae5' },
+      midnight: { bg1: '#0f172a', bg2: '#1e3a8a', accent: '#7dd3fc', text: '#f8fafc', sub: '#e0f2fe' },
       sand: { bg1: '#fef3c7', bg2: '#fde68a', accent: '#92400e', text: '#451a03', sub: '#78350f' },
-      royal: { bg1: '#09090b', bg2: '#18181b', accent: '#eab308', text: '#fafafa', sub: '#d4d4d8' },
-      sunset: { bg1: '#4c0519', bg2: '#9f1239', accent: '#fde047', text: '#ffffff', sub: '#fecdd3' },
-      teal: { bg1: '#042f2e', bg2: '#115e59', accent: '#5eead4', text: '#ffffff', sub: '#ccfbf1' }
+      royal: { bg1: '#111827', bg2: '#1f2937', accent: '#fbbf24', text: '#f9fafb', sub: '#d1d5db' },
+      sunset: { bg1: '#4c0519', bg2: '#9f1239', accent: '#fde047', text: '#ffffff', sub: '#ffe4e6' },
+      teal: { bg1: '#134e4a', bg2: '#0f766e', accent: '#99f6e4', text: '#ffffff', sub: '#ccfbf1' }
     };
     const posterStyleKeys = Object.keys(posterPalettes);
 
@@ -1375,16 +1478,11 @@
 
     function updatePosterSettings() {
       const mode = document.getElementById('posterBgMode').value;
-      const gradTheme = document.getElementById('posterGradientTheme').value;
-      const overlay = document.getElementById('posterOverlayOpacity').value;
-
       localStorage.setItem('alImanPosterBgMode', mode);
-      localStorage.setItem('alImanPosterGradient', gradTheme);
-      localStorage.setItem('alImanPosterOverlay', overlay);
-
+      localStorage.setItem('alImanPosterGradient', document.getElementById('posterGradientTheme').value);
+      localStorage.setItem('alImanPosterOverlay', document.getElementById('posterOverlayOpacity').value);
       document.getElementById('posterGradientGroup').style.display = (mode === 'gradient') ? 'block' : 'none';
       document.getElementById('posterImageGroup').style.display = (mode === 'image') ? 'flex' : 'none';
-
       renderPoster();
     }
 
@@ -1393,15 +1491,14 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
-        const dataUrl = e.target.result;
-        try { localStorage.setItem('alImanPosterBgImg', dataUrl); } catch (err) {}
+        try { localStorage.setItem('alImanPosterBgImg', e.target.result); } catch (err) {}
         const img = new Image();
         img.onload = () => {
           customPosterBgImg = img;
           document.getElementById('posterBgMode').value = 'image';
           updatePosterSettings();
         };
-        img.src = dataUrl;
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
@@ -1416,33 +1513,22 @@
 
     function renderPoster() {
       const hoursEpoch = Math.floor(Date.now() / (6 * 3600 * 1000));
-      const qIndex = hoursEpoch % dailyQuotesCollection.length;
-      const q = dailyQuotesCollection[qIndex];
-
+      const q = dailyQuotesCollection[hoursEpoch % dailyQuotesCollection.length];
       const mode = document.getElementById('posterBgMode').value;
-      let styleKey = document.getElementById('posterGradientTheme').value;
-      if (mode === 'auto') {
-        styleKey = posterStyleKeys[hoursEpoch % posterStyleKeys.length];
-      }
+      const styleKey = mode === 'auto' ? posterStyleKeys[hoursEpoch % posterStyleKeys.length] : document.getElementById('posterGradientTheme').value;
 
       const canvas = document.getElementById('posterCanvas');
       const ctx = canvas.getContext('2d');
-      const W = canvas.width; const H = canvas.height;
-
+      const W = canvas.width, H = canvas.height;
       const pal = (mode === 'image' && customPosterBgImg)
-        ? { bg1: '#000', bg2: '#000', accent: '#fbbf24', text: '#ffffff', sub: '#e2e8f0' }
+        ? { bg1: '#000', bg2: '#000', accent: '#fde047', text: '#ffffff', sub: '#e2e8f0' }
         : (posterPalettes[styleKey] || posterPalettes.emerald);
 
       if (mode === 'image' && customPosterBgImg) {
         const scale = Math.max(W / customPosterBgImg.width, H / customPosterBgImg.height);
-        const drawW = customPosterBgImg.width * scale;
-        const drawH = customPosterBgImg.height * scale;
-        const offsetX = (W - drawW) / 2;
-        const offsetY = (H - drawH) / 2;
-        ctx.drawImage(customPosterBgImg, offsetX, offsetY, drawW, drawH);
-
-        const alpha = parseFloat(document.getElementById('posterOverlayOpacity').value || '0.55');
-        ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+        const dw = customPosterBgImg.width * scale, dh = customPosterBgImg.height * scale;
+        ctx.drawImage(customPosterBgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+        ctx.fillStyle = `rgba(0, 0, 0, ${parseFloat(document.getElementById('posterOverlayOpacity').value || '0.55')})`;
         ctx.fillRect(0, 0, W, H);
       } else {
         const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -1452,50 +1538,51 @@
         ctx.fillRect(0, 0, W, H);
       }
 
-      ctx.strokeStyle = pal.accent; ctx.lineWidth = 6; ctx.strokeRect(48, 48, W - 96, H - 96);
-      ctx.lineWidth = 2; ctx.strokeRect(64, 64, W - 128, H - 128);
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(54, 54, W - 108, H - 108);
 
-      ctx.fillStyle = pal.accent; ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText('MASJID AL IMAN', W / 2, 140);
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'bold 34px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MASJID AL IMAN', W / 2, 145);
 
       const khgtStr = getKHGTDateFormatted(new Date()).text;
-      ctx.fillStyle = pal.sub; ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`QUOTES DAKWAH HARIAN • ${khgtStr.toUpperCase()}`, W / 2, 182);
+      ctx.fillStyle = pal.sub;
+      ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(khgtStr.toUpperCase(), W / 2, 185);
 
-      ctx.fillStyle = pal.accent; ctx.fillRect(W / 2 - 80, 212, 160, 4);
-
-      ctx.fillStyle = pal.text; ctx.font = 'bold 44px "Amiri", Georgia, serif';
-      const words = q.text.split(' '); let line = ''; let lines = [];
+      ctx.fillStyle = pal.text;
+      ctx.font = 'bold 42px "Amiri", Georgia, serif';
+      const words = q.text.split(' ');
+      let line = '', lines = [];
       for (let n = 0; n < words.length; n++) {
         const test = line + words[n] + ' ';
         if (ctx.measureText(test).width > W - 220 && n > 0) { lines.push(line.trim()); line = words[n] + ' '; }
         else { line = test; }
       }
       lines.push(line.trim());
-      let startY = H / 2 - (lines.length * 55) / 2;
-      lines.forEach((l, i) => ctx.fillText(l, W / 2, startY + (i * 60)));
+      const startY = H / 2 - (lines.length * 54) / 2;
+      lines.forEach((l, i) => ctx.fillText(l, W / 2, startY + i * 58));
 
-      ctx.fillStyle = pal.accent; ctx.font = 'italic bold 28px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`— ${q.source} —`, W / 2, startY + (lines.length * 60) + 40);
+      ctx.fillStyle = pal.accent;
+      ctx.font = 'italic bold 26px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`— ${q.source} —`, W / 2, startY + lines.length * 58 + 38);
 
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)'; ctx.fillRect(66, H - 175, W - 132, 105);
-      ctx.fillStyle = pal.accent; ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('Media Sosial Resmi Masjid Al Iman D.I. Yogyakarta', W / 2, H - 130);
-      ctx.fillStyle = pal.text; ctx.font = 'bold 25px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('@ikrar_masjid_al_iman   |   @masjid.al_iman_', W / 2, H - 90);
+      ctx.fillStyle = pal.sub;
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('@ikrar_masjid_al_iman  •  @masjid.al_iman_', W / 2, H - 105);
     }
 
     function downloadPoster(format) {
       const canvas = document.getElementById('posterCanvas');
       const link = document.createElement('a');
-      link.download = `Poster-Dakwah-Masjid-Al-Iman-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
+      link.download = `Poster-Masjid-Al-Iman-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
       link.href = canvas.toDataURL(`image/${format}`, 0.95);
       link.click();
     }
 
-    /* ==========================================================================
-       8. PANEL PENGELOLAAN MODAL
-       ========================================================================== */
+    /* ================= 8. KELOLA DATA ================= */
     function openManagerModal(type) {
       const modal = document.getElementById('managerModal');
       const title = document.getElementById('managerModalTitle');
@@ -1503,55 +1590,43 @@
       modal.style.display = 'flex';
 
       if (type === 'prayer') {
-        title.innerHTML = `<i data-lucide="clock" class="icon-inline"></i> Kelola, Edit & Tambah Jadwal Sholat (${currentRegion})`;
+        title.textContent = `Jadwal Sholat (${currentRegion})`;
         body.innerHTML = `
-          <div style="margin-bottom: 1.25rem;">
-            <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.6rem; color:var(--accent);">1. Edit Jadwal Sholat Saat Ini:</h4>
-            <div id="modalAllPrayerEditList" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
-          </div>
-
-          <div style="border-top:1px solid var(--border); padding-top:1rem;">
-            <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.6rem; color:var(--accent);">2. Tambah Waktu Sholat / Agenda Baru:</h4>
-            <form onsubmit="addCustomPrayerModal(event)" style="display:flex; flex-direction:column; gap:0.75rem;">
-              <div><label style="font-weight:800; font-size:0.85rem;">Nama Waktu Sholat:</label><input type="text" id="mName" placeholder="Contoh: Dhuha / Tarawih / Imsak" style="width:100%;" required></div>
-              <div><label style="font-weight:800; font-size:0.85rem;">Jam (HH:MM):</label><input type="time" id="mTime" style="width:100%;" required></div>
-              <button type="submit" class="btn-sm" style="padding:0.7rem;"><i data-lucide="plus-circle" class="icon-sm"></i> Tambah Jadwal</button>
-            </form>
-          </div>
+          <div id="modalAllPrayerEditList" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.1rem;"></div>
+          <form onsubmit="addCustomPrayerModal(event)" style="display:flex; flex-direction:column; gap:0.65rem; border-top:1px solid var(--border); padding-top:0.9rem;">
+            <strong style="font-size:0.86rem;">Tambah Waktu Baru</strong>
+            <input type="text" id="mName" placeholder="Nama (mis. Dhuha)" required>
+            <input type="time" id="mTime" required>
+            <button type="submit" class="btn-sm">Tambah</button>
+          </form>
         `;
         renderModalAllPrayersEditor();
       } else if (type === 'audio') {
-        title.innerHTML = `<i data-lucide="volume-2" class="icon-inline"></i> Upload File Audio MP3 & Sirine`;
+        title.textContent = 'Upload File Audio';
         body.innerHTML = `
-          <div style="display:flex; flex-direction:column; gap:1.2rem;">
+          <div style="display:flex; flex-direction:column; gap:1rem;">
             <div>
-              <label style="font-weight:800; font-size:0.85rem; display:block; margin-bottom:0.3rem;">Upload Audio MP3 / Tartil Pra-Adzan:</label>
-              <input type="file" accept="audio/*" onchange="handleFileUpload(event, 'mp3')">
+              <label style="display:block; font-weight:700; font-size:0.84rem; margin-bottom:0.3rem;">Audio MP3</label>
+              <input type="file" accept="audio/*" onchange="handleFileUpload(event, 'mp3')" style="width:100%;">
             </div>
             <div>
-              <label style="font-weight:800; font-size:0.85rem; display:block; margin-bottom:0.3rem;">Upload Audio Sirine Maghrib:</label>
-              <input type="file" accept="audio/*" onchange="handleFileUpload(event, 'siren')">
+              <label style="display:block; font-weight:700; font-size:0.84rem; margin-bottom:0.3rem;">Sirine Maghrib</label>
+              <input type="file" accept="audio/*" onchange="handleFileUpload(event, 'siren')" style="width:100%;">
             </div>
           </div>
         `;
       } else if (type === 'petugas') {
-        title.innerHTML = `<i data-lucide="users" class="icon-inline"></i> Kelola Jadwal Imam & Khotib`;
+        title.textContent = 'Jadwal Petugas';
         body.innerHTML = `
-          <form onsubmit="addPetugasModal(event)" style="display:flex; flex-direction:column; gap:0.7rem;">
-            <div>
-              <label style="font-weight:800; font-size:0.85rem;">Kategori:</label>
-              <select id="mPtgCat" style="width:100%;"><option value="jumat">Sholat Jumat</option><option value="tarawih_subuh">Tarawih & Subuh</option></select>
-            </div>
-            <div><label style="font-weight:800; font-size:0.85rem;">Tanggal / Malam Ke-:</label><input type="text" id="mPtgDate" placeholder="Jumat, 4 Des 2026" style="width:100%;" required></div>
-            <div><label style="font-weight:800; font-size:0.85rem;">Nama Khotib / Penceramah:</label><input type="text" id="mPtgKhotib" placeholder="Ustadz..." style="width:100%;" required></div>
-            <div><label style="font-weight:800; font-size:0.85rem;">Nama Imam:</label><input type="text" id="mPtgImam" placeholder="Ustadz..." style="width:100%;" required></div>
-            <div><label style="font-weight:800; font-size:0.85rem;">Keterangan / Muadzin:</label><input type="text" id="mPtgExtra" placeholder="Opsional" style="width:100%;"></div>
-            <button type="submit" class="btn-sm" style="padding:0.7rem;">Simpan Petugas</button>
+          <form onsubmit="addPetugasModal(event)" style="display:flex; flex-direction:column; gap:0.65rem;">
+            <select id="mPtgCat"><option value="jumat">Sholat Jumat</option><option value="tarawih_subuh">Tarawih & Subuh</option></select>
+            <input type="text" id="mPtgDate" placeholder="Tanggal / Keterangan Waktu" required>
+            <input type="text" id="mPtgKhotib" placeholder="Nama Khotib / Penceramah" required>
+            <input type="text" id="mPtgImam" placeholder="Nama Imam" required>
+            <input type="text" id="mPtgExtra" placeholder="Catatan / Muadzin (opsional)">
+            <button type="submit" class="btn-sm">Simpan</button>
           </form>
-          <div style="margin-top:1.2rem; border-top:1px solid var(--border); padding-top:1rem;">
-            <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:0.6rem;">Daftar Petugas Tersimpan:</h4>
-            <div id="modalPetugasList" style="display:flex; flex-direction:column; gap:0.5rem; max-height:220px; overflow-y:auto;"></div>
-          </div>
+          <div id="modalPetugasList" style="display:flex; flex-direction:column; gap:0.45rem; margin-top:1rem; max-height:200px; overflow-y:auto;"></div>
         `;
         renderModalPetugasList();
       }
@@ -1566,29 +1641,24 @@
       prayerSchedules.sort((a, b) => a.time.localeCompare(b.time));
       el.innerHTML = prayerSchedules.map(p => `
         <div class="edit-prayer-row">
-          <input type="text" id="editName_${p.id}" value="${p.name}" style="flex:1; min-width:110px; padding:0.4rem 0.6rem;" ${p.isCore ? 'readonly title="Nama sholat wajib"' : ''}>
+          <input type="text" id="editName_${p.id}" value="${p.name}" style="flex:1; min-width:100px; padding:0.4rem 0.6rem;" ${p.isCore ? 'readonly' : ''}>
           <input type="time" id="editTime_${p.id}" value="${p.time}" style="padding:0.4rem 0.6rem;">
-          <button type="button" class="btn-sm" onclick="saveEditedPrayer('${p.id}')" title="Simpan Perubahan">
-            <i data-lucide="save" class="icon-sm"></i> Simpan
-          </button>
-          ${!p.isCore ? `<button type="button" class="btn-sm btn-danger" onclick="deleteCustomPrayer('${p.id}')" title="Hapus"><i data-lucide="trash-2" class="icon-sm"></i></button>` : ''}
+          <button type="button" class="btn-sm" onclick="saveEditedPrayer('${p.id}')">Simpan</button>
+          ${!p.isCore ? `<button type="button" class="btn-sm btn-danger" onclick="deleteCustomPrayer('${p.id}')">Hapus</button>` : ''}
         </div>
       `).join('');
-      lucide.createIcons();
     }
 
     function saveEditedPrayer(id) {
       const nameInput = document.getElementById(`editName_${id}`);
       const timeInput = document.getElementById(`editTime_${id}`);
       if (!nameInput || !timeInput || !timeInput.value) return;
-
       const idx = prayerSchedules.findIndex(p => p.id === id);
       if (idx !== -1) {
         prayerSchedules[idx].name = nameInput.value.trim() || prayerSchedules[idx].name;
         prayerSchedules[idx].time = timeInput.value;
         saveSchedules();
         renderModalAllPrayersEditor();
-        alert(`Jadwal ${prayerSchedules[idx].name} wilayah ${currentRegion} diperbarui menjadi ${prayerSchedules[idx].time} WIB!`);
       }
     }
 
@@ -1600,8 +1670,7 @@
       prayerSchedules.push({ id: 'custom_' + Date.now(), name, time, isCore: false });
       saveSchedules();
       renderModalAllPrayersEditor();
-      document.getElementById('mName').value = '';
-      document.getElementById('mTime').value = '';
+      e.target.reset();
     }
 
     function deleteCustomPrayer(id) {
@@ -1629,10 +1698,9 @@
     function renderModalPetugasList() {
       const el = document.getElementById('modalPetugasList');
       if (!el) return;
-      if (petugasSchedules.length === 0) { el.innerHTML = `<span style="font-size:0.85rem; color:var(--text-muted);">Belum ada data petugas.</span>`; return; }
       el.innerHTML = petugasSchedules.map(item => `
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-main); padding:0.5rem 0.8rem; border-radius:8px; font-size:0.85rem;">
-          <div><strong>${item.dateLabel}</strong> (${item.category})<br><span style="color:var(--text-muted);">Khotib: ${item.khotib} | Imam: ${item.imam}</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-soft); padding:0.5rem 0.7rem; border-radius:8px; font-size:0.82rem; gap:0.5rem;">
+          <div><strong>${item.dateLabel}</strong><br><span style="color:var(--text-muted);">${item.khotib} • ${item.imam}</span></div>
           <button class="btn-sm btn-danger" onclick="deletePetugasModal('${item.id}')">Hapus</button>
         </div>
       `).join('');
@@ -1645,21 +1713,17 @@
       renderModalPetugasList();
     }
 
-    /* ==========================================================================
-       9. INISIALISASI UTAMA
-       ========================================================================== */
+    /* ================= 9. INIT ================= */
     window.addEventListener('DOMContentLoaded', () => {
       initIndexedDB();
+      applyMp3DspToNodes();
       syncPowerUIState();
       renderPrayerList();
       renderPetugasList();
       updatePosterSettings();
-      
-      // Jika belum ada data tersimpan untuk wilayah ini, lakukan fetch awal
+
       if (!localStorage.getItem('alImanSchedules_' + currentRegion)) {
         fetchDIYSchedule(false);
-      } else {
-        renderPrayerList();
       }
 
       updateClockAndDates();
