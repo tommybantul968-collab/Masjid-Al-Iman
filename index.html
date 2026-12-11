@@ -1139,7 +1139,7 @@
       lucide.createIcons();
     }
 
-    /* ================= 6. AUDIO & DSP (VOL 0-300, VOKAL, BASS, ECHO, TREBLE, JERNIH) ================= */
+    /* ================= 6. AUDIO & DSP BERSIH (TANPA PECAH / NOISE) ================= */
     const DB_NAME = 'MasjidAlImanAudioDB';
     const STORE_NAME = 'audioFiles';
     let db;
@@ -1157,28 +1157,29 @@
     let compressorNode = null;
     let dryGainNode = null;
     let wetGainNode = null;
-    let convolverNode = null;
+    let delayNode = null;
+    let feedbackGainNode = null;
+    let echoLowpassNode = null;
     let masterGainNode = null;
+    let softLimiterNode = null;
 
     const defaultMp3Dsp = { volume: 100, vocal: 0, bass: 0, echo: 0, treble: 0, clarity: 0 };
     let mp3DspSettings = JSON.parse(localStorage.getItem('alImanMp3Dsp')) || { ...defaultMp3Dsp };
 
-    function createEchoImpulse(ctx, duration = 0.45, decay = 2.6) {
-      const rate = ctx.sampleRate;
-      const length = Math.max(1, Math.floor(rate * duration));
-      const impulse = ctx.createBuffer(2, length, rate);
-      for (let ch = 0; ch < 2; ch++) {
-        const data = impulse.getChannelData(ch);
-        for (let i = 0; i < length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
-        }
+    function makeSoftClipCurve(amount = 20) {
+      const samples = 44100;
+      const curve = new Float32Array(samples);
+      for (let i = 0; i < samples; i++) {
+        const x = (i * 2) / samples - 1;
+        curve[i] = Math.tanh(x * (1 + amount / 40));
       }
-      return impulse;
+      return curve;
     }
 
     function initMp3AudioEngine() {
       if (audioCtx) {
         if (audioCtx.state === 'suspended') audioCtx.resume();
+        applyMp3DspToNodes();
         return;
       }
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -1187,6 +1188,7 @@
       audioCtx = new AudioContextClass();
       mp3SourceNode = audioCtx.createMediaElementSource(playerMp3);
 
+      // EQ & Kejernihan (dibatasi aman agar tidak over-boost)
       bassFilter = audioCtx.createBiquadFilter();
       bassFilter.type = 'lowshelf';
       bassFilter.frequency.value = 120;
@@ -1194,49 +1196,78 @@
       vocalFilter = audioCtx.createBiquadFilter();
       vocalFilter.type = 'peaking';
       vocalFilter.frequency.value = 1800;
-      vocalFilter.Q.value = 1.4;
+      vocalFilter.Q.value = 1.2;
 
       clarityHighPass = audioCtx.createBiquadFilter();
       clarityHighPass.type = 'highpass';
-      clarityHighPass.frequency.value = 80;
+      clarityHighPass.frequency.value = 70;
 
       clarityPresence = audioCtx.createBiquadFilter();
       clarityPresence.type = 'peaking';
-      clarityPresence.frequency.value = 3400;
-      clarityPresence.Q.value = 1.2;
+      clarityPresence.frequency.value = 3200;
+      clarityPresence.Q.value = 1.1;
 
       trebleFilter = audioCtx.createBiquadFilter();
       trebleFilter.type = 'highshelf';
       trebleFilter.frequency.value = 6500;
 
-      compressorNode = audioCtx.createDynamicsCompressor();
-      compressorNode.threshold.value = -14;
-      compressorNode.knee.value = 18;
-      compressorNode.ratio.value = 4;
-      compressorNode.attack.value = 0.005;
-      compressorNode.release.value = 0.15;
+      // Echo berbasis DelayNode bersih (tanpa white noise)
+      delayNode = audioCtx.createDelay(1.0);
+      delayNode.delayTime.value = 0.24;
+
+      feedbackGainNode = audioCtx.createGain();
+      feedbackGainNode.gain.value = 0.28;
+
+      echoLowpassNode = audioCtx.createBiquadFilter();
+      echoLowpassNode.type = 'lowpass';
+      echoLowpassNode.frequency.value = 3800;
 
       dryGainNode = audioCtx.createGain();
-      wetGainNode = audioCtx.createGain();
-      convolverNode = audioCtx.createConvolver();
-      convolverNode.buffer = createEchoImpulse(audioCtx);
-      masterGainNode = audioCtx.createGain();
+      dryGainNode.gain.value = 1.0;
 
+      wetGainNode = audioCtx.createGain();
+      wetGainNode.gain.value = 0.0;
+
+      // Volume 0 - 300 -> Gain 0.0 - 3.0
+      masterGainNode = audioCtx.createGain();
+      masterGainNode.gain.value = 1.0;
+
+      // Compressor + Soft Limiter agar suara tidak pecah saat di-boost
+      compressorNode = audioCtx.createDynamicsCompressor();
+      compressorNode.threshold.value = -12;
+      compressorNode.knee.value = 24;
+      compressorNode.ratio.value = 6;
+      compressorNode.attack.value = 0.003;
+      compressorNode.release.value = 0.2;
+
+      softLimiterNode = audioCtx.createWaveShaper();
+      softLimiterNode.curve = makeSoftClipCurve(18);
+      softLimiterNode.oversample = '4x';
+
+      // Rangkaian jalur sinyal
       mp3SourceNode.connect(bassFilter);
       bassFilter.connect(vocalFilter);
       vocalFilter.connect(clarityHighPass);
       clarityHighPass.connect(clarityPresence);
       clarityPresence.connect(trebleFilter);
-      trebleFilter.connect(compressorNode);
 
-      compressorNode.connect(dryGainNode);
+      // Jalur Dry
+      trebleFilter.connect(dryGainNode);
       dryGainNode.connect(masterGainNode);
 
-      compressorNode.connect(convolverNode);
-      convolverNode.connect(wetGainNode);
+      // Jalur Echo (Delay feedback loop)
+      trebleFilter.connect(delayNode);
+      delayNode.connect(echoLowpassNode);
+      echoLowpassNode.connect(feedbackGainNode);
+      feedbackGainNode.connect(delayNode);
+      echoLowpassNode.connect(wetGainNode);
       wetGainNode.connect(masterGainNode);
 
-      masterGainNode.connect(audioCtx.destination);
+      // Master -> Compressor -> Soft Limiter -> Output
+      masterGainNode.connect(compressorNode);
+      compressorNode.connect(softLimiterNode);
+      softLimiterNode.connect(audioCtx.destination);
+
       applyMp3DspToNodes();
     }
 
@@ -1267,14 +1298,20 @@
 
       if (audioCtx && masterGainNode) {
         const now = audioCtx.currentTime;
-        masterGainNode.gain.setTargetAtTime(vol / 100, now, 0.02);
+        // Kurangi sedikit dry gain saat echo besar agar total sinyal tetap seimbang
+        const echoRatio = Math.min(1, Math.max(0, echo / 100));
+        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.2, now, 0.02);
+        wetGainNode.gain.setTargetAtTime(echoRatio * 0.55, now, 0.02);
+        feedbackGainNode.gain.setTargetAtTime(0.18 + echoRatio * 0.22, now, 0.02);
+
         bassFilter.gain.setTargetAtTime(bass, now, 0.02);
         vocalFilter.gain.setTargetAtTime(vocal, now, 0.02);
         trebleFilter.gain.setTargetAtTime(treble, now, 0.02);
-        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 190, now, 0.02);
-        clarityPresence.gain.setTargetAtTime((clarity / 100) * 8, now, 0.02);
-        wetGainNode.gain.setTargetAtTime((echo / 100) * 0.85, now, 0.02);
-        dryGainNode.gain.setTargetAtTime(1, now, 0.02);
+
+        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 160, now, 0.02);
+        clarityPresence.gain.setTargetAtTime((clarity / 100) * 6, now, 0.02);
+
+        masterGainNode.gain.setTargetAtTime(vol / 100, now, 0.02);
       } else {
         playerMp3.volume = Math.min(1, vol / 100);
       }
