@@ -1,19 +1,20 @@
 {
-  "name": "Masjid Al Iman - Jadwal Sholat & Dakwah DIY",
+  "name": "Masjid Al Iman - Jadwal Sholat & KHGT",
   "short_name": "Masjid Al Iman",
-  "description": "Jadwal Sholat Wilayah DIY, Kalender Hijriyah KHGT, Audio Otomatis Masjid & Poster Dakwah",
+  "description": "Jadwal sholat DIY, kalender Hijriyah KHGT, audio otomatis, jadwal petugas, dan poster dakwah Masjid Al Iman.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ecfdf5",
-  "theme_color": "#064e3b",
   "orientation": "portrait-primary",
+  "background_color": "#f4fbf8",
+  "theme_color": "#064e3b",
+  "lang": "id-ID",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/2319/2319870.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/2319/2319870.png",
