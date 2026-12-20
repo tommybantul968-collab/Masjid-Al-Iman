@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Masjid Al Iman - Jadwal Sholat, KHGT & Dakwah DIY</title>
+  <title>Masjid Al Iman - Portal Jadwal Sholat, KHGT & Dakwah DIY</title>
   
   <!-- PWA Manifest & Standalone Meta Tags -->
   <link rel="manifest" href="./manifest.json">
@@ -24,21 +24,20 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
-    /* ================= TEMA WARNA BERSIH & NYAMAN ================= */
     :root, [data-theme="green"] {
-      --bg-main: #f4fbf8;
+      --bg-main: #f2f8f5;
       --bg-card: #ffffff;
-      --bg-soft: #eef7f3;
-      --bg-banner: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-      --text-primary: #0f2922;
-      --text-secondary: #2d433c;
-      --text-muted: #5c726b;
+      --bg-soft: #e9f4ee;
+      --bg-banner: linear-gradient(135deg, #064e3b 0%, #047857 55%, #065f46 100%);
+      --text-primary: #0d281e;
+      --text-secondary: #28463b;
+      --text-muted: #58756a;
       --accent: #047857;
       --accent-hover: #065f46;
-      --border: #d5e8df;
-      --shadow: 0 4px 16px rgba(6, 78, 59, 0.06);
-      --active-prayer: #e6f6ef;
-      --active-border: #10b981;
+      --border: #cfe4d9;
+      --shadow: 0 6px 20px rgba(6, 78, 59, 0.07);
+      --active-prayer: #dcf3e8;
+      --active-border: #059669;
       --danger: #dc2626;
       --warning: #d97706;
     }
@@ -47,33 +46,33 @@
       --bg-main: #f8fafc;
       --bg-card: #ffffff;
       --bg-soft: #f1f5f9;
-      --bg-banner: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      --bg-banner: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       --text-primary: #0f172a;
       --text-secondary: #334155;
       --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
+      --accent: #047857;
+      --accent-hover: #065f46;
       --border: #e2e8f0;
-      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-      --active-prayer: #eff6ff;
-      --active-border: #3b82f6;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      --active-prayer: #ecfdf5;
+      --active-border: #10b981;
       --danger: #dc2626;
       --warning: #d97706;
     }
 
     [data-theme="dark"] {
-      --bg-main: #090d16;
-      --bg-card: #111827;
-      --bg-soft: #1a2234;
-      --bg-banner: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #34d399;
-      --accent-hover: #10b981;
-      --border: #243044;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --active-prayer: #0f2e24;
+      --bg-main: #07110e;
+      --bg-card: #0e1c17;
+      --bg-soft: #152822;
+      --bg-banner: linear-gradient(135deg, #062e23 0%, #0d3b2e 100%);
+      --text-primary: #ecfdf5;
+      --text-secondary: #a7f3d0;
+      --text-muted: #6ee7b7;
+      --accent: #10b981;
+      --accent-hover: #34d399;
+      --border: #1e3a30;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --active-prayer: #12362a;
       --active-border: #34d399;
       --danger: #f87171;
       --warning: #fbbf24;
@@ -83,7 +82,7 @@
       --bg-main: #060711;
       --bg-card: #0e1022;
       --bg-soft: #151830;
-      --bg-banner: linear-gradient(135deg, #160b2e 0%, #0b2545 100%);
+      --bg-banner: linear-gradient(135deg, #160b2e 0%, #064e3b 100%);
       --text-primary: #00ffcc;
       --text-secondary: #e2e8f0;
       --text-muted: #94a3b8;
@@ -98,24 +97,23 @@
     }
 
     [data-theme="gold"] {
-      --bg-main: #fcfaf4;
+      --bg-main: #fbf8f1;
       --bg-card: #ffffff;
-      --bg-soft: #f6f0e2;
-      --bg-banner: linear-gradient(135deg, #78350f 0%, #92400e 100%);
-      --text-primary: #3b1d0a;
-      --text-secondary: #57341a;
-      --text-muted: #856245;
-      --accent: #b45309;
-      --accent-hover: #92400e;
-      --border: #eadbc0;
-      --shadow: 0 4px 16px rgba(120, 53, 15, 0.06);
-      --active-prayer: #fef5e2;
+      --bg-soft: #f4ecdc;
+      --bg-banner: linear-gradient(135deg, #064e3b 0%, #78350f 100%);
+      --text-primary: #2e1a0b;
+      --text-secondary: #4e3119;
+      --text-muted: #7c5838;
+      --accent: #047857;
+      --accent-hover: #065f46;
+      --border: #e5d5b7;
+      --shadow: 0 6px 20px rgba(120, 53, 15, 0.07);
+      --active-prayer: #fef3c7;
       --active-border: #d97706;
       --danger: #dc2626;
       --warning: #b45309;
     }
 
-    /* ================= FONT & BASE ================= */
     :root {
       --app-font: 'Plus Jakarta Sans', sans-serif;
       --base-font-size: 16px;
@@ -137,7 +135,7 @@
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
-      padding-bottom: 5.8rem;
+      padding-bottom: 5.5rem;
     }
 
     .container {
@@ -150,7 +148,6 @@
     .icon-inline { width: 18px; height: 18px; vertical-align: middle; flex-shrink: 0; }
     .icon-sm { width: 15px; height: 15px; vertical-align: middle; flex-shrink: 0; }
 
-    /* ================= TOAST NOTIFIKASI ================= */
     #waToastNotification {
       position: fixed;
       top: -120px;
@@ -178,7 +175,6 @@
     .wa-toast-text h4 { font-size: 0.88rem; font-weight: 700; }
     .wa-toast-text p { font-size: 0.78rem; opacity: 0.92; }
 
-    /* ================= TOP BAR ================= */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -195,12 +191,34 @@
 
     .brand { display: flex; align-items: center; gap: 0.7rem; }
     .brand-icon {
-      width: 40px; height: 40px; background: var(--accent); color: #fff;
-      border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 42px; height: 42px; background: var(--accent); color: #fff;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     [data-theme="neon"] .brand-icon { color: #060711; }
-    .brand h1 { font-size: clamp(1.05rem, 2.2vw, 1.28rem); font-weight: 800; }
-    .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; font-weight: 500; }
+    .brand h1 { font-size: clamp(1.05rem, 2.2vw, 1.28rem); font-weight: 800; letter-spacing: 0.01em; }
+    .brand span { font-size: 0.75rem; color: var(--text-muted); display: block; font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .nav-pill-link {
+      text-decoration: none;
+      padding: 0.42rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+    .nav-pill-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
 
     .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .icon-btn {
@@ -215,48 +233,54 @@
     [data-theme="neon"] .icon-btn.primary { color: #060711; }
     #btnInstallPWA { display: none; background: #d97706; color: #fff; border: none; }
 
-    /* ================= BOTTOM BAR ================= */
-    .bottom-mgmt-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-    }
-    .mgmt-tab-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-      padding: 0.55rem 0.5rem; min-height: 40px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft);
-      color: var(--text-primary); font-family: inherit; font-size: 0.78rem; font-weight: 700;
-      cursor: pointer; transition: all 0.2s;
-    }
-    .mgmt-tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-    [data-theme="neon"] .mgmt-tab-btn:hover { color: #060711; }
-
-    /* ================= HERO BANNER (SEDERHANA & BERSIH) ================= */
     .hero-banner {
       background: var(--bg-banner);
       color: #ffffff;
-      border-radius: 18px;
-      padding: clamp(1rem, 2.5vw, 1.45rem);
+      border-radius: 20px;
+      padding: clamp(1.15rem, 2.8vw, 1.75rem);
       margin-bottom: 1.25rem;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
       align-items: center;
-      gap: 1rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
     }
 
     .hero-left {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.4rem;
+      z-index: 1;
+    }
+
+    .hero-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: #fde047;
+    }
+
+    .realtime-clock {
+      font-size: clamp(2.1rem, 5.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums;
     }
 
     .date-line {
@@ -264,16 +288,17 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
+      margin-top: 0.15rem;
     }
 
     .pill-meta {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       background: rgba(255, 255, 255, 0.14);
-      padding: 0.24rem 0.65rem;
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
     }
 
@@ -282,51 +307,48 @@
       color: #fef08a;
     }
 
-    .realtime-clock {
-      font-size: clamp(1.9rem, 4.8vw, 2.85rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
-      font-variant-numeric: tabular-nums;
-    }
-
     .hero-location {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       opacity: 0.88;
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
+      margin-top: 0.1rem;
     }
 
     .next-prayer-box {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 0.85rem 1.2rem;
-      min-width: 220px;
-      text-align: right;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      text-align: center;
+      z-index: 1;
     }
     .next-prayer-label {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.82;
+      letter-spacing: 0.09em;
+      opacity: 0.85;
       font-weight: 700;
     }
     .next-prayer-name {
-      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
       font-weight: 800;
       color: #fde047;
-      margin-top: 0.1rem;
+      margin: 0.2rem 0;
     }
     .next-prayer-countdown {
-      font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
       font-weight: 800;
       font-variant-numeric: tabular-nums;
-      line-height: 1.2;
+      line-height: 1.15;
+    }
+    .next-prayer-sub {
+      font-size: 0.75rem;
+      opacity: 0.82;
+      margin-top: 0.3rem;
     }
 
-    /* ================= GRID & CARD ================= */
     .main-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
@@ -341,7 +363,6 @@
     .card-title { font-size: 1.02rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
     .full-width { grid-column: 1 / -1; }
 
-    /* ================= FORM & BUTTONS ================= */
     select, input[type="text"], input[type="time"], input[type="date"], input[type="number"], textarea {
       background: var(--bg-soft); color: var(--text-primary); border: 1px solid var(--border);
       padding: 0.6rem 0.8rem; min-height: 40px;
@@ -371,7 +392,6 @@
     .btn-warning { background: var(--warning); color: #fff !important; }
     .btn-secondary { background: var(--bg-soft); color: var(--text-primary); border: 1px solid var(--border); }
 
-    /* ================= JADWAL SHOLAT ================= */
     .region-selector { margin-bottom: 0.85rem; }
     .prayer-list { display: flex; flex-direction: column; gap: 0.55rem; }
     .prayer-item {
@@ -386,7 +406,6 @@
     [data-theme="neon"] .jumat-badge { color: #060711; }
     .prayer-time { font-size: 1.12rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 
-    /* ================= AUDIO ================= */
     .audio-section {
       background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px;
       padding: 0.95rem; margin-bottom: 0.8rem;
@@ -422,7 +441,6 @@
     .schedule-info-note { font-size: 0.76rem; color: var(--text-secondary); background: var(--bg-card); padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); }
     .audio-log { font-size: 0.78rem; color: var(--text-muted); padding: 0.25rem 0.2rem; }
 
-    /* ================= EQ / DSP IN SETTINGS ================= */
     .dsp-box {
       background: var(--bg-soft); border: 1px solid var(--border);
       border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem;
@@ -434,7 +452,6 @@
       padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.74rem; font-variant-numeric: tabular-nums;
     }
 
-    /* ================= PETUGAS ================= */
     .tab-bar { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; background: var(--bg-soft); padding: 0.3rem; border-radius: 11px; border: 1px solid var(--border); }
     .tab-btn {
       flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
@@ -455,19 +472,55 @@
     .petugas-info-row { display: flex; align-items: center; gap: 0.45rem; font-size: 0.85rem; margin-top: 0.4rem; color: var(--text-secondary); }
     .petugas-info-row strong { color: var(--text-primary); }
 
-    /* ================= POSTER ================= */
     .poster-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
     .poster-display-wrap {
       display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
       background: var(--bg-soft); padding: 1rem; border-radius: 14px; border: 1px solid var(--border);
     }
-    #posterCanvas { width: 100%; max-width: 390px; height: auto; border-radius: 12px; }
+    #posterCanvas {
+      display: block;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      border-radius: 12px;
+      background: #064e3b;
+    }
     .poster-editor-box {
       background: var(--bg-soft); padding: 1rem; border-radius: 14px; border: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 0.85rem;
     }
 
-    /* ================= MODAL ================= */
+    .site-footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding: 0.75rem 0.5rem;
+    }
+
+    .bottom-mgmt-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    .mgmt-tab-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.5rem; min-height: 40px;
+      border-radius: 10px; border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text-primary); font-family: inherit; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .mgmt-tab-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="neon"] .mgmt-tab-btn:hover { color: #060711; }
+
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px);
       align-items: center; justify-content: center; z-index: 9999; padding: 0.75rem;
@@ -490,14 +543,13 @@
     }
 
     @media (max-width: 900px) {
-      .main-grid, .poster-layout { grid-template-columns: 1fr; }
+      .hero-banner, .main-grid, .poster-layout { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       .controls-right { width: 100%; }
       .controls-right .icon-btn { flex: 1 1 auto; }
       .mgmt-tab-btn { font-size: 0.74rem; }
-      .next-prayer-box { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; }
     }
   </style>
 </head>
@@ -518,10 +570,17 @@
       <div class="brand">
         <div class="brand-icon"><i data-lucide="landmark"></i></div>
         <div>
-          <h1>Masjid Al Iman</h1>
-          <span>Jadwal Sholat & Informasi Masjid</span>
+          <h1>MASJID AL IMAN</h1>
+          <span>Portal Jadwal Sholat, KHGT & Informasi Masjid</span>
         </div>
       </div>
+
+      <nav class="nav-links" aria-label="Navigasi Bagian">
+        <a href="#sec-jadwal" class="nav-pill-link">Jadwal</a>
+        <a href="#sec-audio" class="nav-pill-link">Audio & Sirine</a>
+        <a href="#sec-petugas" class="nav-pill-link">Petugas</a>
+        <a href="#sec-quotes" class="nav-pill-link">Quotes</a>
+      </nav>
 
       <div class="controls-right">
         <button id="btnInstallPWA" class="icon-btn" onclick="installPWA()">
@@ -536,29 +595,32 @@
       </div>
     </header>
 
-    <!-- HERO BANNER SEDERHANA -->
-    <section class="hero-banner">
+    <!-- HERO BANNER -->
+    <section class="hero-banner" id="sec-dashboard">
       <div class="hero-left">
+        <div class="hero-kicker">Waktu Sholat & Kalender Hijriyah</div>
+        <div class="realtime-clock" id="realtimeClock">00:00:00 WIB</div>
         <div class="date-line">
-          <span class="pill-meta" id="masehiDate">
-            <i data-lucide="calendar" class="icon-sm"></i> Memuat Tanggal...
+          <span class="pill-meta">
+            <i data-lucide="calendar" class="icon-sm"></i>
+            <span id="masehiDateText">Memuat Tanggal...</span>
           </span>
-          <span class="pill-meta pill-hijri" id="hijriDate">
-            <i data-lucide="moon" class="icon-sm"></i> Memuat Hijriyah...
+          <span class="pill-meta pill-hijri">
+            <i data-lucide="moon" class="icon-sm"></i>
+            <span id="hijriDateText">Memuat Hijriyah...</span>
           </span>
         </div>
-        <div class="realtime-clock" id="realtimeClock">00:00:00</div>
-        <div class="hero-location" id="locationLabel">
-          <i data-lucide="map-pin" class="icon-sm"></i> Kabupaten Bantul, D.I. Yogyakarta
+        <div class="hero-location">
+          <i data-lucide="map-pin" class="icon-sm"></i>
+          <span id="locationLabelText">Seropan 3, Dlingo, Kabupaten Bantul, D.I. Yogyakarta</span>
         </div>
       </div>
 
       <div class="next-prayer-box">
-        <div>
-          <div class="next-prayer-label">Sholat Berikutnya</div>
-          <div class="next-prayer-name" id="nextPrayerName">-</div>
-        </div>
+        <div class="next-prayer-label">Menuju Sholat Berikutnya</div>
+        <div class="next-prayer-name" id="nextPrayerName">-</div>
         <div class="next-prayer-countdown" id="nextPrayerCountdown">--:--:--</div>
+        <div class="next-prayer-sub">Pedoman Jadwal & Kalender KHGT</div>
       </div>
     </section>
 
@@ -566,9 +628,9 @@
     <div class="main-grid">
 
       <!-- JADWAL SHOLAT DIY -->
-      <section class="card">
+      <section class="card" id="sec-jadwal">
         <div class="card-header">
-          <div class="card-title"><i data-lucide="clock" class="icon-inline"></i> Jadwal Sholat DIY</div>
+          <div class="card-title"><i data-lucide="clock" class="icon-inline"></i> Jadwal Sholat Hari Ini</div>
           <button class="btn-sm" onclick="fetchDIYSchedule(true)">
             <i data-lucide="refresh-cw" class="icon-sm"></i> Sinkron
           </button>
@@ -576,7 +638,7 @@
 
         <div class="region-selector">
           <select id="diyRegion" onchange="changeRegion()" style="width: 100%;">
-            <option value="Bantul">Kabupaten Bantul</option>
+            <option value="Bantul">Kabupaten Bantul (Dlingo / Seropan)</option>
             <option value="Kota Yogyakarta">Kota Yogyakarta</option>
             <option value="Sleman">Kabupaten Sleman</option>
             <option value="Kulon Progo">Kabupaten Kulon Progo</option>
@@ -588,16 +650,15 @@
       </section>
 
       <!-- AUDIO & SIRINE -->
-      <section class="card">
+      <section class="card" id="sec-audio">
         <div class="card-header">
-          <div class="card-title"><i data-lucide="volume-2" class="icon-inline"></i> Audio & Sirine Otomatis</div>
+          <div class="card-title"><i data-lucide="volume-2" class="icon-inline"></i> Pemutar Audio Otomatis</div>
           <span class="status-pill" id="masterAudioStatus">Siaga</span>
         </div>
 
-        <!-- 1. MP3 -->
         <div class="audio-section" id="mp3SectionBox">
           <div class="audio-header">
-            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> Audio MP3</span>
+            <span class="audio-title"><i data-lucide="music" class="icon-sm"></i> Audio Pre-Adzan (30 Menit)</span>
             <span class="status-pill off" id="mp3Status">OFF</span>
           </div>
           <div class="master-power-bar">
@@ -616,10 +677,9 @@
           </div>
         </div>
 
-        <!-- 2. SIRINE -->
         <div class="audio-section" id="sirenSectionBox">
           <div class="audio-header">
-            <span class="audio-title"><i data-lucide="bell-ring" class="icon-sm"></i> Sirine Maghrib</span>
+            <span class="audio-title"><i data-lucide="bell-ring" class="icon-sm"></i> Sirine Adzan & Maghrib</span>
             <span class="status-pill off" id="sirenStatus">OFF</span>
           </div>
           <div class="master-power-bar">
@@ -638,13 +698,16 @@
           </div>
         </div>
 
-        <div class="audio-log" id="audioLog">Atur suara MP3 di menu Pengaturan.</div>
+        <div class="audio-log" id="audioLog">Atur suara MP3 di menu Pengaturan & unggah file lewat tombol MP3.</div>
       </section>
 
       <!-- JADWAL PETUGAS -->
-      <section class="card full-width">
+      <section class="card full-width" id="sec-petugas">
         <div class="card-header">
           <div class="card-title"><i data-lucide="users" class="icon-inline"></i> Jadwal Imam & Khotib</div>
+          <button class="btn-sm" onclick="openManagerModal('petugas')">
+            <i data-lucide="plus" class="icon-sm"></i> Kelola Petugas
+          </button>
         </div>
 
         <div class="tab-bar">
@@ -656,7 +719,7 @@
       </section>
 
       <!-- POSTER QUOTES -->
-      <section class="card full-width">
+      <section class="card full-width" id="sec-quotes">
         <div class="card-header">
           <div class="card-title"><i data-lucide="image" class="icon-inline"></i> Poster Quotes Dakwah</div>
           <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Rotasi otomatis tiap 6 jam</span>
@@ -713,6 +776,10 @@
       </section>
 
     </div>
+
+    <footer class="site-footer">
+      Masjid Al Iman Seropan 3, Dlingo, Bantul, D.I. Yogyakarta • Jadwal & Kalender KHGT
+    </footer>
   </div>
 
   <!-- BOTTOM BAR -->
@@ -730,7 +797,6 @@
         <button class="btn-sm btn-secondary" onclick="closeSettingsModal()"><i data-lucide="x" class="icon-sm"></i></button>
       </div>
 
-      <!-- PENGATURAN SUARA MP3 -->
       <div style="margin-bottom: 1.1rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
           <label style="font-weight:800; font-size:0.88rem;">Suara MP3</label>
@@ -880,18 +946,21 @@
       document.querySelectorAll('.theme-option-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.setTheme === themeName);
       });
+      renderPoster();
     }
 
     function setFontFamily(fontKey) {
       document.documentElement.setAttribute('data-font', fontKey);
       localStorage.setItem('alImanFont', fontKey);
-      document.getElementById('fontSelector').value = fontKey;
+      const sel = document.getElementById('fontSelector');
+      if (sel) sel.value = fontKey;
     }
 
     function setFontSize(sizeVal) {
       document.documentElement.style.setProperty('--base-font-size', sizeVal);
       localStorage.setItem('alImanFontSize', sizeVal);
-      document.getElementById('fontSizeSelector').value = sizeVal;
+      const sel = document.getElementById('fontSizeSelector');
+      if (sel) sel.value = sizeVal;
     }
 
     function toggleFullscreen() {
@@ -906,13 +975,7 @@
       }
     }
 
-    setTheme(localStorage.getItem('alImanTheme') || 'green');
-    setFontFamily(localStorage.getItem('alImanFont') || 'jakarta');
-    setFontSize(localStorage.getItem('alImanFontSize') || '16px');
-
     let notifEnabled = localStorage.getItem('alImanNotif') === 'true';
-    document.getElementById('powerNotifSwitch').checked = notifEnabled;
-    updateNotifUI();
 
     function toggleNotificationPower() {
       notifEnabled = document.getElementById('powerNotifSwitch').checked;
@@ -948,8 +1011,13 @@
       "Ramadhan", "Syawal", "Dzulqa'dah", "Dzulhijjah"
     ];
 
-    let hijriDayOffset = parseInt(localStorage.getItem('alImanHijriOffset') || '0', 10);
-    document.getElementById('hijriOffsetSelect').value = String(hijriDayOffset);
+    const ID_DAYS = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    const ID_MONTHS = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    let hijriDayOffset = parseInt(localStorage.getItem('alImanHijriOffset') || '0', 10) || 0;
 
     function setHijriOffset(val) {
       hijriDayOffset = parseInt(val, 10) || 0;
@@ -996,9 +1064,9 @@
 
     function isAfterMaghrib(now) {
       const maghribObj = prayerSchedules.find(p => p.id === 'maghrib' || p.name.toLowerCase() === 'maghrib');
-      const [mh, mm] = (maghribObj ? maghribObj.time : '17:39').split(':').map(Number);
+      const [mh, mm] = (maghribObj && maghribObj.time ? maghribObj.time : '17:39').split(':').map(Number);
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-      return nowSec >= (mh * 3600 + mm * 60);
+      return nowSec >= ((mh || 17) * 3600 + (mm || 39) * 60);
     }
 
     function getKHGTDateFormatted(now) {
@@ -1008,19 +1076,25 @@
       return { text: `${h.day} ${h.monthName} ${h.year} H`, passedMaghrib };
     }
 
+    function formatMasehiIndo(now) {
+      return `${ID_DAYS[now.getDay()]}, ${now.getDate()} ${ID_MONTHS[now.getMonth()]} ${now.getFullYear()}`;
+    }
+
     function updateClockAndDates() {
       const now = new Date();
-      document.getElementById('masehiDate').innerHTML = `<i data-lucide="calendar" class="icon-sm"></i> ${now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`;
+      const masehiEl = document.getElementById('masehiDateText');
+      if (masehiEl) masehiEl.textContent = formatMasehiIndo(now);
 
       const khgt = getKHGTDateFormatted(now);
-      document.getElementById('hijriDate').innerHTML = `<i data-lucide="moon" class="icon-sm"></i> ${khgt.text} (KHGT)`;
+      const hijriEl = document.getElementById('hijriDateText');
+      if (hijriEl) hijriEl.textContent = `${khgt.text} (KHGT)`;
 
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
       const ss = String(now.getSeconds()).padStart(2, '0');
-      document.getElementById('realtimeClock').textContent = `${hh}:${mm}:${ss} WIB`;
+      const clockEl = document.getElementById('realtimeClock');
+      if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss} WIB`;
 
-      lucide.createIcons();
       checkPrayerAndAudioAutomation(now);
     }
 
@@ -1064,12 +1138,18 @@
     };
 
     let currentRegion = localStorage.getItem('alImanRegion') || 'Bantul';
-    document.getElementById('diyRegion').value = currentRegion;
-    document.getElementById('locationLabel').innerHTML = `<i data-lucide="map-pin" class="icon-sm"></i> ${currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion}, D.I. Yogyakarta`;
-
     let prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) ||
                           JSON.parse(localStorage.getItem('alImanSchedules')) ||
-                          defaultDIYPresets[currentRegion];
+                          defaultDIYPresets[currentRegion].map(p => ({ ...p }));
+
+    function updateLocationLabel() {
+      const locEl = document.getElementById('locationLabelText');
+      if (locEl) {
+        locEl.textContent = currentRegion === 'Kota Yogyakarta'
+          ? `${currentRegion}, D.I. Yogyakarta`
+          : `Kabupaten ${currentRegion}, D.I. Yogyakarta`;
+      }
+    }
 
     function saveSchedules() {
       localStorage.setItem('alImanSchedules_' + currentRegion, JSON.stringify(prayerSchedules));
@@ -1081,8 +1161,9 @@
     function changeRegion() {
       currentRegion = document.getElementById('diyRegion').value;
       localStorage.setItem('alImanRegion', currentRegion);
-      document.getElementById('locationLabel').innerHTML = `<i data-lucide="map-pin" class="icon-sm"></i> ${currentRegion === 'Kota Yogyakarta' ? currentRegion : 'Kabupaten ' + currentRegion}, D.I. Yogyakarta`;
-      prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || defaultDIYPresets[currentRegion];
+      updateLocationLabel();
+      const saved = localStorage.getItem('alImanSchedules_' + currentRegion);
+      prayerSchedules = saved ? JSON.parse(saved) : defaultDIYPresets[currentRegion].map(p => ({ ...p }));
       renderPrayerList();
       updateClockAndDates();
     }
@@ -1116,7 +1197,7 @@
         }
       } catch (e) {
         const customOnes = prayerSchedules.filter(p => !p.isCore);
-        prayerSchedules = [...defaultDIYPresets[currentRegion], ...customOnes];
+        prayerSchedules = [...defaultDIYPresets[currentRegion].map(p => ({ ...p })), ...customOnes];
         saveSchedules();
         if (forceSync) alert(`Offline: memakai jadwal preset ${currentRegion}.`);
       }
@@ -1127,8 +1208,11 @@
       return prayer.name;
     }
 
+    let lastHighlightedId = null;
+
     function renderPrayerList(nextId = null) {
       const listEl = document.getElementById('prayerList');
+      if (!listEl) return;
       const now = new Date();
       const isFriday = now.getDay() === 5;
       prayerSchedules.sort((a, b) => a.time.localeCompare(b.time));
@@ -1147,13 +1231,12 @@
           </div>
         `;
       }).join('');
-      lucide.createIcons();
     }
 
     /* ================= 5. PETUGAS ================= */
     let activePetugasCategory = 'jumat';
     let petugasSchedules = JSON.parse(localStorage.getItem('alImanPetugas')) || [
-      { id: 'ptg_1', category: 'jumat', dateLabel: 'Jumat, 11 Des 2026', khotib: 'Ustadz H. Muhammad Fauzi', imam: 'Ustadz Ahmad Zulfikar', extra: 'Muadzin: Rizky' },
+      { id: 'ptg_1', category: 'jumat', dateLabel: 'Jumat, 25 Des 2026', khotib: 'Ustadz H. Muhammad Fauzi', imam: 'Ustadz Ahmad Zulfikar', extra: 'Muadzin: Rizky' },
       { id: 'ptg_2', category: 'tarawih_subuh', dateLabel: 'Subuh Ahad', khotib: 'Ustadz Drs. H. Abdul Rahman', imam: 'Ustadz Hafidz', extra: 'Kultum Subuh' }
     ];
 
@@ -1182,7 +1265,7 @@
       lucide.createIcons();
     }
 
-    /* ================= 6. AUDIO & DSP ANTI-PECAH / ANTI-DENGING ================= */
+    /* ================= 6. AUDIO & DSP ================= */
     const DB_NAME = 'MasjidAlImanAudioDB';
     const STORE_NAME = 'audioFiles';
     let db;
@@ -1253,7 +1336,6 @@
       trebleFilter.type = 'highshelf';
       trebleFilter.frequency.value = 5500;
 
-      // Echo lembut (waktu tunda lebih panjang + redaman frekuensi tinggi agar tidak berdenging)
       delayNode = audioCtx.createDelay(1.0);
       delayNode.delayTime.value = 0.34;
 
@@ -1273,7 +1355,6 @@
       masterGainNode = audioCtx.createGain();
       masterGainNode.gain.value = 1.0;
 
-      // Compressor halus sebelum soft limiter
       compressorNode = audioCtx.createDynamicsCompressor();
       compressorNode.threshold.value = -16;
       compressorNode.knee.value = 28;
@@ -1337,12 +1418,10 @@
         const now = audioCtx.currentTime;
         const echoRatio = Math.min(1, Math.max(0, echo / 100));
 
-        // Batasi wet gain & feedback agar tidak memicu denging/resonansi
         dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.15, now, 0.03);
         wetGainNode.gain.setTargetAtTime(echoRatio * 0.35, now, 0.03);
         feedbackGainNode.gain.setTargetAtTime(0.10 + echoRatio * 0.16, now, 0.03);
 
-        // Skala EQ sedikit lebih halus agar tidak pecah saat di-boost
         bassFilter.gain.setTargetAtTime(bass * 0.85, now, 0.03);
         vocalFilter.gain.setTargetAtTime(vocal * 0.85, now, 0.03);
         trebleFilter.gain.setTargetAtTime(treble * 0.75, now, 0.03);
@@ -1350,7 +1429,6 @@
         clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 140, now, 0.03);
         clarityPresence.gain.setTargetAtTime((clarity / 100) * 4, now, 0.03);
 
-        // Skala gain volume 0-300 ke 0.0-2.2 agar tetap kencang namun tidak over-saturate
         masterGainNode.gain.setTargetAtTime((vol / 100) * 0.75, now, 0.03);
       } else {
         playerMp3.volume = Math.min(1, vol / 100);
@@ -1377,9 +1455,17 @@
     }
 
     function initIndexedDB() {
+      if (!('indexedDB' in window)) return;
       const request = indexedDB.open(DB_NAME, 1);
-      request.onupgradeneeded = (e) => { db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME); };
-      request.onsuccess = (e) => { db = e.target.result; loadStoredAudio('mp3'); loadStoredAudio('siren'); };
+      request.onupgradeneeded = (e) => {
+        db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+      };
+      request.onsuccess = (e) => {
+        db = e.target.result;
+        loadStoredAudio('mp3');
+        loadStoredAudio('siren');
+      };
     }
 
     function handleFileUpload(event, type) {
@@ -1387,7 +1473,10 @@
       if (!file || !db) return;
       const tx = db.transaction([STORE_NAME], 'readwrite');
       tx.objectStore(STORE_NAME).put({ blob: file, name: file.name }, type);
-      tx.oncomplete = () => { loadStoredAudio(type); alert(`File ${type.toUpperCase()} tersimpan.`); };
+      tx.oncomplete = () => {
+        loadStoredAudio(type);
+        alert(`File ${type.toUpperCase()} tersimpan.`);
+      };
     }
 
     function loadStoredAudio(type) {
@@ -1442,9 +1531,6 @@
       document.getElementById('sirenStatus').textContent = isSirenOn ? (playerSiren.src ? 'Siaga' : 'Kosong') : 'OFF';
     }
 
-    document.getElementById('powerMp3Switch').checked = localStorage.getItem('powerMp3Switch') === 'true';
-    document.getElementById('powerSirenSwitch').checked = localStorage.getItem('powerSirenSwitch') === 'true';
-
     function stopAllAudio() {
       clearTimeout(activeTimer);
       playerMp3.pause(); playerMp3.currentTime = 0;
@@ -1476,12 +1562,13 @@
     }
 
     function checkPrayerAndAudioAutomation(now) {
-      if (prayerSchedules.length === 0) return;
+      if (!Array.isArray(prayerSchedules) || prayerSchedules.length === 0) return;
       const currentSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       let nextPrayer = null;
       let minDiff = Infinity;
 
       prayerSchedules.forEach(p => {
+        if (!p.time || !p.time.includes(':')) return;
         const [ph, pm] = p.time.split(':').map(Number);
         let diff = (ph * 3600 + pm * 60) - currentSec;
         if (diff < 0) diff += 86400;
@@ -1492,12 +1579,20 @@
       });
 
       if (nextPrayer) {
-        document.getElementById('nextPrayerName').textContent = `${nextPrayer.displayName} (${nextPrayer.time})`;
-        const ch = String(Math.floor(nextPrayer.diffSeconds / 3600)).padStart(2, '0');
-        const cm = String(Math.floor((nextPrayer.diffSeconds % 3600) / 60)).padStart(2, '0');
-        const cs = String(nextPrayer.diffSeconds % 60).padStart(2, '0');
-        document.getElementById('nextPrayerCountdown').textContent = `-${ch}:${cm}:${cs}`;
-        renderPrayerList(nextPrayer.id);
+        const nameEl = document.getElementById('nextPrayerName');
+        const cdEl = document.getElementById('nextPrayerCountdown');
+        if (nameEl) nameEl.textContent = `${nextPrayer.displayName} • ${nextPrayer.time}`;
+        if (cdEl) {
+          const ch = String(Math.floor(nextPrayer.diffSeconds / 3600)).padStart(2, '0');
+          const cm = String(Math.floor((nextPrayer.diffSeconds % 3600) / 60)).padStart(2, '0');
+          const cs = String(nextPrayer.diffSeconds % 60).padStart(2, '0');
+          cdEl.textContent = `-${ch}:${cm}:${cs}`;
+        }
+
+        if (lastHighlightedId !== nextPrayer.id) {
+          lastHighlightedId = nextPrayer.id;
+          renderPrayerList(nextPrayer.id);
+        }
 
         const todayKey = now.toDateString() + '_' + nextPrayer.id;
         if (nextPrayer.diffSeconds === 1800 && lastTriggeredKey !== todayKey + '_notif') {
@@ -1549,15 +1644,16 @@
       img.src = savedBgDataUrl;
     }
 
-    document.getElementById('posterBgMode').value = localStorage.getItem('alImanPosterBgMode') || 'auto';
-    document.getElementById('posterGradientTheme').value = localStorage.getItem('alImanPosterGradient') || 'emerald';
-    document.getElementById('posterOverlayOpacity').value = localStorage.getItem('alImanPosterOverlay') || '0.55';
-
     function updatePosterSettings() {
-      const mode = document.getElementById('posterBgMode').value;
+      const modeEl = document.getElementById('posterBgMode');
+      const gradEl = document.getElementById('posterGradientTheme');
+      const opEl = document.getElementById('posterOverlayOpacity');
+      if (!modeEl || !gradEl || !opEl) return;
+
+      const mode = modeEl.value;
       localStorage.setItem('alImanPosterBgMode', mode);
-      localStorage.setItem('alImanPosterGradient', document.getElementById('posterGradientTheme').value);
-      localStorage.setItem('alImanPosterOverlay', document.getElementById('posterOverlayOpacity').value);
+      localStorage.setItem('alImanPosterGradient', gradEl.value);
+      localStorage.setItem('alImanPosterOverlay', opEl.value);
       document.getElementById('posterGradientGroup').style.display = (mode === 'gradient') ? 'block' : 'none';
       document.getElementById('posterImageGroup').style.display = (mode === 'image') ? 'flex' : 'none';
       renderPoster();
@@ -1589,23 +1685,34 @@
     }
 
     function renderPoster() {
+      const canvas = document.getElementById('posterCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const now = new Date();
       const hoursEpoch = Math.floor(Date.now() / (6 * 3600 * 1000));
       const q = dailyQuotesCollection[hoursEpoch % dailyQuotesCollection.length];
-      const mode = document.getElementById('posterBgMode').value;
-      const styleKey = mode === 'auto' ? posterStyleKeys[hoursEpoch % posterStyleKeys.length] : document.getElementById('posterGradientTheme').value;
+      const modeSelect = document.getElementById('posterBgMode');
+      const gradSelect = document.getElementById('posterGradientTheme');
+      const mode = modeSelect ? modeSelect.value : 'auto';
+      const styleKey = mode === 'auto'
+        ? posterStyleKeys[hoursEpoch % posterStyleKeys.length]
+        : (gradSelect ? gradSelect.value : 'emerald');
 
-      const canvas = document.getElementById('posterCanvas');
-      const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
       const pal = (mode === 'image' && customPosterBgImg)
-        ? { bg1: '#000', bg2: '#000', accent: '#fde047', text: '#ffffff', sub: '#e2e8f0' }
+        ? { bg1: '#064e3b', bg2: '#047857', accent: '#fde047', text: '#ffffff', sub: '#e2e8f0' }
         : (posterPalettes[styleKey] || posterPalettes.emerald);
 
-      if (mode === 'image' && customPosterBgImg) {
+      ctx.clearRect(0, 0, W, H);
+
+      if (mode === 'image' && customPosterBgImg && customPosterBgImg.width > 0) {
         const scale = Math.max(W / customPosterBgImg.width, H / customPosterBgImg.height);
         const dw = customPosterBgImg.width * scale, dh = customPosterBgImg.height * scale;
         ctx.drawImage(customPosterBgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
-        ctx.fillStyle = `rgba(0, 0, 0, ${parseFloat(document.getElementById('posterOverlayOpacity').value || '0.55')})`;
+        const opVal = parseFloat(document.getElementById('posterOverlayOpacity')?.value || '0.55');
+        ctx.fillStyle = `rgba(0, 0, 0, ${isNaN(opVal) ? 0.55 : opVal})`;
         ctx.fillRect(0, 0, W, H);
       } else {
         const grad = ctx.createLinearGradient(0, 0, W, H);
@@ -1624,7 +1731,7 @@
       ctx.textAlign = 'center';
       ctx.fillText('MASJID AL IMAN SEROPAN 3', W / 2, 145);
 
-      const khgtStr = getKHGTDateFormatted(new Date()).text;
+      const khgtStr = getKHGTDateFormatted(now).text;
       ctx.fillStyle = pal.sub;
       ctx.font = '600 21px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(khgtStr.toUpperCase(), W / 2, 185);
@@ -1648,10 +1755,11 @@
 
       ctx.fillStyle = pal.sub;
       ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('@ikrar_masjid_al_iman  •  @masjid.al_iman_', W / 2, H - 105);
+      ctx.fillText('@ikrar_masjid_al_iman : @masjid.al_iman_', W / 2, H - 30);
     }
 
     function downloadPoster(format) {
+      renderPoster();
       const canvas = document.getElementById('posterCanvas');
       const link = document.createElement('a');
       link.download = `Poster-Masjid-Al-Iman-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
@@ -1659,7 +1767,7 @@
       link.click();
     }
 
-    /* ================= 8. KELOLA DATA ================= */
+    /* ================= 8. KELOLA DATA (TANPA PASSWORD) ================= */
     function openManagerModal(type) {
       const modal = document.getElementById('managerModal');
       const title = document.getElementById('managerModalTitle');
@@ -1672,7 +1780,7 @@
           <div id="modalAllPrayerEditList" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1.1rem;"></div>
           <form onsubmit="addCustomPrayerModal(event)" style="display:flex; flex-direction:column; gap:0.65rem; border-top:1px solid var(--border); padding-top:0.9rem;">
             <strong style="font-size:0.86rem;">Tambah Waktu Baru</strong>
-            <input type="text" id="mName" placeholder="Nama (mis. Dhuha)" required>
+            <input type="text" id="mName" placeholder="Nama (mis. Dhuha / Imsak)" required>
             <input type="time" id="mTime" required>
             <button type="submit" class="btn-sm">Tambah</button>
           </form>
@@ -1734,6 +1842,7 @@
       if (idx !== -1) {
         prayerSchedules[idx].name = nameInput.value.trim() || prayerSchedules[idx].name;
         prayerSchedules[idx].time = timeInput.value;
+        lastHighlightedId = null;
         saveSchedules();
         renderModalAllPrayersEditor();
       }
@@ -1745,6 +1854,7 @@
       const time = document.getElementById('mTime').value;
       if (!name || !time) return;
       prayerSchedules.push({ id: 'custom_' + Date.now(), name, time, isCore: false });
+      lastHighlightedId = null;
       saveSchedules();
       renderModalAllPrayersEditor();
       e.target.reset();
@@ -1752,6 +1862,7 @@
 
     function deleteCustomPrayer(id) {
       prayerSchedules = prayerSchedules.filter(p => p.id !== id);
+      lastHighlightedId = null;
       saveSchedules();
       renderModalAllPrayersEditor();
     }
@@ -1792,12 +1903,28 @@
 
     /* ================= 9. INIT ================= */
     window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('diyRegion').value = currentRegion;
+      document.getElementById('hijriOffsetSelect').value = String(hijriDayOffset);
+      document.getElementById('powerMp3Switch').checked = localStorage.getItem('powerMp3Switch') === 'true';
+      document.getElementById('powerSirenSwitch').checked = localStorage.getItem('powerSirenSwitch') === 'true';
+      document.getElementById('powerNotifSwitch').checked = notifEnabled;
+      document.getElementById('posterBgMode').value = localStorage.getItem('alImanPosterBgMode') || 'auto';
+      document.getElementById('posterGradientTheme').value = localStorage.getItem('alImanPosterGradient') || 'emerald';
+      document.getElementById('posterOverlayOpacity').value = localStorage.getItem('alImanPosterOverlay') || '0.55';
+
+      setTheme(localStorage.getItem('alImanTheme') || 'green');
+      setFontFamily(localStorage.getItem('alImanFont') || 'jakarta');
+      setFontSize(localStorage.getItem('alImanFontSize') || '16px');
+      updateNotifUI();
+      updateLocationLabel();
+
       initIndexedDB();
       applyMp3DspToNodes();
       syncPowerUIState();
       renderPrayerList();
       renderPetugasList();
       updatePosterSettings();
+      renderPoster();
 
       if (!localStorage.getItem('alImanSchedules_' + currentRegion)) {
         fetchDIYSchedule(false);
@@ -1808,8 +1935,11 @@
 
       setInterval(() => {
         updateClockAndDates();
-        renderPoster();
       }, 1000);
+
+      setInterval(() => {
+        renderPoster();
+      }, 60000);
     });
   </script>
 </body>
