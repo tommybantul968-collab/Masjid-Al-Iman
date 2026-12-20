@@ -727,7 +727,7 @@
       <section class="card full-width" id="sec-quotes">
         <div class="card-header">
           <div class="card-title"><i data-lucide="image" class="icon-inline"></i> Poster Quotes Dakwah</div>
-          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Rotasi otomatis tiap 6 jam</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Rotasi otomatis tiap 24 jam</span>
         </div>
 
         <div class="poster-layout">
@@ -749,7 +749,7 @@
             <div>
               <label style="display:block; font-weight:700; font-size:0.82rem; margin-bottom:0.3rem;">Mode Latar Belakang</label>
               <select id="posterBgMode" onchange="updatePosterSettings()" style="width:100%;">
-                <option value="auto">Otomatis Tiap 6 Jam</option>
+                <option value="auto">Otomatis Tiap 24 Jam</option>
                 <option value="gradient">Gradasi Warna Manual</option>
                 <option value="image">Gambar Latar Belakang</option>
               </select>
@@ -1644,14 +1644,39 @@
       }
     }
 
-    /* ================= 7. POSTER QUOTES ================= */
+    /* ================= 7. POSTER QUOTES (ROTASI OTOMATIS TIAP 24 JAM) ================= */
     const dailyQuotesCollection = [
       { text: '"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."', source: 'HR. Ahmad & Thabrani' },
       { text: '"Jagalah sholatmu, karena saat kamu kehilangannya, kamu akan kehilangan segalanya."', source: 'Umar bin Khattab ra.' },
       { text: '"Barangsiapa memakmurkan masjid Allah, maka Allah akan memakmurkan hidupnya."', source: 'Nasihat Dakwah' },
       { text: '"Maka nikmat Tuhanmu yang manakah yang kamu dustakan?"', source: 'QS. Ar-Rahman: 13' },
       { text: '"Jangan pernah lelah berdoa, karena Allah tidak pernah lelah mendengar hamba-Nya."', source: 'Renungan Harian' },
-      { text: '"Sesungguhnya bersama kesulitan itu ada kemudahan."', source: 'QS. Al-Insyirah: 6' }
+      { text: '"Sesungguhnya bersama kesulitan itu ada kemudahan."', source: 'QS. Al-Insyirah: 6' },
+      { text: '"Mintalah pertolongan (kepada Allah) dengan sabar dan sholat."', source: 'QS. Al-Baqarah: 45' },
+      { text: '"Barangsiapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan ke surga."', source: 'HR. Muslim' },
+      { text: '"Jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu."', source: 'QS. Ibrahim: 7' },
+      { text: '"Bertakwalah kepada Allah di mana saja engkau berada."', source: 'HR. Tirmidzi' },
+      { text: '"Perbanyaklah istighfar, karena dengannya hati menjadi tenang dan pintu rezeki terbuka."', source: 'Nasihat Ulama' },
+      { text: '"Sedekah itu tidak akan mengurangi harta."', source: 'HR. Muslim' },
+      { text: '"Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya."', source: 'QS. Al-Baqarah: 286' },
+      { text: '"Amalan yang paling dicintai Allah adalah yang kontinu meskipun sedikit."', source: 'HR. Bukhari & Muslim' },
+      { text: '"Bertawakallah kepada Allah. Sesungguhnya Allah menyukai orang-orang yang bertawakal."', source: 'QS. Ali Imran: 159' },
+      { text: '"Sebaik-baik kalian adalah yang mempelajari Al-Qur\'an dan mengajarkannya."', source: 'HR. Bukhari' },
+      { text: '"Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram."', source: 'QS. Ar-Ra\'d: 28' },
+      { text: '"Tutur kata yang baik dan saling memaafkan lebih baik daripada sedekah yang diiringi sesuatu yang menyakitkan."', source: 'QS. Al-Baqarah: 263' },
+      { text: '"Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam."', source: 'HR. Bukhari & Muslim' },
+      { text: '"Janganlah kamu berputus asa dari rahmat Allah."', source: 'QS. Az-Zumar: 53' },
+      { text: '"Sholat adalah tiang agama; barangsiapa menegakkannya, maka ia menegakkan agama."', source: 'Nasihat Dakwah' },
+      { text: '"Kebaikan itu adalah akhlak yang mulia."', source: 'HR. Muslim' },
+      { text: '"Berlomba-lombalah kamu dalam kebaikan."', source: 'QS. Al-Baqarah: 148' },
+      { text: '"Sabar itu pahit rasanya, tetapi buahnya manis."', source: 'Ali bin Abi Thalib ra.' },
+      { text: '"Cukuplah Allah menjadi Penolong kami dan Allah adalah sebaik-baik Pelindung."', source: 'QS. Ali Imran: 173' },
+      { text: '"Orang yang paling kuat bukanlah yang menang gulat, tetapi yang mampu menahan marah saat marah."', source: 'HR. Bukhari & Muslim' },
+      { text: '"Mohonlah ampun kepada Rabbmu, sesungguhnya Dia Maha Pengampun."', source: 'QS. Nuh: 10' },
+      { text: '"Senyummu di hadapan saudaramu adalah sedekah."', source: 'HR. Tirmidzi' },
+      { text: '"Perbaiki sholatmu, niscaya Allah akan memperbaiki urusan hidupmu."', source: 'Renungan Dakwah' },
+      { text: '"Dan Rabbmu berfirman: Berdoalah kepada-Ku, niscaya akan Ku-perkenankan bagimu."', source: 'QS. Ghafir: 60' },
+      { text: '"Hiasilah hari-harimu dengan dzikir, istighfar, dan tilawah Al-Qur\'an."', source: 'Majelis Ilmu Al Iman' }
     ];
 
     const posterPalettes = {
@@ -1664,11 +1689,18 @@
     };
     const posterStyleKeys = Object.keys(posterPalettes);
 
+    function get24HourCycleIndex(dateObj = new Date()) {
+      const localDayStartMs = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()).getTime();
+      return Math.floor(localDayStartMs / (24 * 3600 * 1000));
+    }
+
+    let lastRendered24hCycle = null;
+
     let customPosterBgImg = null;
     const savedBgDataUrl = localStorage.getItem('alImanPosterBgImg');
     if (savedBgDataUrl) {
       const img = new Image();
-      img.onload = () => { customPosterBgImg = img; renderPoster(); };
+      img.onload = () => { customPosterBgImg = img; renderPoster(true); };
       img.src = savedBgDataUrl;
     }
 
@@ -1684,7 +1716,7 @@
       localStorage.setItem('alImanPosterOverlay', opEl.value);
       document.getElementById('posterGradientGroup').style.display = (mode === 'gradient') ? 'block' : 'none';
       document.getElementById('posterImageGroup').style.display = (mode === 'image') ? 'flex' : 'none';
-      renderPoster();
+      renderPoster(true);
     }
 
     function handlePosterBgUpload(event) {
@@ -1712,20 +1744,27 @@
       updatePosterSettings();
     }
 
-    function renderPoster() {
+    function renderPoster(forceRedraw = false) {
       const canvas = document.getElementById('posterCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
       const now = new Date();
-      const hoursEpoch = Math.floor(Date.now() / (6 * 3600 * 1000));
-      const q = dailyQuotesCollection[hoursEpoch % dailyQuotesCollection.length];
+      const dayCycle24h = get24HourCycleIndex(now);
+      if (!forceRedraw && lastRendered24hCycle === dayCycle24h) {
+        return;
+      }
+      lastRendered24hCycle = dayCycle24h;
+
+      const quoteIdx = ((dayCycle24h % dailyQuotesCollection.length) + dailyQuotesCollection.length) % dailyQuotesCollection.length;
+      const q = dailyQuotesCollection[quoteIdx];
       const modeSelect = document.getElementById('posterBgMode');
       const gradSelect = document.getElementById('posterGradientTheme');
       const mode = modeSelect ? modeSelect.value : 'auto';
+      const styleIdx = ((dayCycle24h % posterStyleKeys.length) + posterStyleKeys.length) % posterStyleKeys.length;
       const styleKey = mode === 'auto'
-        ? posterStyleKeys[hoursEpoch % posterStyleKeys.length]
+        ? posterStyleKeys[styleIdx]
         : (gradSelect ? gradSelect.value : 'emerald');
 
       const W = canvas.width, H = canvas.height;
@@ -1787,7 +1826,7 @@
     }
 
     function downloadPoster(format) {
-      renderPoster();
+      renderPoster(true);
       const canvas = document.getElementById('posterCanvas');
       const link = document.createElement('a');
       link.download = `Poster-Masjid-Al-Iman-${Date.now()}.${format === 'jpeg' ? 'jpg' : 'png'}`;
@@ -1952,7 +1991,7 @@
       renderPrayerList();
       renderPetugasList();
       updatePosterSettings();
-      renderPoster();
+      renderPoster(true);
 
       if (!localStorage.getItem('alImanSchedules_' + currentRegion)) {
         fetchDIYSchedule(false);
@@ -1966,7 +2005,7 @@
       }, 1000);
 
       setInterval(() => {
-        renderPoster();
+        renderPoster(false);
       }, 60000);
     });
   </script>
