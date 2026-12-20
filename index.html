@@ -669,7 +669,7 @@
             </label>
           </div>
           <div class="file-input-wrap" id="mp3FileName">Belum ada file tersimpan</div>
-          <div class="schedule-info-note" id="mp3DspSummary">Otomatis 30 menit sebelum adzan • Vol: 100</div>
+          <div class="schedule-info-note" id="mp3DspSummary">Otomatis 30m sebelum adzan • Vol 100 • Vokal 0dB • Bass 0dB • Echo 0% • Treble 0dB • Jernih 0%</div>
           <div class="audio-controls">
             <button class="btn-sm" id="btnPlayMp3" onclick="playManual('mp3')" disabled><i data-lucide="play" class="icon-sm"></i> Putar</button>
             <button class="btn-sm btn-warning" id="btnTestMp3" onclick="testAudio20s('mp3')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20d</button>
@@ -805,28 +805,28 @@
 
         <div class="dsp-box">
           <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Volume (0 – 300)</span><span class="dsp-val-badge" id="mp3VolVal">100</span></div>
-            <input type="range" id="mp3VolSlider" min="0" max="300" step="1" value="100" oninput="updateMp3AudioSettings()">
+            <div class="dsp-slider-header"><span>Volume (0 – 200)</span><span class="dsp-val-badge" id="mp3VolVal">100</span></div>
+            <input type="range" id="mp3VolSlider" min="0" max="200" step="1" value="100" oninput="updateMp3AudioSettings()">
           </div>
           <div class="dsp-slider-item">
             <div class="dsp-slider-header"><span>Vokal</span><span class="dsp-val-badge" id="mp3VocalVal">0 dB</span></div>
-            <input type="range" id="mp3VocalSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+            <input type="range" id="mp3VocalSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
           </div>
           <div class="dsp-slider-item">
             <div class="dsp-slider-header"><span>Bass</span><span class="dsp-val-badge" id="mp3BassVal">0 dB</span></div>
-            <input type="range" id="mp3BassSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+            <input type="range" id="mp3BassSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
           </div>
           <div class="dsp-slider-item">
             <div class="dsp-slider-header"><span>Echo</span><span class="dsp-val-badge" id="mp3EchoVal">0%</span></div>
-            <input type="range" id="mp3EchoSlider" min="0" max="100" step="1" value="0" oninput="updateMp3AudioSettings()">
+            <input type="range" id="mp3EchoSlider" min="0" max="60" step="1" value="0" oninput="updateMp3AudioSettings()">
           </div>
           <div class="dsp-slider-item">
             <div class="dsp-slider-header"><span>Treble</span><span class="dsp-val-badge" id="mp3TrebleVal">0 dB</span></div>
-            <input type="range" id="mp3TrebleSlider" min="-12" max="12" step="1" value="0" oninput="updateMp3AudioSettings()">
+            <input type="range" id="mp3TrebleSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
           </div>
           <div class="dsp-slider-item">
             <div class="dsp-slider-header"><span>Kejernihan Suara</span><span class="dsp-val-badge" id="mp3ClarityVal">0%</span></div>
-            <input type="range" id="mp3ClaritySlider" min="0" max="100" step="1" value="0" oninput="updateMp3AudioSettings()">
+            <input type="range" id="mp3ClaritySlider" min="0" max="80" step="1" value="0" oninput="updateMp3AudioSettings()">
           </div>
         </div>
       </div>
@@ -1290,7 +1290,16 @@
     let softLimiterNode = null;
 
     const defaultMp3Dsp = { volume: 100, vocal: 0, bass: 0, echo: 0, treble: 0, clarity: 0 };
-    let mp3DspSettings = JSON.parse(localStorage.getItem('alImanMp3Dsp')) || { ...defaultMp3Dsp };
+    let mp3DspSettings = {
+      ...defaultMp3Dsp,
+      ...(JSON.parse(localStorage.getItem('alImanMp3Dsp')) || {})
+    };
+
+    function clampNum(val, min, max, fallback = 0) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
 
     function makeSoftClipCurve() {
       const samples = 44100;
@@ -1340,11 +1349,11 @@
       delayNode.delayTime.value = 0.34;
 
       feedbackGainNode = audioCtx.createGain();
-      feedbackGainNode.gain.value = 0.16;
+      feedbackGainNode.gain.value = 0.12;
 
       echoLowpassNode = audioCtx.createBiquadFilter();
       echoLowpassNode.type = 'lowpass';
-      echoLowpassNode.frequency.value = 3000;
+      echoLowpassNode.frequency.value = 2600;
 
       dryGainNode = audioCtx.createGain();
       dryGainNode.gain.value = 1.0;
@@ -1356,9 +1365,9 @@
       masterGainNode.gain.value = 1.0;
 
       compressorNode = audioCtx.createDynamicsCompressor();
-      compressorNode.threshold.value = -16;
+      compressorNode.threshold.value = -18;
       compressorNode.knee.value = 28;
-      compressorNode.ratio.value = 8;
+      compressorNode.ratio.value = 10;
       compressorNode.attack.value = 0.004;
       compressorNode.release.value = 0.25;
 
@@ -1390,12 +1399,14 @@
     }
 
     function applyMp3DspToNodes() {
-      const vol = Number(mp3DspSettings.volume ?? 100);
-      const vocal = Number(mp3DspSettings.vocal ?? 0);
-      const bass = Number(mp3DspSettings.bass ?? 0);
-      const echo = Number(mp3DspSettings.echo ?? 0);
-      const treble = Number(mp3DspSettings.treble ?? 0);
-      const clarity = Number(mp3DspSettings.clarity ?? 0);
+      const vol = clampNum(mp3DspSettings.volume, 0, 200, 100);
+      const vocal = clampNum(mp3DspSettings.vocal, -8, 8, 0);
+      const bass = clampNum(mp3DspSettings.bass, -8, 8, 0);
+      const echo = clampNum(mp3DspSettings.echo, 0, 60, 0);
+      const treble = clampNum(mp3DspSettings.treble, -8, 8, 0);
+      const clarity = clampNum(mp3DspSettings.clarity, 0, 80, 0);
+
+      mp3DspSettings = { volume: vol, vocal, bass, echo, treble, clarity };
 
       document.getElementById('mp3VolSlider').value = vol;
       document.getElementById('mp3VocalSlider').value = vocal;
@@ -1414,35 +1425,47 @@
       document.getElementById('mp3DspSummary').textContent =
         `Otomatis 30m sebelum adzan • Vol ${vol} • Vokal ${vocal}dB • Bass ${bass}dB • Echo ${echo}% • Treble ${treble}dB • Jernih ${clarity}%`;
 
+      const positiveBoostSum =
+        Math.max(0, bass) +
+        Math.max(0, vocal) +
+        Math.max(0, treble) +
+        (clarity / 80) * 3;
+      const eqTrimFactor = Math.max(0.65, 1 - positiveBoostSum * 0.012);
+      const normalizedVol = Math.min(1.45, (vol / 100) * 0.72 * eqTrimFactor);
+
       if (audioCtx && masterGainNode) {
         const now = audioCtx.currentTime;
-        const echoRatio = Math.min(1, Math.max(0, echo / 100));
+        const echoRatio = Math.min(1, Math.max(0, echo / 60));
 
-        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.15, now, 0.03);
-        wetGainNode.gain.setTargetAtTime(echoRatio * 0.35, now, 0.03);
-        feedbackGainNode.gain.setTargetAtTime(0.10 + echoRatio * 0.16, now, 0.03);
+        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.12, now, 0.03);
+        wetGainNode.gain.setTargetAtTime(echoRatio * 0.22, now, 0.03);
+        feedbackGainNode.gain.setTargetAtTime(0.08 + echoRatio * 0.12, now, 0.03);
+        echoLowpassNode.frequency.setTargetAtTime(2600, now, 0.03);
 
-        bassFilter.gain.setTargetAtTime(bass * 0.85, now, 0.03);
-        vocalFilter.gain.setTargetAtTime(vocal * 0.85, now, 0.03);
-        trebleFilter.gain.setTargetAtTime(treble * 0.75, now, 0.03);
+        bassFilter.gain.setTargetAtTime(bass * 0.7, now, 0.03);
+        vocalFilter.gain.setTargetAtTime(vocal * 0.75, now, 0.03);
+        trebleFilter.gain.setTargetAtTime(treble * 0.7, now, 0.03);
 
-        clarityHighPass.frequency.setTargetAtTime(60 + (clarity / 100) * 140, now, 0.03);
-        clarityPresence.gain.setTargetAtTime((clarity / 100) * 4, now, 0.03);
+        clarityHighPass.frequency.setTargetAtTime(65 + (clarity / 80) * 110, now, 0.03);
+        clarityPresence.gain.setTargetAtTime((clarity / 80) * 2.5, now, 0.03);
 
-        masterGainNode.gain.setTargetAtTime((vol / 100) * 0.75, now, 0.03);
+        compressorNode.threshold.setTargetAtTime(-18, now, 0.03);
+        compressorNode.ratio.setTargetAtTime(10, now, 0.03);
+
+        masterGainNode.gain.setTargetAtTime(normalizedVol, now, 0.03);
       } else {
-        playerMp3.volume = Math.min(1, vol / 100);
+        playerMp3.volume = Math.min(1, normalizedVol);
       }
     }
 
     function updateMp3AudioSettings() {
       mp3DspSettings = {
-        volume: parseInt(document.getElementById('mp3VolSlider').value, 10) || 0,
-        vocal: parseInt(document.getElementById('mp3VocalSlider').value, 10) || 0,
-        bass: parseInt(document.getElementById('mp3BassSlider').value, 10) || 0,
-        echo: parseInt(document.getElementById('mp3EchoSlider').value, 10) || 0,
-        treble: parseInt(document.getElementById('mp3TrebleSlider').value, 10) || 0,
-        clarity: parseInt(document.getElementById('mp3ClaritySlider').value, 10) || 0
+        volume: clampNum(document.getElementById('mp3VolSlider').value, 0, 200, 100),
+        vocal: clampNum(document.getElementById('mp3VocalSlider').value, -8, 8, 0),
+        bass: clampNum(document.getElementById('mp3BassSlider').value, -8, 8, 0),
+        echo: clampNum(document.getElementById('mp3EchoSlider').value, 0, 60, 0),
+        treble: clampNum(document.getElementById('mp3TrebleSlider').value, -8, 8, 0),
+        clarity: clampNum(document.getElementById('mp3ClaritySlider').value, 0, 80, 0)
       };
       localStorage.setItem('alImanMp3Dsp', JSON.stringify(mp3DspSettings));
       applyMp3DspToNodes();
