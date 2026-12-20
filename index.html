@@ -441,17 +441,6 @@
     .schedule-info-note { font-size: 0.76rem; color: var(--text-secondary); background: var(--bg-card); padding: 0.5rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); }
     .audio-log { font-size: 0.78rem; color: var(--text-muted); padding: 0.25rem 0.2rem; }
 
-    .dsp-box {
-      background: var(--bg-soft); border: 1px solid var(--border);
-      border-radius: 12px; padding: 0.85rem; display: flex; flex-direction: column; gap: 0.75rem;
-    }
-    .dsp-slider-item { display: flex; flex-direction: column; gap: 0.25rem; }
-    .dsp-slider-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 700; }
-    .dsp-val-badge {
-      background: var(--bg-card); color: var(--accent); border: 1px solid var(--border);
-      padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.74rem; font-variant-numeric: tabular-nums;
-    }
-
     .tab-bar { display: flex; gap: 0.4rem; margin-bottom: 0.9rem; background: var(--bg-soft); padding: 0.3rem; border-radius: 11px; border: 1px solid var(--border); }
     .tab-btn {
       flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
@@ -674,7 +663,7 @@
             </label>
           </div>
           <div class="file-input-wrap" id="mp3FileName">Belum ada file tersimpan</div>
-          <div class="schedule-info-note" id="mp3DspSummary">Otomatis 30m sebelum adzan • Vol 100 • Vokal 0dB • Bass 0dB • Echo 0% • Treble 0dB • Jernih 0%</div>
+          <div class="schedule-info-note">Otomatis 30 menit sebelum adzan</div>
           <div class="audio-controls">
             <button class="btn-sm" id="btnPlayMp3" onclick="playManual('mp3')" disabled><i data-lucide="play" class="icon-sm"></i> Putar</button>
             <button class="btn-sm btn-warning" id="btnTestMp3" onclick="testAudio20s('mp3')" disabled><i data-lucide="timer" class="icon-sm"></i> Tes 20d</button>
@@ -703,7 +692,7 @@
           </div>
         </div>
 
-        <div class="audio-log" id="audioLog">Atur suara MP3 di menu Pengaturan & unggah file lewat tombol MP3.</div>
+        <div class="audio-log" id="audioLog">Unggah file MP3 & Sirine lewat tombol MP3 di bawah.</div>
       </section>
 
       <!-- JADWAL PETUGAS -->
@@ -802,40 +791,6 @@
         <button class="btn-sm btn-secondary" onclick="closeSettingsModal()"><i data-lucide="x" class="icon-sm"></i></button>
       </div>
 
-      <div style="margin-bottom: 1.1rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-          <label style="font-weight:800; font-size:0.88rem;">Suara MP3</label>
-          <button type="button" class="btn-sm btn-secondary" onclick="resetMp3AudioSettings()">Reset</button>
-        </div>
-
-        <div class="dsp-box">
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Volume (0 – 200)</span><span class="dsp-val-badge" id="mp3VolVal">100</span></div>
-            <input type="range" id="mp3VolSlider" min="0" max="200" step="1" value="100" oninput="updateMp3AudioSettings()">
-          </div>
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Vokal</span><span class="dsp-val-badge" id="mp3VocalVal">0 dB</span></div>
-            <input type="range" id="mp3VocalSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
-          </div>
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Bass</span><span class="dsp-val-badge" id="mp3BassVal">0 dB</span></div>
-            <input type="range" id="mp3BassSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
-          </div>
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Echo</span><span class="dsp-val-badge" id="mp3EchoVal">0%</span></div>
-            <input type="range" id="mp3EchoSlider" min="0" max="60" step="1" value="0" oninput="updateMp3AudioSettings()">
-          </div>
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Treble</span><span class="dsp-val-badge" id="mp3TrebleVal">0 dB</span></div>
-            <input type="range" id="mp3TrebleSlider" min="-8" max="8" step="1" value="0" oninput="updateMp3AudioSettings()">
-          </div>
-          <div class="dsp-slider-item">
-            <div class="dsp-slider-header"><span>Kejernihan Suara</span><span class="dsp-val-badge" id="mp3ClarityVal">0%</span></div>
-            <input type="range" id="mp3ClaritySlider" min="0" max="80" step="1" value="0" oninput="updateMp3AudioSettings()">
-          </div>
-        </div>
-      </div>
-
       <div style="margin-bottom: 1rem;">
         <label style="display:block; font-weight:800; font-size:0.86rem; margin-bottom:0.35rem;">Tema</label>
         <div class="theme-grid-picker">
@@ -905,7 +860,7 @@
     </div>
   </div>
 
-  <audio id="audioPlayerMp3" crossorigin="anonymous"></audio>
+  <audio id="audioPlayerMp3"></audio>
   <audio id="audioPlayerSiren"></audio>
 
   <script>
@@ -1270,217 +1225,13 @@
       lucide.createIcons();
     }
 
-    /* ================= 6. AUDIO & DSP ================= */
+    /* ================= 6. AUDIO ================= */
     const DB_NAME = 'MasjidAlImanAudioDB';
     const STORE_NAME = 'audioFiles';
     let db;
 
     const playerMp3 = document.getElementById('audioPlayerMp3');
     const playerSiren = document.getElementById('audioPlayerSiren');
-
-    let audioCtx = null;
-    let mp3SourceNode = null;
-    let bassFilter = null;
-    let vocalFilter = null;
-    let clarityHighPass = null;
-    let clarityPresence = null;
-    let trebleFilter = null;
-    let compressorNode = null;
-    let dryGainNode = null;
-    let wetGainNode = null;
-    let delayNode = null;
-    let feedbackGainNode = null;
-    let echoLowpassNode = null;
-    let masterGainNode = null;
-    let softLimiterNode = null;
-
-    const defaultMp3Dsp = { volume: 100, vocal: 0, bass: 0, echo: 0, treble: 0, clarity: 0 };
-    let mp3DspSettings = {
-      ...defaultMp3Dsp,
-      ...(JSON.parse(localStorage.getItem('alImanMp3Dsp')) || {})
-    };
-
-    function clampNum(val, min, max, fallback = 0) {
-      const n = Number(val);
-      if (Number.isNaN(n)) return fallback;
-      return Math.min(max, Math.max(min, n));
-    }
-
-    function makeSoftClipCurve() {
-      const samples = 44100;
-      const curve = new Float32Array(samples);
-      for (let i = 0; i < samples; i++) {
-        const x = (i * 2) / samples - 1;
-        curve[i] = Math.tanh(x * 1.15);
-      }
-      return curve;
-    }
-
-    function initMp3AudioEngine() {
-      if (audioCtx) {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        applyMp3DspToNodes();
-        return;
-      }
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      audioCtx = new AudioContextClass();
-      mp3SourceNode = audioCtx.createMediaElementSource(playerMp3);
-
-      bassFilter = audioCtx.createBiquadFilter();
-      bassFilter.type = 'lowshelf';
-      bassFilter.frequency.value = 110;
-
-      vocalFilter = audioCtx.createBiquadFilter();
-      vocalFilter.type = 'peaking';
-      vocalFilter.frequency.value = 1600;
-      vocalFilter.Q.value = 1.0;
-
-      clarityHighPass = audioCtx.createBiquadFilter();
-      clarityHighPass.type = 'highpass';
-      clarityHighPass.frequency.value = 65;
-
-      clarityPresence = audioCtx.createBiquadFilter();
-      clarityPresence.type = 'peaking';
-      clarityPresence.frequency.value = 2800;
-      clarityPresence.Q.value = 0.9;
-
-      trebleFilter = audioCtx.createBiquadFilter();
-      trebleFilter.type = 'highshelf';
-      trebleFilter.frequency.value = 5500;
-
-      delayNode = audioCtx.createDelay(1.0);
-      delayNode.delayTime.value = 0.34;
-
-      feedbackGainNode = audioCtx.createGain();
-      feedbackGainNode.gain.value = 0.12;
-
-      echoLowpassNode = audioCtx.createBiquadFilter();
-      echoLowpassNode.type = 'lowpass';
-      echoLowpassNode.frequency.value = 2600;
-
-      dryGainNode = audioCtx.createGain();
-      dryGainNode.gain.value = 1.0;
-
-      wetGainNode = audioCtx.createGain();
-      wetGainNode.gain.value = 0.0;
-
-      masterGainNode = audioCtx.createGain();
-      masterGainNode.gain.value = 1.0;
-
-      compressorNode = audioCtx.createDynamicsCompressor();
-      compressorNode.threshold.value = -18;
-      compressorNode.knee.value = 28;
-      compressorNode.ratio.value = 10;
-      compressorNode.attack.value = 0.004;
-      compressorNode.release.value = 0.25;
-
-      softLimiterNode = audioCtx.createWaveShaper();
-      softLimiterNode.curve = makeSoftClipCurve();
-      softLimiterNode.oversample = '4x';
-
-      mp3SourceNode.connect(bassFilter);
-      bassFilter.connect(vocalFilter);
-      vocalFilter.connect(clarityHighPass);
-      clarityHighPass.connect(clarityPresence);
-      clarityPresence.connect(trebleFilter);
-
-      trebleFilter.connect(dryGainNode);
-      dryGainNode.connect(masterGainNode);
-
-      trebleFilter.connect(delayNode);
-      delayNode.connect(echoLowpassNode);
-      echoLowpassNode.connect(feedbackGainNode);
-      feedbackGainNode.connect(delayNode);
-      echoLowpassNode.connect(wetGainNode);
-      wetGainNode.connect(masterGainNode);
-
-      masterGainNode.connect(compressorNode);
-      compressorNode.connect(softLimiterNode);
-      softLimiterNode.connect(audioCtx.destination);
-
-      applyMp3DspToNodes();
-    }
-
-    function applyMp3DspToNodes() {
-      const vol = clampNum(mp3DspSettings.volume, 0, 200, 100);
-      const vocal = clampNum(mp3DspSettings.vocal, -8, 8, 0);
-      const bass = clampNum(mp3DspSettings.bass, -8, 8, 0);
-      const echo = clampNum(mp3DspSettings.echo, 0, 60, 0);
-      const treble = clampNum(mp3DspSettings.treble, -8, 8, 0);
-      const clarity = clampNum(mp3DspSettings.clarity, 0, 80, 0);
-
-      mp3DspSettings = { volume: vol, vocal, bass, echo, treble, clarity };
-
-      document.getElementById('mp3VolSlider').value = vol;
-      document.getElementById('mp3VocalSlider').value = vocal;
-      document.getElementById('mp3BassSlider').value = bass;
-      document.getElementById('mp3EchoSlider').value = echo;
-      document.getElementById('mp3TrebleSlider').value = treble;
-      document.getElementById('mp3ClaritySlider').value = clarity;
-
-      document.getElementById('mp3VolVal').textContent = `${vol}`;
-      document.getElementById('mp3VocalVal').textContent = `${vocal > 0 ? '+' : ''}${vocal} dB`;
-      document.getElementById('mp3BassVal').textContent = `${bass > 0 ? '+' : ''}${bass} dB`;
-      document.getElementById('mp3EchoVal').textContent = `${echo}%`;
-      document.getElementById('mp3TrebleVal').textContent = `${treble > 0 ? '+' : ''}${treble} dB`;
-      document.getElementById('mp3ClarityVal').textContent = `${clarity}%`;
-
-      document.getElementById('mp3DspSummary').textContent =
-        `Otomatis 30m sebelum adzan • Vol ${vol} • Vokal ${vocal}dB • Bass ${bass}dB • Echo ${echo}% • Treble ${treble}dB • Jernih ${clarity}%`;
-
-      const positiveBoostSum =
-        Math.max(0, bass) +
-        Math.max(0, vocal) +
-        Math.max(0, treble) +
-        (clarity / 80) * 3;
-      const eqTrimFactor = Math.max(0.65, 1 - positiveBoostSum * 0.012);
-      const normalizedVol = Math.min(1.45, (vol / 100) * 0.72 * eqTrimFactor);
-
-      if (audioCtx && masterGainNode) {
-        const now = audioCtx.currentTime;
-        const echoRatio = Math.min(1, Math.max(0, echo / 60));
-
-        dryGainNode.gain.setTargetAtTime(1 - echoRatio * 0.12, now, 0.03);
-        wetGainNode.gain.setTargetAtTime(echoRatio * 0.22, now, 0.03);
-        feedbackGainNode.gain.setTargetAtTime(0.08 + echoRatio * 0.12, now, 0.03);
-        echoLowpassNode.frequency.setTargetAtTime(2600, now, 0.03);
-
-        bassFilter.gain.setTargetAtTime(bass * 0.7, now, 0.03);
-        vocalFilter.gain.setTargetAtTime(vocal * 0.75, now, 0.03);
-        trebleFilter.gain.setTargetAtTime(treble * 0.7, now, 0.03);
-
-        clarityHighPass.frequency.setTargetAtTime(65 + (clarity / 80) * 110, now, 0.03);
-        clarityPresence.gain.setTargetAtTime((clarity / 80) * 2.5, now, 0.03);
-
-        compressorNode.threshold.setTargetAtTime(-18, now, 0.03);
-        compressorNode.ratio.setTargetAtTime(10, now, 0.03);
-
-        masterGainNode.gain.setTargetAtTime(normalizedVol, now, 0.03);
-      } else {
-        playerMp3.volume = Math.min(1, normalizedVol);
-      }
-    }
-
-    function updateMp3AudioSettings() {
-      mp3DspSettings = {
-        volume: clampNum(document.getElementById('mp3VolSlider').value, 0, 200, 100),
-        vocal: clampNum(document.getElementById('mp3VocalSlider').value, -8, 8, 0),
-        bass: clampNum(document.getElementById('mp3BassSlider').value, -8, 8, 0),
-        echo: clampNum(document.getElementById('mp3EchoSlider').value, 0, 60, 0),
-        treble: clampNum(document.getElementById('mp3TrebleSlider').value, -8, 8, 0),
-        clarity: clampNum(document.getElementById('mp3ClaritySlider').value, 0, 80, 0)
-      };
-      localStorage.setItem('alImanMp3Dsp', JSON.stringify(mp3DspSettings));
-      applyMp3DspToNodes();
-    }
-
-    function resetMp3AudioSettings() {
-      mp3DspSettings = { ...defaultMp3Dsp };
-      localStorage.setItem('alImanMp3Dsp', JSON.stringify(mp3DspSettings));
-      applyMp3DspToNodes();
-    }
 
     function initIndexedDB() {
       if (!('indexedDB' in window)) return;
@@ -1535,7 +1286,6 @@
       const isSirenOn = document.getElementById('powerSirenSwitch').checked;
       localStorage.setItem('powerMp3Switch', isMp3On);
       localStorage.setItem('powerSirenSwitch', isSirenOn);
-      if (isMp3On) initMp3AudioEngine();
       if (type === 'mp3' && !isMp3On) { playerMp3.pause(); playerMp3.currentTime = 0; }
       if (type === 'siren' && !isSirenOn) { playerSiren.pause(); playerSiren.currentTime = 0; }
       syncPowerUIState();
@@ -1570,7 +1320,6 @@
     function playManual(type) {
       const player = type === 'mp3' ? playerMp3 : playerSiren;
       if (!player.src) return alert('Upload file audio terlebih dahulu.');
-      if (type === 'mp3') initMp3AudioEngine();
       stopAllAudio();
       isManualOrTestPlaying = true;
       player.loop = true;
@@ -1581,7 +1330,6 @@
     function testAudio20s(type) {
       const player = type === 'mp3' ? playerMp3 : playerSiren;
       if (!player.src) return alert('Upload file audio terlebih dahulu.');
-      if (type === 'mp3') initMp3AudioEngine();
       stopAllAudio();
       isManualOrTestPlaying = true;
       player.loop = true;
@@ -1638,7 +1386,6 @@
         }
 
         if (!isManualOrTestPlaying && document.getElementById('powerMp3Switch').checked && playerMp3.src && nextPrayer.diffSeconds > 0 && nextPrayer.diffSeconds <= 1800) {
-          initMp3AudioEngine();
           if (playerMp3.paused) playerMp3.play().catch(() => {});
         }
       }
@@ -1656,7 +1403,7 @@
       { text: '"Barangsiapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan ke surga."', source: 'HR. Muslim' },
       { text: '"Jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu."', source: 'QS. Ibrahim: 7' },
       { text: '"Bertakwalah kepada Allah di mana saja engkau berada."', source: 'HR. Tirmidzi' },
-      { text: '"Perbanyaklah istighfar, karena dengannya hati menjadi tenang dan pintu rezeki terbuka."', source: 'Nasihat Ulama' },
+      { text: '"Perbanyaklah istighfar, karena dengannya hati menjadi tenang dan pintu rezeki terbuka."', source: 'Nasihat Dakwah' },
       { text: '"Sedekah itu tidak akan mengurangi harta."', source: 'HR. Muslim' },
       { text: '"Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya."', source: 'QS. Al-Baqarah: 286' },
       { text: '"Amalan yang paling dicintai Allah adalah yang kontinu meskipun sedikit."', source: 'HR. Bukhari & Muslim' },
@@ -1676,7 +1423,7 @@
       { text: '"Senyummu di hadapan saudaramu adalah sedekah."', source: 'HR. Tirmidzi' },
       { text: '"Perbaiki sholatmu, niscaya Allah akan memperbaiki urusan hidupmu."', source: 'Renungan Dakwah' },
       { text: '"Dan Rabbmu berfirman: Berdoalah kepada-Ku, niscaya akan Ku-perkenankan bagimu."', source: 'QS. Ghafir: 60' },
-      { text: '"Hiasilah hari-harimu dengan dzikir, istighfar, dan tilawah Al-Qur\'an."', source: 'Majelis Ilmu Al Iman' }
+      { text: '"Hiasilah hari-harimu dengan dzikir, istighfar, dan tilawah Al-Qur\'an."', source: 'Nasihat Dakwah' }
     ];
 
     const posterPalettes = {
@@ -1986,7 +1733,6 @@
       updateLocationLabel();
 
       initIndexedDB();
-      applyMp3DspToNodes();
       syncPowerUIState();
       renderPrayerList();
       renderPetugasList();
