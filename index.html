@@ -612,7 +612,7 @@
 
     .poster-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; align-items: start; }
     .poster-display-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; background: var(--bg-soft); padding: 0.9rem; border-radius: 16px; border: 1.5px solid var(--border); }
-    #posterCanvas { display: block; width: 100%; max-width: 380px; aspect-ratio: 1 / 1; height: auto; border-radius: 14px; background: #064e3b; }
+    #posterCanvas { display: block; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; height: auto; border-radius: 14px; background: #064e3b; }
     .poster-editor-box { background: var(--bg-soft); padding: 0.95rem; border-radius: 16px; border: 1.5px solid var(--border); display: flex; flex-direction: column; gap: 0.8rem; }
 
     /* ================= SUSUN KALAM, QURAN, IQRA, DOA, KUIS, KOMPAS ================= */
@@ -1090,9 +1090,14 @@
         <section class="card full-width" id="sec-30hari">
           <div class="card-header">
             <div class="card-title"><i data-lucide="calendar-days" class="icon-inline"></i> Jadwal Sholat 30 Hari ke Depan</div>
-            <button class="btn-sm" onclick="fetchThirtyDaySchedule(true)">
-              <i data-lucide="refresh-cw" class="icon-sm"></i> Perbarui 30 Hari
-            </button>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap; align-items:center;">
+              <button class="btn-sm btn-warning" onclick="downloadThirtyDayPDF()">
+                <i data-lucide="file-down" class="icon-sm"></i> Download PDF
+              </button>
+              <button class="btn-sm" onclick="fetchThirtyDaySchedule(true)">
+                <i data-lucide="refresh-cw" class="icon-sm"></i> Perbarui 30 Hari
+              </button>
+            </div>
           </div>
           <div class="thirty-day-toolbar">
             <span id="thirtyDayMeta" style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Memuat jadwal 30 hari...</span>
@@ -1144,8 +1149,8 @@
           </div>
           <div class="poster-layout">
             <div class="poster-display-wrap">
-              <canvas id="posterCanvas" width="1080" height="1080"></canvas>
-              <div style="display: flex; gap: 0.6rem; width: 100%; max-width: 380px;">
+              <canvas id="posterCanvas" width="1080" height="1350"></canvas>
+              <div style="display: flex; gap: 0.6rem; width: 100%; max-width: 360px;">
                 <button class="btn-sm" style="flex: 1;" onclick="downloadPoster('png')"><i data-lucide="download" class="icon-sm"></i> Unduh PNG</button>
                 <button class="btn-sm btn-secondary" style="flex: 1;" onclick="downloadPoster('jpeg')"><i data-lucide="image" class="icon-sm"></i> Unduh JPG</button>
               </div>
@@ -1849,20 +1854,43 @@
 
     function normalizeTimeHHMM(val) {
       if (!val) return null;
+      if (typeof val === 'object') {
+        val = val.time || val.jam || val.value || val.start || '';
+      }
       const str = String(val).trim();
-      const match = str.match(/(\d{1,2}):(\d{2})/);
+      const match = str.match(/(\d{1,2})[:.](\d{2})/);
       if (!match) return null;
-      return `${String(parseInt(match[1], 10)).padStart(2, '0')}:${String(parseInt(match[2], 10)).padStart(2, '0')}`;
+      const hh = parseInt(match[1], 10);
+      const mm = parseInt(match[2], 10);
+      if (isNaN(hh) || isNaN(mm) || hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    function getDisplayPrayerName(prayer, now = new Date()) {
+      if (!prayer) return '';
+      if (prayer.id === 'dzuhur' && now.getDay() === 5) return 'Jumat';
+      return prayer.name || prayer.id || '';
     }
 
     function extractPrayerTimesFromKhgtPayload(entry) {
       if (!entry || typeof entry !== 'object') return null;
-      const src = entry.times || entry.timings || entry.sholat || entry.prayer_times || entry.jadwal || entry;
+      const candidates = [
+        entry.times,
+        entry.timings,
+        entry.sholat,
+        entry.prayer_times,
+        entry.jadwal,
+        entry.schedule,
+        entry
+      ].filter(x => x && typeof x === 'object');
+
       const pick = (keys) => {
-        for (const k of keys) {
-          if (src && src[k] !== undefined && src[k] !== null) {
-            const t = normalizeTimeHHMM(src[k]);
-            if (t) return t;
+        for (const src of candidates) {
+          for (const k of keys) {
+            if (src && src[k] !== undefined && src[k] !== null) {
+              const t = normalizeTimeHHMM(src[k]);
+              if (t) return t;
+            }
           }
         }
         return null;
@@ -2299,6 +2327,24 @@
       return `${String(Math.floor(totalMins / 60)).padStart(2, '0')}:${String(totalMins % 60).padStart(2, '0')}`;
     }
 
+    function sanitizeAndSortPrayerSchedules() {
+      if (!Array.isArray(prayerSchedules)) prayerSchedules = [];
+      prayerSchedules = prayerSchedules
+        .filter(p => p && typeof p === 'object' && normalizeTimeHHMM(p.time))
+        .map(p => ({
+          ...p,
+          time: normalizeTimeHHMM(p.time)
+        }));
+      const basePreset = defaultDIYPresets[currentRegion] || defaultDIYPresets['Bantul'];
+      ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'].forEach(coreId => {
+        if (!prayerSchedules.some(p => p.id === coreId)) {
+          const fb = basePreset.find(x => x.id === coreId);
+          if (fb) prayerSchedules.push({ ...fb });
+        }
+      });
+      prayerSchedules.sort((a, b) => a.time.localeCompare(b.time));
+    }
+
     function updateClockAndDates() {
       const now = new Date();
       const todayIso = formatISODate(now);
@@ -2333,8 +2379,9 @@
       el.textContent = currentRegion === 'Kota Yogyakarta' ? `${currentRegion}, D.I. Yogyakarta` : `Kab. ${currentRegion}, D.I. Yogyakarta`;
     }
     function saveSchedules() {
+      sanitizeAndSortPrayerSchedules();
       localStorage.setItem('alImanSchedules_' + currentRegion, JSON.stringify(prayerSchedules));
-      renderPrayerList();
+      renderPrayerList(lastHighlightedId);
       updateClockAndDates();
     }
     function changeRegion() {
@@ -2342,6 +2389,8 @@
       localStorage.setItem('alImanRegion', currentRegion);
       updateLocationLabel();
       prayerSchedules = JSON.parse(localStorage.getItem('alImanSchedules_' + currentRegion)) || defaultDIYPresets[currentRegion].map(p => ({ ...p }));
+      sanitizeAndSortPrayerSchedules();
+      lastHighlightedId = null;
       renderPrayerList();
       fetchDIYSchedule(false);
       fetchThirtyDaySchedule(false);
@@ -2592,14 +2641,58 @@
         </tr>
       `).join('');
     }
-    function getDisplayPrayerName(p, d = new Date()) {
-      return (d.getDay() === 5 && p.id === 'dzuhur') ? 'Sholat Jumat' : p.name;
+    function downloadThirtyDayPDF() {
+      const q = (document.getElementById('thirtyDayFilter')?.value || '').trim().toLowerCase();
+      const rowsData = thirtyDaySchedules.filter(r => !q || r.dateLabel.toLowerCase().includes(q) || r.hijriLabel.toLowerCase().includes(q));
+      if (!rowsData.length) return showToastInfo('Data Kosong', 'Tidak ada data jadwal 30 hari untuk diunduh.');
+      if (!window.jspdf || !window.jspdf.jsPDF) return showToastInfo('Gagal Memuat PDF', 'Periksa koneksi internet Anda lalu coba lagi.');
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      doc.setFontSize(14);
+      doc.setTextColor(6, 78, 59);
+      doc.text('JADWAL SHOLAT 30 HARI KE DEPAN', 105, 16, { align: 'center' });
+      doc.setFontSize(10);
+      doc.setTextColor(71, 85, 105);
+      doc.text(`MASJID AL IMAN SEROPAN 3 • WILAYAH: ${currentRegion.toUpperCase()}`, 105, 22, { align: 'center' });
+
+      const tableRows = rowsData.map(r => [
+        r.dateLabel,
+        r.hijriLabel,
+        r.subuh,
+        r.dzuhur,
+        r.ashar,
+        r.maghrib,
+        r.isya
+      ]);
+
+      doc.autoTable({
+        startY: 27,
+        margin: { left: 12, right: 12 },
+        head: [['Hari & Tanggal', 'Hijriyah', 'Subuh', 'Dzuhur', 'Ashar', 'Maghrib', 'Isya']],
+        body: tableRows,
+        theme: 'grid',
+        headStyles: { fillColor: [6, 78, 59], textColor: [255, 255, 255], fontStyle: 'bold', halign: 'center', fontSize: 8.5, cellPadding: 1.8 },
+        columnStyles: {
+          0: { cellWidth: 48, fontStyle: 'bold' },
+          1: { cellWidth: 44 },
+          2: { halign: 'center', cellWidth: 18 },
+          3: { halign: 'center', cellWidth: 18 },
+          4: { halign: 'center', cellWidth: 18 },
+          5: { halign: 'center', cellWidth: 18 },
+          6: { halign: 'center', cellWidth: 20 }
+        },
+        styles: { fontSize: 8, cellPadding: 1.6, lineHeight: 1.15 }
+      });
+
+      const safeRegion = currentRegion.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      doc.save(`Jadwal-Sholat-30-Hari-${safeRegion}.pdf`);
+      showToastInfo('PDF Berhasil Diunduh', `Jadwal sholat 30 hari (${currentRegion}) telah disimpan sebagai PDF.`);
     }
     function renderPrayerList(nextId = null) {
       const listEl = document.getElementById('prayerList');
       if (!listEl) return;
+      sanitizeAndSortPrayerSchedules();
       const now = new Date(), isFri = now.getDay() === 5;
-      prayerSchedules.sort((a,b) => a.time.localeCompare(b.time));
       listEl.innerHTML = prayerSchedules.map(p => `
         <div class="prayer-item ${p.id === nextId ? 'active' : ''}">
           <div class="prayer-name-wrap">
@@ -2825,18 +2918,23 @@
     }
     function checkPrayerAndAudioAutomation(now) {
       if (!prayerSchedules.length) return;
+      sanitizeAndSortPrayerSchedules();
       const curSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
       let next = null, minDiff = Infinity;
       prayerSchedules.forEach(p => {
-        const [ph, pm] = p.time.split(':').map(Number);
+        const parsed = normalizeTimeHHMM(p.time);
+        if (!parsed) return;
+        const [ph, pm] = parsed.split(':').map(Number);
         let diff = (ph*3600 + pm*60) - curSec;
-        if (diff < 0) diff += 86400;
-        if (diff < minDiff) { minDiff = diff; next = { ...p, diffSeconds: diff, displayName: getDisplayPrayerName(p, now) }; }
+        if (diff <= 0) diff += 86400;
+        if (diff < minDiff) { minDiff = diff; next = { ...p, time: parsed, diffSeconds: diff, displayName: getDisplayPrayerName(p, now) }; }
       });
       if (next) {
-        document.getElementById('nextPrayerName').textContent = `${next.displayName} • ${next.time}`;
+        const nextNameEl = document.getElementById('nextPrayerName');
+        const nextCountEl = document.getElementById('nextPrayerCountdown');
+        if (nextNameEl) nextNameEl.textContent = `${next.displayName} • ${next.time}`;
         const h = String(Math.floor(next.diffSeconds/3600)).padStart(2,'0'), m = String(Math.floor((next.diffSeconds%3600)/60)).padStart(2,'0'), s = String(next.diffSeconds%60).padStart(2,'0');
-        document.getElementById('nextPrayerCountdown').textContent = `-${h}:${m}:${s}`;
+        if (nextCountEl) nextCountEl.textContent = `-${h}:${m}:${s}`;
         if (lastHighlightedId !== next.id) { lastHighlightedId = next.id; renderPrayerList(next.id); }
         const tk = now.toDateString() + '_' + next.id;
         if (next.diffSeconds === 1800 && lastTriggeredKey !== tk + '_n') {
@@ -2915,6 +3013,8 @@
       lines.forEach((l,i) => ctx.fillText(l, W/2, sy + i*58));
       ctx.fillStyle = pal.accent; ctx.font = 'italic bold 26px "Plus Jakarta Sans",sans-serif';
       ctx.fillText(`— ${q.source} —`, W/2, sy + lines.length*58 + 38);
+      ctx.fillStyle = pal.sub; ctx.font = 'bold 24px "Plus Jakarta Sans",sans-serif';
+      ctx.fillText('@ikar_masjid_al_iman  •  @masjid.al_iman_', W/2, H - 92);
     }
     function downloadPoster(fmt) {
       renderPoster(true);
@@ -3935,6 +4035,7 @@
 
         initIndexedDB();
         syncPowerUIState();
+        sanitizeAndSortPrayerSchedules();
         renderPrayerList();
         thirtyDaySchedules = buildOfflineThirtyDayFallback();
         renderThirtyDayTable();
